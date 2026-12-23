@@ -1568,6 +1568,32 @@ main button, .dashboard-picker { border-radius:10px; }
       <p class="desk-sub" id="review-sub">正在载入复盘…</p>
     </header>
     <div class="review-grid" id="review-grid"></div>
+    <h3 class="desk-h3">涨停复盘</h3>
+    <div id="zt-panel">
+      <style>
+        #zt-panel{margin:0 0 14px}
+        #zt-panel .zt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+        #zt-panel .zt-stat{border:1px solid #e6e8ef;border-radius:12px;background:#fff;padding:10px 12px}
+        #zt-panel .zt-stat span{display:block;font-size:11.5px;color:#94a3b8}
+        #zt-panel .zt-stat strong{display:block;font-size:18px;color:#0f172a;margin-top:2px}
+        #zt-panel .zt-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        #zt-panel .zt-card{border:1px solid #e6e8ef;border-radius:14px;background:#fff;padding:12px 14px;min-width:0}
+        #zt-panel h4{margin:0 0 6px;font-size:13px;color:#0f172a}
+        #zt-panel ul{margin:0;padding:0;list-style:none}
+        #zt-panel .zt-list li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:12px;align-items:baseline}
+        #zt-panel .zt-list a{color:#0f172a;text-decoration:none;font-weight:550}
+        #zt-panel .zt-list a:hover{color:#2563eb}
+        #zt-panel .zt-sub{color:#94a3b8;font-size:11px;margin-left:5px}
+        #zt-panel .zt-right{color:#64748b;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+        #zt-panel .zt-badge{display:inline-block;padding:1px 6px;border-radius:999px;background:#fff1f0;color:#d94a3d;font-size:11px;margin-right:5px}
+        @media (max-width:900px){#zt-panel .zt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#zt-panel .zt-cols{grid-template-columns:1fr}}
+      </style>
+      <div class="zt-stats" id="zt-stats"></div>
+      <div class="zt-cols">
+        <div class="zt-card"><h4>连板梯队</h4><ul class="zt-list" id="zt-ladder"></ul></div>
+        <div class="zt-card"><h4>涨停原因 TOP5</h4><ul class="zt-list" id="zt-reasons"></ul></div>
+      </div>
+    </div>
     <div class="review-narrative" id="review-narrative"></div>
     <h3 class="desk-h3">核对清单（点击跳转对应栏目）</h3>
     <div class="review-links" id="review-links"></div>
@@ -5286,6 +5312,45 @@ const renderInvestorReview = createInvestorReview();
     });
     var n=document.getElementById('hot-topics-note'); if(n) n.textContent='来自资讯流 '+items.length+' 条 · 点击标题看原文';
   }).catch(function(){ var n=document.getElementById('hot-topics-note'); if(n) n.textContent='热点舆情加载失败（news.json）。'; });
+})();
+</script>
+<script>
+/* ===== 复盘 · 涨停复盘 ===== */
+(function(){
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  var host=document.getElementById('zt-panel'); if(!host) return;
+  fetch('zt_review.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.total) throw new Error('empty');
+    var st=document.getElementById('zt-stats'); st.textContent='';
+    [['涨停',d.total+' 家'],['跌停',(d.dt==null?'—':d.dt+' 家')],['最高连板',d.max_board+' 板'],['连板股',(d.lianban||[]).length+' 只']].forEach(function(x){
+      var c=el('div','zt-stat'); c.appendChild(el('span',null,x[0])); c.appendChild(el('strong',null,x[1])); st.appendChild(c);
+    });
+    var lb=document.getElementById('zt-ladder'); lb.textContent='';
+    (d.lianban||[]).forEach(function(x){
+      var li=el('li');
+      var left=el('span');
+      left.appendChild(el('span','zt-badge',x.board+'板'));
+      var a=el('a',null,x.name); a.href='https://stockpage.10jqka.com.cn/'+x.code+'/'; a.target='_blank'; a.rel='noopener';
+      left.appendChild(a);
+      left.appendChild(el('span','zt-sub',x.seal!=null?'封单 '+x.seal+' 亿':''));
+      li.appendChild(left);
+      li.appendChild(el('span','zt-right',x.reason||''));
+      lb.appendChild(li);
+    });
+    if(!(d.lianban||[]).length){ lb.appendChild(el('li',null,'今日无连板股')); }
+    var rs=document.getElementById('zt-reasons'); rs.textContent='';
+    (d.reasons||[]).forEach(function(x){
+      var li=el('li');
+      li.appendChild(el('span',null,'#'+x.name+'（'+x.count+' 只）'));
+      li.appendChild(el('span','zt-right',(x.stocks||[]).join('、')));
+      rs.appendChild(li);
+    });
+    var dt=document.getElementById('zt-panel');
+    dt.setAttribute('data-as-of', d.as_of||'');
+  }).catch(function(){
+    var st=document.getElementById('zt-stats');
+    if(st) st.textContent='涨停复盘数据加载失败（zt_review.json）。';
+  });
 })();
 </script>
 <script type="application/json" id="briefs-seed">{
