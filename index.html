@@ -1415,6 +1415,30 @@ main button, .dashboard-picker { border-radius:10px; }
 .brief-empty { margin:8px 0 0; font-size:12px; color:#94a3b8; }
 @media (max-width:640px){ .brief-grid{grid-template-columns:1fr;} }
 </style>
+<style id="layout-polish">
+/* ===== 总览排版优化 ===== */
+.hero { padding-top: 26px; }
+.hero .summary, .hero .summary:not(:empty){ background:#f8fafc; border:1px solid #eef0f5; border-radius:12px; padding:12px 14px; line-height:1.75; font-size:14px; color:#475569; margin-top:16px; }
+#analysis-kpis { margin:16px 0 0; }
+#analysis-panels { gap:18px; margin-top:18px; }
+#analysis-panels > .analysis-panel { padding:14px 16px; border-radius:16px; }
+@media (min-width:900px){
+  #analysis-panels { align-items:start; }
+  #analysis-panels > .analysis-panel[data-tab="overview"]:nth-child(1){ grid-column:1; grid-row:1; }
+  #analysis-panels > .analysis-panel[data-tab="overview"]:nth-child(2){ grid-column:2; grid-row:1 / span 2; }
+  #analysis-panels > .analysis-panel[data-tab="overview"]:nth-child(3){ grid-column:1; grid-row:2; }
+  #analysis-panels > .analysis-panel[data-tab="overview"]:last-child:nth-child(odd){ grid-column:auto; }
+}
+@media (max-width:640px){
+  .hero { padding-top:18px; }
+  .hero .summary, .hero .summary:not(:empty){ font-size:13.5px; line-height:1.7; padding:10px 12px; margin-top:12px; }
+  #analysis-kpis { margin-top:14px; }
+  #analysis-panels { gap:18px; margin-top:16px; }
+  #analysis-panels > .analysis-panel { padding:12px; }
+  #refresh-feed { min-height:30px; font-size:11.5px; padding:0 10px; }
+  #force-refresh { display:none; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -1442,6 +1466,7 @@ main button, .dashboard-picker { border-radius:10px; }
     <button type="button" role="tab" data-tab="pools" aria-selected="false">候选池</button>
     <button type="button" role="tab" data-tab="monitor" aria-selected="false">盘中监控</button>
     <button type="button" role="tab" data-tab="hot" aria-selected="false">热点</button>
+    <button type="button" role="tab" data-tab="moneyflow" aria-selected="false">主力跟踪</button>
     <button type="button" role="tab" data-tab="news" aria-selected="false">资讯</button>
     <button type="button" role="tab" data-tab="review" aria-selected="false">复盘</button>
   </nav>
@@ -1548,6 +1573,43 @@ main button, .dashboard-picker { border-radius:10px; }
     </div>
   </section>
 
+  <section class="desk-section tab-block" id="moneyflow-desk" data-tab="moneyflow">
+    <style>
+      #moneyflow-desk{padding-top:4px}
+      .mf-sub{color:#64748b;font-size:12.5px;margin:0 0 4px}
+      .mf-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+      .mf-card{border:1px solid #e6e8ef;border-radius:16px;background:#fff;padding:14px 16px;min-width:0}
+      .mf-card h4{margin:0 0 8px;font-size:13.5px;color:#0f172a;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+      .mf-card h4 span{font-size:11px;color:#94a3b8;font-weight:400}
+      .mf-table{width:100%;border-collapse:collapse;font-size:12.5px}
+      .mf-table th{text-align:left;color:#64748b;font-weight:600;padding:6px 8px;border-bottom:1px solid #e6e8ef;white-space:nowrap}
+      .mf-table th.num,.mf-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+      .mf-table td{padding:7px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+      .mf-table tr:last-child td{border-bottom:0}
+      .mf-table .up{color:#d94a3d}.mf-table .down{color:#1b9e6b}
+      .mf-bar{display:block;height:3px;border-radius:999px;background:#f1f5f9;margin-top:3px;overflow:hidden}
+      .mf-bar i{display:block;height:100%;border-radius:999px}
+      .mf-bar.in i{background:#d94a3d}.mf-bar.out i{background:#1b9e6b}
+      .mf-rank{color:#94a3b8;width:18px;display:inline-block}
+      @media (max-width:900px){ .mf-grid2{grid-template-columns:minmax(0,1fr);gap:14px} }
+    </style>
+    <p class="mf-sub" id="mf-sub">正在载入主力资金…</p>
+    <h3 class="desk-h3">行业主力资金</h3>
+    <div class="mf-grid2">
+      <div class="mf-card"><h4>主力净流入 TOP8 <span>亿元</span></h4><table class="mf-table" id="mf-ind-in"></table></div>
+      <div class="mf-card"><h4>主力净流出 TOP8 <span>亿元</span></h4><table class="mf-table" id="mf-ind-out"></table></div>
+    </div>
+    <h3 class="desk-h3">概念主力资金</h3>
+    <div class="mf-grid2">
+      <div class="mf-card"><h4>主力净流入 TOP8 <span>已剔除交易类标签</span></h4><table class="mf-table" id="mf-con-in"></table></div>
+      <div class="mf-card"><h4>主力净流出 TOP8 <span>已剔除交易类标签</span></h4><table class="mf-table" id="mf-con-out"></table></div>
+    </div>
+    <h3 class="desk-h3">宽基交易</h3>
+    <div class="mf-grid2">
+      <div class="mf-card"><h4>宽基指数 <span>成交额（亿元）</span></h4><table class="mf-table" id="mf-broad"></table></div>
+      <div class="mf-card"><h4>宽基 ETF 成交额 TOP12 <span>亿元</span></h4><table class="mf-table" id="mf-etf"></table></div>
+    </div>
+  </section>
   <section class="desk-section tab-block" id="news-desk" data-tab="news">
     <div class="brief-wrap">
       <h3 class="desk-h3 brief-h3">定时任务简报 <span class="brief-hint">盘前 08:00 · 竞价 09:26 · 盘中 10:30/13:30 · 盘后 15:40 · 周报 周日 17:00</span></h3>
@@ -4391,6 +4453,7 @@ const renderInvestorReview = createInvestorReview();
     pools:    {en:'STRATEGY POOLS', title:'策略候选池', sub:'短线热点 · 擒妖战法 · 日频波段 · 中长线多因子 · 事件驱动'},
     monitor:  {en:'LIVE MONITOR', title:'盘中监控', sub:'关联行情 · 实时分时 · 日K'},
     hot:      {en:'SENTIMENT RADAR', title:'舆情与热点', sub:'热点板块 · 异动个股 · 热点舆情 · 热股人气'},
+    moneyflow:{en:'CAPITAL FLOW', title:'主力跟踪', sub:'板块主力资金流入流出 · 宽基指数与宽基 ETF 成交'},
     news:     {en:'NEWS SCOUT', title:'财经资讯', sub:'7×24 快讯 · 政策 / A股 / 海外 / 产业 · 点击看原文'},
     review:   {en:'REVIEW', title:'盘后复盘', sub:'复盘结论 · 技术指标 · 核对清单 · 数据口径'},
     strategy: {en:"TODAY'S PLAYBOOK", title:'当日策略', sub:'建仓标的 · 建仓条件 · 建仓逻辑 · 跟踪与回测'},
@@ -5472,6 +5535,79 @@ const renderInvestorReview = createInvestorReview();
     .observe(host,{childList:true,subtree:true});
   var btn=document.querySelector('#page-tabs button[data-tab="pools"]');
   if(btn) btn.addEventListener('click',function(){ setTimeout(decorate,120); });
+})();
+</script>
+<script>
+/* ===== 主力跟踪 ===== */
+(function(){
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function fmt(v,d){ return (v==null||isNaN(v))?'—':Number(v).toFixed(d==null?2:d); }
+  function pct(v){ return (v==null||isNaN(v))?'—':((v>0?'+':'')+Number(v).toFixed(2)+'%'); }
+  function fillTable(id, rows, kind, maxAbs){
+    var t=document.getElementById(id); if(!t) return;
+    var head=el('tr');
+    ['#','板块','涨跌幅','主力净流入(亿)'].forEach(function(h,i){ var th=el('th',i>=2?'num':null,h); head.appendChild(th); });
+    t.appendChild(el('thead')).appendChild(head);
+    var tb=el('tbody');
+    rows.forEach(function(x,i){
+      var tr=el('tr');
+      tr.appendChild(el('td'),null).appendChild(el('span','mf-rank',String(i+1)));
+      tr.appendChild(el('td',null,x.name));
+      tr.appendChild(el('td','num '+(x.change>0?'up':x.change<0?'down':''),pct(x.change)));
+      var td=el('td','num '+(x.flow>0?'up':'down'));
+      td.appendChild(document.createTextNode((x.flow>0?'+':'')+fmt(x.flow,2)));
+      var bar=el('span','mf-bar '+(x.flow>0?'in':'out'));
+      var inner=el('i'); inner.style.width=Math.max(4,Math.min(100,Math.abs(x.flow)/maxAbs*100))+'%';
+      bar.appendChild(inner); td.appendChild(bar); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+  }
+  function fillBroad(rows){
+    var t=document.getElementById('mf-broad'); if(!t) return; t.textContent='';
+    var head=el('tr'); ['指数','最新','涨跌幅','成交额(亿)'].forEach(function(h,i){ head.appendChild(el('th',i>=1?'num':null,h)); });
+    t.appendChild(el('thead')).appendChild(head);
+    var tb=el('tbody');
+    rows.forEach(function(x){
+      var tr=el('tr'); tr.appendChild(el('td',null,x.name));
+      tr.appendChild(el('td','num',x.close==null?'—':fmt(x.close,1)));
+      tr.appendChild(el('td','num '+(x.change>0?'up':x.change<0?'down':''),pct(x.change)));
+      tr.appendChild(el('td','num',fmt(x.amount,1)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+  }
+  function fillEtf(rows){
+    var t=document.getElementById('mf-etf'); if(!t) return; t.textContent='';
+    var head=el('tr'); ['ETF','涨跌幅','成交额(亿)'].forEach(function(h,i){ head.appendChild(el('th',i>=1?'num':null,h)); });
+    t.appendChild(el('thead')).appendChild(head);
+    var tb=el('tbody');
+    rows.forEach(function(x){
+      var tr=el('tr');
+      var td=el('td'); var a=el('a',null,x.name); a.href='https://stockpage.10jqka.com.cn/'+String(x.code).split('.')[0]+'/'; a.target='_blank'; a.rel='noopener'; a.style.color='#0f172a'; a.style.textDecoration='none'; td.appendChild(a); tr.appendChild(td);
+      tr.appendChild(el('td','num '+(x.chg>0?'up':x.chg<0?'down':''),pct(x.chg)));
+      tr.appendChild(el('td','num',fmt(x.amount,1)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+  }
+  fetch('moneyflow.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.sectors) throw new Error('empty');
+    var sec=d.sectors.filter(function(x){return x.flow!=null;});
+    var con=d.concepts.filter(function(x){return x.flow!=null;});
+    var inS=sec.slice().sort(function(a,b){return b.flow-a.flow;}).slice(0,8);
+    var outS=sec.slice().sort(function(a,b){return a.flow-b.flow;}).slice(0,8);
+    var inC=con.slice().sort(function(a,b){return b.flow-a.flow;}).slice(0,8);
+    var outC=con.slice().sort(function(a,b){return a.flow-b.flow;}).slice(0,8);
+    var mx=Math.max.apply(null, sec.concat(con).map(function(x){return Math.abs(x.flow);}))||1;
+    fillTable('mf-ind-in',inS,'in',mx); fillTable('mf-ind-out',outS,'out',mx);
+    fillTable('mf-con-in',inC,'in',mx); fillTable('mf-con-out',outC,'out',mx);
+    fillBroad((d.broad||[]).filter(function(x){return x.change!=null;}));
+    fillEtf(d.etfs||[]);
+    var sub=document.getElementById('mf-sub');
+    var inflow=sec.filter(function(x){return x.flow>0;}).length, outflow=sec.filter(function(x){return x.flow<0;}).length;
+    if(sub) sub.textContent='共 '+sec.length+' 个二级行业：主力净流入 '+inflow+' 个、净流出 '+outflow+' 个 · 更新于 '+(d.updated_at||'')+' · 数据来源：同花顺问财';
+  }).catch(function(){ var sub=document.getElementById('mf-sub'); if(sub) sub.textContent='主力资金数据加载失败（moneyflow.json）。'; });
 })();
 </script>
 <script type="application/json" id="briefs-seed">{
