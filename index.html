@@ -1564,6 +1564,48 @@ main button, .dashboard-picker { border-radius:10px; }
       <table id="mp-table"><thead><tr><th>股票</th><th>分组</th><th>档位/分</th><th>最新价</th><th>涨跌幅</th><th>备注</th></tr></thead><tbody id="mp-body"></tbody></table>
     </div>
   </section>
+  <section class="panel" id="watch-window" aria-labelledby="ww-title">
+    <style>
+      #watch-window{margin:6px 0 8px;padding:12px 14px;border:1px solid #e6e8ef;border-radius:16px;background:#fff;min-width:0}
+      #watch-window h2{margin:0;font-size:15px}
+      #ww-note{margin:2px 0 0;font-size:11.5px;color:#94a3b8}
+      #quotes,.terminal{display:none!important}
+      .ww-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+      #ww-select{flex:1 1 200px;min-width:160px;height:36px;border:1px solid #e6e8ef;border-radius:10px;padding:0 10px;font-size:12.5px;background:#fff;color:#0f172a}
+      #ww-add{height:36px;border:0;border-radius:10px;padding:0 14px;background:#3b82f6;color:#fff;font-size:12.5px;cursor:pointer}
+      .ww-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+      .ww-card{position:relative;border:1px solid #e6e8ef;border-radius:12px;padding:9px 10px;background:#fff;cursor:pointer;min-width:0}
+      .ww-card[aria-pressed="true"]{border-color:#3b82f6;background:#f8fbff}
+      .ww-card b{display:block;font-size:12.5px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ww-card .ww-code{font-size:10.5px;color:#94a3b8}
+      .ww-card .ww-price{font-size:15px;font-weight:650;margin-top:2px;color:#0f172a}
+      .ww-card .ww-chg{font-size:11.5px}
+      .ww-card .ww-tags{font-size:10.5px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ww-card .ww-x{position:absolute;top:3px;right:5px;border:0;background:transparent;color:#cbd5e1;font-size:14px;cursor:pointer;padding:2px;line-height:1}
+      .ww-up{color:#d94a3d}.ww-down{color:#1b9e6b}
+      @media (max-width:640px){ .ww-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+      .ww-strip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px}
+      .ww-strip-head span{font-size:12px;color:#64748b}
+      .ww-strip-head .ww-arrows button{width:28px;height:28px;border:1px solid #e6e8ef;background:#fff;border-radius:8px;color:#64748b;font-size:15px;line-height:1;cursor:pointer;margin-left:4px}
+      .ww-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+      .ww-mini{flex:0 0 118px;border:1px solid #e6e8ef;border-radius:12px;padding:8px 9px;background:#fff;cursor:pointer;min-width:0}
+      .ww-mini[aria-pressed="true"]{border-color:#3b82f6;background:#f8fbff}
+      .ww-mini b{display:block;font-size:12px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ww-mini .ww-code{font-size:10px;color:#94a3b8}
+      .ww-mini .ww-price{font-size:13.5px;font-weight:650;margin-top:1px;color:#0f172a}
+      .ww-mini .ww-chg{font-size:11px}
+    </style>
+    <div class="mp-head">
+      <div><h2 id="ww-title">观察窗口</h2><p id="ww-note">正在载入…</p></div>
+    </div>
+    <div class="ww-controls">
+      <select id="ww-select" aria-label="从监控池选择标的"></select>
+      <button type="button" id="ww-add">+ 加入观察窗口</button>
+    </div>
+    <div class="ww-grid" id="ww-cards"></div>
+    <div class="ww-strip-head"><span id="ww-strip-title">全部监控池 · 可滚动浏览</span><div class="ww-arrows"><button type="button" id="ww-prev" aria-label="向左滚动">‹</button><button type="button" id="ww-next" aria-label="向右滚动">›</button></div></div>
+    <div class="ww-strip" id="ww-strip"></div>
+  </section>
   <section id="hx-live" class="panel" aria-labelledby="hx-live-title">
   <style>
     #hx-live{margin:6px 0 8px;padding:9px 11px;border:1px solid var(--border,rgba(15,23,42,.08));border-radius:11px;background:var(--panel,#ffffff);color:var(--text,#0f172a);min-width:0;grid-column:1/-1;box-shadow:var(--shadow,0 1px 2px rgba(15,23,42,.04))}
@@ -1589,7 +1631,6 @@ main button, .dashboard-picker { border-radius:10px; }
   <div id="hx-live-chart" hidden></div>
 </section>
 
-<h2 class="section-divider" style="font-size:15px;margin:14px 0 6px">重点样本走势</h2>
 <div class="quotes" id="quotes" role="group" aria-label="切换查看走势"></div>
   <div class="terminal">
     <section class="panel chart-panel" aria-labelledby="chart-title">
@@ -4945,6 +4986,77 @@ const renderInvestorReview = createInvestorReview();
     if(note) note.textContent='覆盖建仓候选、跟踪、短线热点、擒妖、波段、多因子、事件与热榜 · 更新于 '+(M.updated_at||'—')+' · 点击任意行切换上方实时行情';
     var cnt=document.getElementById('mp-count'); if(cnt) cnt.textContent='共 '+rows.length+' 只';
   }
+  var WKEY='tangu_watch_v1', wcur='';
+  function num2(v){ return (v==null||isNaN(v))?'—':Number(v).toFixed(2); }
+  function initWatch(M){
+    var sel=document.getElementById('ww-select'), add=document.getElementById('ww-add'), box=document.getElementById('ww-cards');
+    if(!sel||!add||!box) return;
+    var watch=[];
+    try{ watch=JSON.parse(localStorage.getItem(WKEY)||'[]')||[]; }catch(e){ watch=[]; }
+    var known={}; M.items.forEach(function(it){ known[it.code]=1; });
+    watch=watch.filter(function(c){ return known[c]; });
+    if(!watch.length){ watch=M.items.filter(function(it){ return it.groups.indexOf('建仓候选')>=0; }).slice(0,5).map(function(it){ return it.code; }); }
+    function save(){ try{ localStorage.setItem(WKEY,JSON.stringify(watch)); }catch(e){} }
+    sel.textContent='';
+    M.items.forEach(function(it){
+      var o=document.createElement('option'); o.value=it.code;
+      o.textContent=it.name+' '+String(it.code).split('.')[0]+' · '+(it.groups||[]).join('/');
+      sel.appendChild(o);
+    });
+    add.onclick=function(){
+      var c=sel.value; if(!c) return;
+      if(watch.indexOf(c)<0){ if(watch.length>=8) watch.shift(); watch.push(c); save(); }
+      wcur=c; if(window.__hxLiveSelect) window.__hxLiveSelect(c);
+      paintWatch(); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    function paintWatch(){
+      box.textContent='';
+      box.style.display=watch.length?'grid':'block';
+      watch.forEach(function(code){
+        var it=M.items.filter(function(x){ return x.code===code; })[0];
+        if(!it) return;
+        var card=el('div','ww-card'); card.setAttribute('aria-pressed',String(code===wcur));
+        var x=el('button','ww-x','×'); x.title='移出观察窗口';
+        x.onclick=function(ev){ ev.stopPropagation(); watch=watch.filter(function(c){ return c!==code; }); save(); paintWatch(); };
+        card.appendChild(x);
+        card.appendChild(el('b',null,it.name));
+        card.appendChild(el('span','ww-code',String(it.code).split('.')[0]));
+        card.appendChild(el('div','ww-price',num2(it.price)));
+        var chg=el('div','ww-chg '+(it.chg>0?'ww-up':it.chg<0?'ww-down':''),it.chg==null?'—':((it.chg>0?'+':'')+num2(it.chg)+'%'));
+        card.appendChild(chg);
+        card.appendChild(el('div','ww-tags',(it.tier?it.tier+' 档 ':'')+(it.score!=null?it.score+' 分 · ':'')+(it.note||(it.groups||[]).join('/'))));
+        card.onclick=function(){ wcur=code; if(window.__hxLiveSelect) window.__hxLiveSelect(code); paintWatch(); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); };
+        box.appendChild(card);
+      });
+      if(!watch.length){ var em=el('p','desk-sub','观察窗口为空，请从上方选择监控池标的并点击「加入观察窗口」。'); em.style.margin='6px 0'; box.appendChild(em); }
+      var n=document.getElementById('ww-note');
+      if(n) n.textContent='上方为已选观察窗口（最多 8 个，默认建仓候选）· 下方可左右滚动浏览监控池全部 '+M.count+' 只 · 点击任意卡片切换下方「盘中实时行情」的分时/日K';
+      var st=document.getElementById('ww-strip');
+      if(st && !st.children.length){
+        M.items.forEach(function(it){
+          var mc=el('div','ww-mini'); mc.setAttribute('data-code',it.code);
+          mc.appendChild(el('b',null,it.name));
+          mc.appendChild(el('span','ww-code',String(it.code).split('.')[0]));
+          mc.appendChild(el('div','ww-price',num2(it.price)));
+          mc.appendChild(el('div','ww-chg '+(it.chg>0?'ww-up':it.chg<0?'ww-down':''),it.chg==null?'—':((it.chg>0?'+':'')+num2(it.chg)+'%')));
+          mc.onclick=function(){
+            wcur=it.code;
+            if(watch.indexOf(it.code)<0){ if(watch.length>=8) watch.shift(); watch.push(it.code); save(); }
+            if(window.__hxLiveSelect) window.__hxLiveSelect(it.code);
+            paintWatch();
+            var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'});
+          };
+          st.appendChild(mc);
+        });
+      }
+      if(st) Array.prototype.forEach.call(st.children,function(c){ c.setAttribute('aria-pressed',String(c.getAttribute('data-code')===wcur)); });
+
+    }
+    var prevBtn=document.getElementById('ww-prev'), nextBtn=document.getElementById('ww-next');
+    if(prevBtn) prevBtn.onclick=function(){ var st=document.getElementById('ww-strip'); if(st) st.scrollBy({left:-300,behavior:'smooth'}); };
+    if(nextBtn) nextBtn.onclick=function(){ var st=document.getElementById('ww-strip'); if(st) st.scrollBy({left:300,behavior:'smooth'}); };
+    paintWatch();
+  }
   fetch('monitor.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
     if(!d||!d.items) throw new Error('empty');
     M=d;
@@ -4955,6 +5067,7 @@ const renderInvestorReview = createInvestorReview();
       f.appendChild(b);
     });
     paint();
+    initWatch(d);
     try{
       var cfg=JSON.parse(document.getElementById('hx-live-config').textContent);
       var seen={}, list=[];
