@@ -1285,35 +1285,60 @@ main button, .dashboard-picker { border-radius:10px; }
 .tab-hidden { display:none !important; }
 @media (max-width:640px) { .tabs button { font-size:14px; padding:7px 11px 11px; } .hero-sub { font-size:13px; } }
 </style>
-<style id="agents-skin">
-.agent-desk { margin:14px 0 0; }
-.agent-desk-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:0 0 14px; }
-.agent-eyebrow { margin:0 0 6px; color:#3b82f6; font-size:11px; font-weight:600; letter-spacing:.08em; }
-.agent-desk-head h2 { margin:0; font-size:20px; font-weight:600; letter-spacing:-.01em; }
-.agent-desk-note { margin:5px 0 0; color:#64748b; font-size:13px; }
-.agent-flow { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
-.agent-flow span { display:inline-flex; align-items:center; gap:5px; border:1px solid #e6e8ef; background:#fff; color:#475569; border-radius:999px; padding:5px 11px; font-size:12px; }
-.agent-flow span b { color:#3b82f6; font-weight:600; }
-.agent-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.agent-card { border:1px solid #e6e8ef; border-radius:16px; background:#fff; padding:16px 17px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04); display:flex; flex-direction:column; min-width:0; }
-.agent-card:hover { border-color:#cbd5e1; box-shadow:0 4px 14px rgba(15,23,42,.07); }
-.agent-top { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.agent-no { font-size:12px; font-weight:700; color:#3b82f6; letter-spacing:.04em; }
-.agent-grp { font-size:11px; padding:2px 7px; border-radius:999px; background:#eff6ff; color:#2563eb; font-weight:500; }
-.agent-grp[data-g="研究"] { background:#f5f3ff; color:#7c3aed; }
-.agent-grp[data-g="交易"] { background:#fff1f2; color:#e11d48; }
-.agent-grp[data-g="治理"] { background:#ecfdf5; color:#059669; }
-.agent-live { margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#94a3b8; }
-.agent-live::before { content:""; width:6px; height:6px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.14); }
-.agent-name { margin:0; font-size:16px; font-weight:600; color:#0f172a; }
-.agent-en { margin:2px 0 0; font-size:10.5px; color:#94a3b8; letter-spacing:.08em; }
-.agent-duty { margin:9px 0 0; font-size:12px; color:#64748b; line-height:1.55; min-height:38px; }
-.agent-out { margin:11px 0 0; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #eef1f6; }
-.agent-out strong { display:block; font-size:19px; font-weight:650; color:#0f172a; letter-spacing:-.01em; line-height:1.25; }
-.agent-out span { display:block; margin-top:2px; font-size:11.5px; color:#64748b; line-height:1.45; }
-.agent-line { margin:9px 0 0; font-size:11.5px; color:#94a3b8; line-height:1.5; overflow-wrap:anywhere; }
-@media (max-width:900px) { .agent-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:640px) { .agent-grid { grid-template-columns:1fr; } .agent-desk-head h2 { font-size:18px; } .agent-duty { min-height:0; } }
+<style id="desk-skin">
+.desk-section { margin:14px 0 0; }
+.desk-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:0 0 14px; }
+.desk-head-slim { align-items:center; margin:0 0 10px; }
+.desk-head-slim .desk-sub { margin:0; }
+.desk-eyebrow { margin:0 0 6px; color:#3b82f6; font-size:11px; font-weight:600; letter-spacing:.08em; }
+.desk-head h2 { margin:0; font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.desk-sub { margin:5px 0 0; color:#64748b; font-size:13px; }
+.desk-links { display:flex; gap:8px; flex-wrap:wrap; }
+.desk-links a { display:inline-flex; align-items:center; gap:4px; border:1px solid #e6e8ef; background:#fff; color:#2563eb; border-radius:999px; padding:6px 12px; font-size:12px; text-decoration:none; }
+.desk-links a:hover { border-color:#bfdbfe; background:#eff6ff; }
+.desk-h3 { margin:18px 0 8px; font-size:14px; font-weight:600; color:#0f172a; }
+.news-filters { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.news-filters button { border:1px solid #e6e8ef; background:#fff; color:#64748b; border-radius:999px; padding:4px 11px; font-size:12px; cursor:pointer; }
+.news-filters button[aria-pressed="true"] { background:#eff6ff; border-color:#bfdbfe; color:#2563eb; font-weight:600; }
+.news-list { display:flex; flex-direction:column; gap:8px; }
+.news-item { border:1px solid #e6e8ef; border-radius:14px; background:#fff; padding:12px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.news-item:hover { border-color:#cbd5e1; }
+.news-meta { display:flex; align-items:center; gap:8px; font-size:11.5px; color:#94a3b8; }
+.news-time { font-variant-numeric:tabular-nums; color:#64748b; }
+.news-cat { padding:1px 7px; border-radius:999px; background:#eff6ff; color:#2563eb; font-size:11px; }
+.news-cat[data-c="A股"] { background:#fff7ed; color:#c2410c; }
+.news-cat[data-c="海外"] { background:#f5f3ff; color:#7c3aed; }
+.news-cat[data-c="产业"] { background:#ecfdf5; color:#047857; }
+.news-cat[data-c="市场"] { background:#fef2f2; color:#b91c1c; }
+.news-cat[data-c="宏观"] { background:#f0f9ff; color:#0369a1; }
+.news-src { margin-left:auto; }
+.news-title { display:block; margin:6px 0 0; font-size:15.5px; font-weight:600; color:#0f172a; text-decoration:none; line-height:1.45; }
+.news-title:hover { color:#2563eb; }
+.news-arrow { display:inline-block; margin-left:4px; font-size:12px; color:#94a3b8; }
+.news-summary { margin:5px 0 0; font-size:12.5px; color:#64748b; line-height:1.6; }
+.review-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.review-card { text-align:left; border:1px solid #e6e8ef; border-radius:14px; background:#fff; padding:13px 15px; cursor:pointer; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+.review-card:hover { border-color:#bfdbfe; }
+.review-card span { display:block; font-size:11.5px; color:#94a3b8; }
+.review-card strong { display:block; margin-top:2px; font-size:19px; font-weight:650; color:#0f172a; letter-spacing:-.01em; }
+.review-card em { display:block; font-style:normal; margin-top:2px; font-size:11.5px; color:#64748b; }
+.review-card b.go { display:inline-block; margin-top:6px; font-size:11px; color:#3b82f6; font-weight:600; }
+.review-narrative { margin:14px 0 0; border:1px solid #e6e8ef; border-radius:14px; background:#fff; padding:4px 16px; }
+.review-narrative p { margin:11px 0; font-size:13.5px; color:#334155; line-height:1.75; }
+.review-narrative b { color:#0f172a; font-weight:600; }
+.review-links { display:flex; flex-direction:column; gap:6px; }
+.review-link { display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px solid #e6e8ef; border-radius:10px; background:#fff; padding:9px 13px; font-size:13px; color:#334155; cursor:pointer; text-align:left; }
+.review-link:hover { border-color:#bfdbfe; color:#2563eb; }
+.review-link .arrow { color:#94a3b8; font-size:12px; }
+.review-notes { display:flex; flex-direction:column; gap:6px; }
+.review-notes details { border:1px solid #e6e8ef; border-radius:10px; background:#fff; padding:0 13px; }
+.review-notes summary { cursor:pointer; padding:10px 18px 10px 0; font-size:12.5px; color:#475569; line-height:1.55; list-style:none; position:relative; }
+.review-notes summary::-webkit-details-marker { display:none; }
+.review-notes summary::after { content:"＋"; position:absolute; right:0; top:9px; color:#94a3b8; font-size:14px; }
+.review-notes details[open] summary::after { content:"－"; }
+.review-notes details p { margin:0 0 11px; font-size:12px; color:#64748b; line-height:1.65; border-top:1px dashed #eef1f6; padding-top:8px; }
+@media (max-width:900px) { .review-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .review-grid { grid-template-columns:1fr; } .desk-head h2 { font-size:18px; } }
 </style>
 </head>
 <body>
@@ -1337,7 +1362,6 @@ main button, .dashboard-picker { border-radius:10px; }
 <main data-profile="custom">
   <nav class="tabs" id="page-tabs" role="tablist" aria-label="栏目">
     <button type="button" role="tab" data-tab="overview" aria-selected="true">总览</button>
-    <button type="button" role="tab" data-tab="agents" aria-selected="false">智能岗位</button>
     <button type="button" role="tab" data-tab="pools" aria-selected="false">候选池</button>
     <button type="button" role="tab" data-tab="monitor" aria-selected="false">盘中监控</button>
     <button type="button" role="tab" data-tab="hot" aria-selected="false">热点</button>
@@ -1362,16 +1386,27 @@ main button, .dashboard-picker { border-radius:10px; }
   </header>
   <dl class="analysis-kpis" id="analysis-kpis" aria-label="复盘指标"></dl>
   <div class="analysis-panels" id="analysis-panels"></div>
-  <section class="agent-desk tab-block" id="agent-desk" data-tab="agents" aria-labelledby="agent-desk-title">
-    <header class="agent-desk-head">
-      <div>
-        <p class="agent-eyebrow">WORKFORCE MAP · 11 ROLES</p>
-        <h2 id="agent-desk-title">岗位分工与实时产出</h2>
-        <p class="agent-desk-note" id="agent-desk-note">11 个岗位，随每次快照刷新同步。</p>
+  <section class="desk-section tab-block" id="news-desk" data-tab="news">
+    <header class="desk-head desk-head-slim">
+      <p class="desk-sub" id="news-sub">正在载入资讯…</p>
+      <div class="desk-links">
+        <a href="https://news.10jqka.com.cn/realtimenews.html" target="_blank" rel="noopener">同花顺 7×24 快讯 ↗</a>
+        <a href="https://kuaixun.eastmoney.com/" target="_blank" rel="noopener">东方财富 7×24 ↗</a>
       </div>
     </header>
-    <div class="agent-flow" id="agent-flow"></div>
-    <div class="agent-grid" id="agent-grid"></div>
+    <div class="news-filters" id="news-filters" role="tablist" aria-label="资讯分类"></div>
+    <div class="news-list" id="news-list"></div>
+  </section>
+  <section class="desk-section tab-block" id="review-desk" data-tab="review">
+    <header class="desk-head desk-head-slim">
+      <p class="desk-sub" id="review-sub">正在载入复盘…</p>
+    </header>
+    <div class="review-grid" id="review-grid"></div>
+    <div class="review-narrative" id="review-narrative"></div>
+    <h3 class="desk-h3">核对清单（点击跳转对应栏目）</h3>
+    <div class="review-links" id="review-links"></div>
+    <h3 class="desk-h3">数据口径（点击展开）</h3>
+    <div class="review-notes" id="review-notes"></div>
   </section>
   <section class="panel indicators-panel" id="indicators-panel" aria-labelledby="indicators-title" hidden>
     <header class="panel-head">
@@ -3683,7 +3718,7 @@ const renderInvestorReview = createInvestorReview();
         summary.textContent = '专题沿用 ' + stamp.format(carried) + ' 的快照。' + summary.textContent;
       }
       render();
-      try { if (window.__agentDeskRender) window.__agentDeskRender(state.review, value); } catch (e) {}
+      try { if (window.__deskRender) window.__deskRender(state.review, value); } catch (e) {}
       if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
         if (profile === 'debug') window.dispatchEvent(new CustomEvent('dashboard:snapshot', {detail: state}));
         window.dispatchEvent(new CustomEvent('dashboard:symbols', {detail: state.instruments}));
@@ -4032,15 +4067,14 @@ const renderInvestorReview = createInvestorReview();
     pools:    {en:'STRATEGY POOLS', title:'策略候选池', sub:'短线热点 · 擒妖战法 · 日频波段 · 中长线多因子 · 事件驱动'},
     monitor:  {en:'LIVE MONITOR', title:'盘中监控', sub:'关联行情 · 实时分时 · 日K'},
     hot:      {en:'SENTIMENT RADAR', title:'舆情与热点', sub:'概念资金 · 热股人气'},
-    news:     {en:'NEWS SCOUT', title:'资讯库', sub:'本期要闻'},
-    review:   {en:'REVIEW', title:'复盘与数据口径', sub:'技术指标 · 本次数据口径'},
-    agents:   {en:'AI AGENT DESK', title:'AI 岗位分工', sub:'11 个岗位 · 情报 → 研究 → 交易 → 治理'}
+    news:     {en:'NEWS SCOUT', title:'财经资讯', sub:'7×24 快讯 · 政策 / A股 / 海外 / 产业 · 点击看原文'},
+    review:   {en:'REVIEW', title:'盘后复盘', sub:'复盘结论 · 技术指标 · 核对清单 · 数据口径'}
   };
   var MAP = {
     '主要指数当日涨跌':'overview', '行业热力':'overview', '涨停梯队':'overview',
     '短线热点池':'pools', '擒妖战法池':'pools', '日频波段池':'pools', '中长线多因子池':'pools', '事件驱动池':'pools',
     '概念主力净流入 TOP8':'hot', '热股人气榜':'hot',
-    '本期要闻':'news', '本次数据口径':'review'
+    '本期要闻':'legacy-news', '本次数据口径':'legacy-review'
   };
   var cur = 'overview';
   var nav = document.getElementById('page-tabs');
@@ -4067,7 +4101,7 @@ const renderInvestorReview = createInvestorReview();
       p.classList.add('tab-block');
     });
     [['#analysis-summary','overview'], ['#analysis-kpis','overview'], ['#indicators-panel','review'],
-     ['#agent-desk','agents'], ['#hx-live','monitor'], ['#quotes','monitor'], ['.terminal','monitor']].forEach(function(pair){
+     ['#hx-live','monitor'], ['#quotes','monitor'], ['.terminal','monitor']].forEach(function(pair){
        var e = document.querySelector(pair[0]);
        if (e) { e.setAttribute('data-tab', pair[1]); e.classList.add('tab-block'); }
     });
@@ -4082,6 +4116,7 @@ const renderInvestorReview = createInvestorReview();
     try { history.replaceState(null, '', id === 'overview' ? location.pathname + location.search : '#' + id); } catch(e){}
     window.scrollTo({ top:0, behavior:'smooth' });
   }
+  window.__tanguGo = go;
 
   nav.addEventListener('click', function(ev){
     var b = ev.target.closest ? ev.target.closest('button[data-tab]') : null;
@@ -4097,190 +4132,368 @@ const renderInvestorReview = createInvestorReview();
   if (host) mo.observe(host, { childList:true });
 })();
 </script>
+<script type="application/json" id="news-seed">{
+ "updated_at": "2026-12-23 22:10",
+ "source": "同花顺 / 东方财富 / 财联社 / 新浪财经等公开报道",
+ "items": [
+  {
+   "time": "2026-12-23 20:36",
+   "cat": "A股",
+   "source": "微博",
+   "title": "收盘总结：沪指失守 3600 点，成交额缩至 1.31 万亿",
+   "summary": "沪指跌 0.68% 报 3578.63 点，深成指跌 1.73%，创业板指跌 2.52%；成交额较前一日少 1230 亿，超 4800 股下跌，银行涨 1.34% 领涨。",
+   "url": "https://m.weibo.cn/detail/5379387606176265"
+  },
+  {
+   "time": "2026-12-23 17:54",
+   "cat": "海外",
+   "source": "新浪财经",
+   "title": "标普下调英伟达信用评级至 AA-",
+   "summary": "标普将英伟达长期发行人信用评级从 AA 下调至 AA-，展望负面；理由为治理与潜在出口管制违规风险。英伟达周二收跌 4.6%。",
+   "url": "https://finance.sina.com.cn/stock/usstock/c/2026-12-23/doc-inkfcifh0873534.shtml"
+  },
+  {
+   "time": "2026-12-23 17:13",
+   "cat": "产业",
+   "source": "微博",
+   "title": "每日财经要闻：固态电池安全国标启动、覆铜板投资潮、众生睿创 22 亿美元授权",
+   "summary": "和铂医药与阿斯利康达成授权；央行 12 月 22 日开展 2470 亿元隔夜逆回购、净回笼 1490 亿元；美联储 1 月加息 25bp 概率 85%。",
+   "url": "https://m.weibo.cn/detail/5379336299611962"
+  },
+  {
+   "time": "2026-12-23 16:39",
+   "cat": "A股",
+   "source": "财联社",
+   "title": "每日收评：双创指数均跌超 2%，全市场超 4800 股收绿",
+   "summary": "两市成交额 1.31 万亿，缩量 1230 亿；光刻机、光刻胶、食品、量子科技逆势活跃，算力硬件方向集体下跌，中际旭创创年内新低。",
+   "url": "https://www.cls.cn/detail/xk/2570412"
+  },
+  {
+   "time": "2026-12-23 15:07",
+   "cat": "A股",
+   "source": "格隆汇",
+   "title": "A股收评：创业板指、科创50 均跌超 2%，AI 硬件板块集体下挫",
+   "summary": "沪指跌 0.68% 报 3578.63 点，深成指跌 1.73%，创业板指跌 2.52%，北证50 跌 2.84%；银行股逆势上涨，青岛银行、杭州银行、招商银行涨超 2%。",
+   "url": "https://www.gelonghui.com/live/2825026"
+  },
+  {
+   "time": "2026-12-23 13:02",
+   "cat": "海外",
+   "source": "东方财富",
+   "title": "WTI 涨 3.27% 至 84.34 美元，布伦特升至 93.90 美元",
+   "summary": "过去五个交易日国际油价累计上涨超 12%；沙特能源设施与霍尔木兹海峡船只遇袭，金价跌破 3600 美元。",
+   "url": "https://fund.eastmoney.com/a/202612233962226652.html"
+  },
+  {
+   "time": "2026-12-23 11:13",
+   "cat": "政策",
+   "source": "新浪财经",
+   "title": "中国支持民企主动谋划发起人工智能等领域重大项目",
+   "summary": "发改委等八部门方案明确：人工智能、集成电路、具身智能、生物制造等领域重大项目，符合条件的可按程序列为国家重大项目。",
+   "url": "https://news.sina.com.cn/zx/gj/2026-12-23/doc-inkfasik7836063.shtml"
+  },
+  {
+   "time": "2026-12-23 10:44",
+   "cat": "海外",
+   "source": "联合早报",
+   "title": "中东袭击事件 国际原油期货价涨逾 3% 至每桶 93 美元",
+   "summary": "布伦特原油结算价涨 3.63% 至 93.90 美元，WTI 涨 3.3% 报 84.34 美元；胡塞武装称袭击沙特吉赞港、阿美设施，伊朗称霍尔木兹 4 艘油轮遇袭。",
+   "url": "https://www.zaobao.com.sg/finance/world/story20261223-10194523"
+  },
+  {
+   "time": "2026-12-23 08:58",
+   "cat": "海外",
+   "source": "快科技",
+   "title": "美国出口管制新规下 芯片股暴跌：英伟达跌超 4%，标普下调评级",
+   "summary": "费城半导体指数大跌 4.57%，30 只成份股仅微芯科技一只上涨；英伟达收跌 4.6%，评级由 AA 下调至 AA-。",
+   "url": "http://app.myzaker.com/news/article.php?pk=6b2b19978e9f096b9347a80f"
+  },
+  {
+   "time": "2026-12-23 08:50",
+   "cat": "政策",
+   "source": "Mysteel",
+   "title": "八部门：支持民企主动谋划发起人工智能、具身智能、新型储能等重大项目",
+   "summary": "支持民营企业建设行业共性技术平台、中试验证平台、检验检测中心、人工智能应用中试基地，推出一批标志性重大应用场景项目。",
+   "url": "https://news.mysteel.com/a/26122308/3DCE3E78F3050696.html"
+  },
+  {
+   "time": "2026-12-23 08:45",
+   "cat": "产业",
+   "source": "雪球",
+   "title": "小鹏 Robotaxi 广州向公众开放；源杰科技再获 24.6 亿元订单",
+   "summary": "源杰科技公告收到大功率激光器芯片采购订单约 24.6 亿元，一周两单合计 42.4 亿元；京东集团将向追觅科技注资。",
+   "url": "https://www.xueqiu.com/6638978246/421949793"
+  },
+  {
+   "time": "2026-12-23 08:21",
+   "cat": "海外",
+   "source": "搜狐财经",
+   "title": "美股芯片股集体重挫，费城半导体指数跌 4.57%",
+   "summary": "纳指跌 1.08% 终结四连涨，标普 500 跌 0.42%，道指微跌 0.04%；英伟达单日市值蒸发约 1562 亿美元。",
+   "url": "https://www.sohu.com/a/1118549685_114984"
+  },
+  {
+   "time": "2026-12-23 07:11",
+   "cat": "政策",
+   "source": "扬子晚报",
+   "title": "美通过出口管制现代化法案，商务部：性质恶劣",
+   "summary": "商务部称法案泛化国家安全、严重破坏国际经贸秩序；如美方一意孤行，中方必将坚决采取措施予以反制。",
+   "url": "https://epaper.yzwb.net/pc/con/202612/23/content_1616899.html"
+  },
+  {
+   "time": "2026-12-23 06:33",
+   "cat": "市场",
+   "source": "中金在线",
+   "title": "12 月 23 日重要财经资讯汇总",
+   "summary": "美股三大指数终结四连涨；A50 涨 0.24%，纳斯达克中国金龙指数收涨 1.19%；多只宽基 ETF 爆量成交，沪深300ETF 华泰柏瑞成交 195.6 亿。",
+   "url": "http://mp.cnfol.com/8601/article/1797978822-142826266.html"
+  },
+  {
+   "time": "2026-12-23 06:03",
+   "cat": "市场",
+   "source": "东方财富",
+   "title": "四大证券报头版头条精华：八部门发文、覆铜板、京东注资追觅",
+   "summary": "八部门发文支持民企参与国家重大项目建设；涨价潮催生投资热，覆铜板行业打响高端化卡位战；京东集团将向追觅科技注资。",
+   "url": "https://fund.eastmoney.com/a/202612233961613668.html"
+  },
+  {
+   "time": "2026-12-23 05:54",
+   "cat": "宏观",
+   "source": "东方财富",
+   "title": "经济日报财经早餐【12 月 23 日】",
+   "summary": "全年交通固定资产投资预计达 3.4 万亿元；今年新增高铁里程约 2000 公里、高速公路约 5500 公里；快递年业务量首破 2000 亿件。",
+   "url": "https://finance.eastmoney.com/news/1352,202612233961643956.html"
+  },
+  {
+   "time": "2026-12-22 17:20",
+   "cat": "政策",
+   "source": "钢之家",
+   "title": "发改委等 8 部门印发《民营企业参与国家重大项目建设实施方案》",
+   "summary": "支持民企参与铁路、核电、水电及人工智能、集成电路、具身智能、量子科技等国家重大项目；严禁“名股实债”等假投资。",
+   "url": "https://www.steelhome.com/detailspage.php?nid=4817293&ntype=n"
+  },
+  {
+   "time": "2026-12-22 15:25",
+   "cat": "政策",
+   "source": "同花顺",
+   "title": "商务部回应美 2026 年出口管制现代化法案：将坚决反制",
+   "summary": "商务部新闻发言人：美方泛化国家安全、违背市场规律、严重冲击全球产供链稳定；中方必将坚决采取措施予以反制。",
+   "url": "http://stock.10jqka.com.cn/20261222/c683138643.shtml"
+  },
+  {
+   "time": "2026-12-22 13:44",
+   "cat": "政策",
+   "source": "新浪财经",
+   "title": "商务部新闻发言人就出口管制法案答记者问",
+   "summary": "中方强烈敦促美方立即停止错误做法，与中方相向而行，共同落实好两国元首重要共识。",
+   "url": "http://cj.sina.com.cn/articles/view/5835524730/15bd30a7a02002duaf"
+  }
+ ]
+}</script>
 <script>
-/* ===== 智能岗位：11 个岗位 + 实时产出（随快照刷新重算） ===== */
+/* ===== 资讯流 + 盘后复盘（可点击 / 可展开） ===== */
 (function(){
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function num(v){ return typeof v==='number' && isFinite(v) ? v : null; }
-  function pct(v){ var n=num(v); return n===null?'—':(n>0?'+':'')+n.toFixed(2)+'%'; }
-  function tag(tagName, cls, text){ var e=document.createElement(tagName); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function pnl(v){ var n=num(v); return n===null?'—':(n>0?'+':'')+n.toFixed(2)+'%'; }
+  function go(tab){ if(typeof window.__tanguGo==='function') window.__tanguGo(tab); }
 
-  function paint(review, st){
-    var grid=document.getElementById('agent-grid');
-    if(!grid || !review) return;
+  /* ---------- 资讯 ---------- */
+  var newsData={updated_at:'',items:[]};
+  (function(){ var n=document.getElementById('news-seed'); if(n){ try{ newsData=JSON.parse(n.textContent)||newsData; }catch(e){} } })();
+  var curCat='全部';
+
+  function paintNews(){
+    var items=newsData.items||[];
+    var sub=document.getElementById('news-sub');
+    if(sub) sub.textContent='更新于 '+(newsData.updated_at||'—')+' · 共 '+items.length+' 条 · 按时间倒序 · 点击标题看原文';
+    var cats=['全部']; items.forEach(function(it){ if(cats.indexOf(it.cat)<0) cats.push(it.cat); });
+    var fb=document.getElementById('news-filters');
+    if(fb){
+      fb.textContent='';
+      cats.forEach(function(c){
+        var b=el('button', null, c+' '+(c==='全部'?items.length:items.filter(function(i){return i.cat===c;}).length));
+        b.type='button'; b.setAttribute('aria-pressed', c===curCat?'true':'false');
+        b.onclick=function(){ curCat=c; paintNews(); };
+        fb.appendChild(b);
+      });
+    }
+    var list=document.getElementById('news-list'); if(!list) return;
+    list.textContent='';
+    items.filter(function(it){return curCat==='全部'||it.cat===curCat;}).forEach(function(it){
+      var art=el('article','news-item');
+      var meta=el('div','news-meta');
+      meta.appendChild(el('span','news-time', (it.time||'').slice(5)));
+      var c=el('span','news-cat', it.cat||'资讯'); c.setAttribute('data-c', it.cat||''); meta.appendChild(c);
+      meta.appendChild(el('span','news-src', it.source||''));
+      art.appendChild(meta);
+      var a=el('a','news-title'); a.href=it.url||'#'; a.target='_blank'; a.rel='noopener';
+      a.appendChild(document.createTextNode(it.title||''));
+      a.appendChild(el('span','news-arrow','↗'));
+      art.appendChild(a);
+      if(it.summary) art.appendChild(el('p','news-summary', it.summary));
+      list.appendChild(art);
+    });
+  }
+
+  function pullNews(){
+    if(location.protocol!=='https:' && location.protocol!=='http:') return;
+    try {
+      fetch('news.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(d&&d.updated_at&&d.updated_at!==newsData.updated_at){ newsData=d; paintNews(); }
+      }).catch(function(){});
+    } catch(e){}
+  }
+  paintNews(); pullNews(); setInterval(pullNews, 300000);
+
+  /* ---------- 复盘 ---------- */
+  var EXTRA=[
+    {k:'收盘快照', t:'时点：2026-12-23 15:00 收盘；抓取时间 17:33（北京时间）；来源：同花顺问财。页面「更新快照」或 15:40 盘后任务会重新取数。'},
+    {k:'行业热力', t:'同花顺二级行业；热力块面积∝成交额、颜色∝涨跌幅；概念榜已剔除融资融券、沪深股通等交易类标签。'},
+    {k:'日频波段池', t:'规则：收盘上穿 20 日均线、近 5 日涨幅>0、成交额>5 亿；剔除 ST / 北交所及 5 日涨幅>30%，按成交额取前 6。'},
+    {k:'中长线多因子池', t:'规则：连续 3 年 ROE>15%、PE(TTM)<25、股息率>2%、流通市值≥100 亿；按 ROE(2025)+股息率−PE/10 排序取前 6。'},
+    {k:'事件驱动池', t:'取近 7 天业绩预增、重大合同与股东增持公告，按公司去重；业绩预增口径为已披露业绩预告。'},
+    {k:'擒妖战法池', t:'2026H2 校准：A 档晋级率 37.8%、B 档 24.7%、基准 18.2%；A=封流比≥2 且首封≤10:00 且换手≤8，B=得分≥60。'},
+    {k:'建仓信号', t:'止损位=首板收盘×0.95；竞价高开 2–6%、量能≥前日 60% 才符合信号；高开>7% 或一字板不追；次日 14:50 未封板了结（T+1）。'},
+    {k:'本期要闻', t:'要闻已改为「资讯」栏目，按时间倒序并附原文链接。'}
+  ];
+
+  function paintReview(review, st){
+    if(!review) return;
     var T={}, C={}, kpi={};
     (review.tables||[]).forEach(function(t){ if(t&&t.title) T[t.title]=t; });
     (review.charts||[]).forEach(function(c){ if(c&&c.title) C[c.title]=c; });
     (review.kpis||[]).forEach(function(k){ if(k&&k.label) kpi[k.label]=String(k.value==null?'':k.value); });
 
-    var news=(T['本期要闻']||{rows:[]}).rows;
-    var cnNews=news.filter(function(r){ return ['国内','A股','港股'].indexOf(r[0])>=0; }).length;
-
-    var idx=C['主要指数当日涨跌'], idxMap={};
-    if(idx&&idx.option){
-      var ys=(idx.option.yAxis&&idx.option.yAxis.data)||[];
-      var ds=(idx.option.series&&idx.option.series[0]&&idx.option.series[0].data)||[];
+    var idxMap={};
+    var ic=C['主要指数当日涨跌'];
+    if(ic&&ic.option){
+      var ys=(ic.option.yAxis&&ic.option.yAxis.data)||[];
+      var ds=(ic.option.series&&ic.option.series[0]&&ic.option.series[0].data)||[];
       ys.forEach(function(n,i){ var d=ds[i]; idxMap[n]=num(d&&d.value!=null?d.value:d); });
     }
-
-    var snap=(st&&st.snapshot)||{};
-    var inst=(st&&st.instruments)||[];
-    var quotes=(st&&st.quotes)||[];
-    var mf=(T['中长线多因子池']||{rows:[]}).rows;
-    var sw=(T['日频波段池']||{rows:[]}).rows;
-    var ev=(T['事件驱动池']||{rows:[]}).rows;
-    var qy=(T['擒妖战法池']||{rows:[]}).rows;
-    var sp=(T['短线热点池']||{rows:[]}).rows;
-    var hot=(T['热股人气榜']||{rows:[]}).rows;
+    var sectors=[];
+    (review.charts||[]).forEach(function(c){ if(c&&c.type==='sector-heatmap'&&Array.isArray(c.sectors)) sectors=c.sectors; });
+    sectors=sectors.slice().sort(function(a,b){ return (b.change||0)-(a.change||0); });
 
     var cnames=[], cvals=[];
-    var cd=C['概念主力净流入 TOP8'];
-    if(cd&&cd.option){
-      cnames=(cd.option.yAxis&&cd.option.yAxis.data)||[];
-      cvals=((cd.option.series&&cd.option.series[0]&&cd.option.series[0].data)||[]).map(function(d){ return num(d&&d.value!=null?d.value:d)||0; });
+    var cc=C['概念主力净流入 TOP8'];
+    if(cc&&cc.option){
+      cnames=(cc.option.yAxis&&cc.option.yAxis.data)||[];
+      cvals=((cc.option.series&&cc.option.series[0]&&cc.option.series[0].data)||[]).map(function(d){ return num(d&&d.value!=null?d.value:d)||0; });
     }
-
     var lad=[];
     var lc=C['涨停梯队'];
-    if(lc&&lc.option&&lc.option.series&&lc.option.series[0]){
-      lad=(lc.option.series[0].data||[]).map(function(d){ return num(d&&d.value!=null?d.value:d)||0; });
-    }
-
+    if(lc&&lc.option&&lc.option.series&&lc.option.series[0]) lad=(lc.option.series[0].data||[]).map(function(d){return num(d&&d.value!=null?d.value:d)||0;});
+    var sp=(T['短线热点池']||{rows:[]}).rows;
+    var qy=(T['擒妖战法池']||{rows:[]}).rows;
+    var sw=(T['日频波段池']||{rows:[]}).rows;
+    var mf=(T['中长线多因子池']||{rows:[]}).rows;
+    var ev=(T['事件驱动池']||{rows:[]}).rows;
     var ab={A:0,B:0};
     qy.forEach(function(r){ if(r[0]==='A') ab.A++; else if(r[0]==='B') ab.B++; });
 
-    var swBest=null;
-    sw.forEach(function(r){ var c=r[3], v=c&&typeof c==='object'?num(c.value):num(c); if(v!==null&&(swBest===null||v>swBest)) swBest=v; });
-
-    var g={}, evGroups='';
-    ev.forEach(function(r){ g[r[0]]=(g[r[0]]||0)+1; });
-    evGroups=Object.keys(g).map(function(k){ return k+' '+g[k]; }).join(' · ')||'本轮无事件';
-
-    var rateA='—', rateB='—';
-    var qySub=(T['擒妖战法池']||{}).subtitle||'';
-    var rm=qySub.match(/A\s*([\d.]+)%\s*\/\s*B\s*([\d.]+)%/);
-    if(rm){ rateA=rm[1]; rateB=rm[2]; }
-
-    var upRatio=null, lu='—', ld='—';
     var mm=(kpi['上涨 / 下跌']||'').split('/');
-    if(mm.length===2){
-      var u=parseFloat(mm[0]), dn=parseFloat(mm[1]);
-      if(isFinite(u)&&isFinite(dn)&&u+dn>0) upRatio=100*u/(u+dn);
-    }
+    var up=null, down=null, ratio=null;
+    if(mm.length===2){ up=parseFloat(mm[0]); down=parseFloat(mm[1]); if(isFinite(up)&&isFinite(down)&&up+down>0) ratio=100*up/(up+down); }
+    var lu='—', ld='—';
     var lm=(kpi['涨停 / 跌停']||'').split('/');
     if(lm.length===2){ lu=lm[0].trim(); ld=lm[1].trim(); }
-    var temp = upRatio===null?'—':upRatio>=60?'偏暖':upRatio>=45?'中性':upRatio>=30?'偏冷':'冰点';
 
-    var labels={};
-    inst.forEach(function(i){ labels[String(i.code)]=i.label; });
-    var alerts=[];
-    quotes.forEach(function(q){
-      var ind=q.indicators||{};
-      var mo=num(ind.momentum20), rs=num(ind.rsi14);
-      if((mo!==null&&Math.abs(mo)>=60)||(rs!==null&&(rs>=80||rs<=20))){
-        alerts.push((labels[String(q.code)]||q.code)+(mo!==null?' 20日 '+(mo>0?'+':'')+mo.toFixed(0)+'%':'')+(rs!==null?' · RSI '+rs.toFixed(0):''));
-      }
-    });
-    var alert=alerts.length?('自选股极端波动：'+alerts.join('；')):'';
+    var cards=[];
+    function card(label, value, note, tab){
+      var b=el('button','review-card'); b.type='button';
+      b.appendChild(el('span', null, label));
+      b.appendChild(el('strong', null, value));
+      b.appendChild(el('em', null, note));
+      b.appendChild(el('b','go','查看'+({overview:'总览',pools:'候选池',hot:'热点',monitor:'盘中监控',news:'资讯',review:'复盘'}[tab]||'')+' →'));
+      b.onclick=function(){ go(tab); };
+      return b;
+    }
+    cards.push(card('上证指数', pnl(idxMap['上证指数']), '深成指 '+pnl(idxMap['深证成指'])+' · 创业板指 '+pnl(idxMap['创业板指']), 'overview'));
+    cards.push(card('上涨 / 下跌', kpi['上涨 / 下跌']||'—', ratio===null?'':('上涨占比 '+ratio.toFixed(1)+'%'), 'overview'));
+    cards.push(card('涨停 / 跌停', kpi['涨停 / 跌停']||'—', '首板 '+(lad[0]||0)+' · 2板 '+(lad[1]||0)+' · 5板+ '+(lad[4]||0), 'overview'));
+    if(sp.length) cards.push(card('最高连板', sp[0][0]+' '+sp[0][1], '封单 '+(sp[0][4]||'—')+' 亿 · 封成比 '+(sp[0][5]||'—')+'%', 'pools'));
+    if(sectors.length) cards.push(card('最强行业', sectors[0].name+' '+pnl(sectors[0].change), '成交 '+(sectors[0].turnover||'—')+' 亿 · 主力净流入 '+(sectors[0].flow||'—')+' 亿', 'overview'));
+    if(sectors.length) cards.push(card('最弱行业', sectors[sectors.length-1].name+' '+pnl(sectors[sectors.length-1].change), '主力净流出 '+(sectors[sectors.length-1].flow||'—')+' 亿', 'overview'));
+    if(cnames.length) cards.push(card('概念主力净流入', cnames[0]+' +'+(cvals[0]||0).toFixed(1)+'亿', '第 2 '+(cnames[1]||'—')+' +'+(cvals[1]||0).toFixed(1)+'亿', 'hot'));
+    cards.push(card('擒妖 A / B', ab.A+' / '+ab.B, '波段 '+sw.length+' · 多因子 '+mf.length+' · 事件 '+ev.length, 'pools'));
 
-    var summary=(typeof review.summary==='string'?review.summary:'').trim();
-    var brief = summary ? ('收盘简报：'+summary.slice(0,64)+(summary.length>64?'…':'')) : '本轮无简报';
+    var grid=document.getElementById('review-grid');
+    if(grid){ grid.textContent=''; cards.forEach(function(c){ grid.appendChild(c); }); }
 
-    var asof = st&&st.as_of ? st.as_of.slice(0,10)+' '+st.as_of.slice(11,16) : '—';
-    var note=document.getElementById('agent-desk-note');
-    if(note) note.textContent='11 个岗位 · 情报 → 研究 → 交易 → 风控 → 签发 → 复盘 · 当前快照 '+asof+' 自动同步';
+    var sub=document.getElementById('review-sub');
+    if(sub) sub.textContent='基于 '+((st&&st.as_of)?st.as_of.slice(0,10):'—')+' 收盘快照 · 点击卡片跳到对应栏目，数据口径可展开';
 
-    var items=[
-      {no:'01', grp:'情报', name:'国内情报官', en:'CN INTEL',
-       duty:'同花顺 / 东财公开快讯 · 识别政策、公告、公司事件 · 主题、情感、严重负面',
-       value: news.length+' 条',
-       detail:'国内/A股/港股 '+cnNews+' · 海外 '+(news.length-cnNews),
-       line: news.length?('头条：'+String(news[0][1])):'本轮未收录要闻'},
-      {no:'02', grp:'情报', name:'海外情报官', en:'GLOBAL INTEL',
-       duty:'海外宏观 · 央行 · 外盘 · 产业消息 · 维护 CNBC / Yahoo / MarketWatch / Fed / ECB RSS',
-       value:'纳指 '+pct(idxMap['纳斯达克']),
-       detail:'标普500 '+pct(idxMap['标普500'])+' · 道指 '+pct(idxMap['道琼斯']),
-       line:'恒指 '+pct(idxMap['恒生指数'])+' · 恒生科技 '+pct(idxMap['恒生科技'])},
-      {no:'03', grp:'研究', name:'数据与量化分析师', en:'QUANT DATA',
-       duty:'行情、估值、ROE、全市场代码表 · 数据源巡检 · 收盘后更新日线并计算确定性指标',
-       value:(snap.bars||'—')+' 个交易日',
-       detail:'关联标的 '+inst.length+' 只 · 指标 '+((snap.indicators||[]).length)+' 项',
-       line:'快照 '+(st&&st.as_of?st.as_of.slice(11,16):'—')+' · 源 '+((st&&st.source)||'同花顺问财')+' · '+(snap.note||'日线复核通过')},
-      {no:'04', grp:'研究', name:'多因子分析师', en:'MULTI-FACTOR',
-       duty:'价值 30% + 质量 22% + 动量 28% + 低波 20% · 输出中长线观察名单',
-       value: mf.length+' 只',
-       detail:'权重：价值30 · 质量22 · 动量28 · 低波20',
-       line: mf.length?('入选：'+mf.slice(0,4).map(function(r){return r[0];}).join('、')):'本轮无入选'},
-      {no:'05', grp:'研究', name:'日频波段交易分析师', en:'SWING TRADER',
-       duty:'MA / RSI / MACD、量比、ATR、突破与回踩形态 · 输出波段观察名单和风险参考',
-       value: sw.length+' 只',
-       detail:(swBest!==null?'最强 5 日 +'+swBest.toFixed(1)+'%':'量价条件')+' · 剔除 5 日>30%',
-       line: sw.length?('名单：'+sw.slice(0,4).map(function(r){return r[0];}).join('、')):'本轮无入选'},
-      {no:'06', grp:'研究', name:'事件驱动研究员', en:'EVENT RESEARCH',
-       duty:'标题直接点名优先 · 仅可执行产业催化做主题外溢 · 过滤澄清/否定/终止/涨停复盘等噪音',
-       value: ev.length+' 条',
-       detail: evGroups,
-       line:'按公告日取近 7 天 · 按公司去重'},
-      {no:'07', grp:'研究', name:'舆情与热点洞察官', en:'SENTIMENT RADAR',
-       duty:'主题聚类 · 时间衰减热度 · 近 12 小时加速度 · 情绪极性 · 市场印证 · 主题阶段',
-       value: cnames.length?cnames[0]+' +'+(cvals[0]||0).toFixed(1)+'亿':'—',
-       detail:'概念主力净流入 TOP'+cnames.length+' · 热股人气榜 '+hot.length+' 只',
-       line: cnames.length?('前 3：'+cnames.slice(0,3).join('、')):'本轮无概念资金数据'},
-      {no:'08', grp:'交易', name:'短线热点交易员', en:'SHORT-TERM',
-       duty:'人气榜、涨停/连板、换手、量比、价格动能 · 对高换手、超买、高位连板扣分',
-       value:'首板 '+(lad[0]||0)+' 家',
-       detail:'2板 '+(lad[1]||0)+' · 3板 '+(lad[2]||0)+' · 4板 '+(lad[3]||0)+' · 5板+ '+(lad[4]||0),
-       line: sp.length?('最高 '+sp[0][0]+' '+sp[0][1]+' · 擒妖 A'+ab.A+' / B'+ab.B):'本轮无涨停数据'},
-      {no:'09', grp:'治理', name:'风控合规官', en:'RISK & COMPLIANCE',
-       duty:'硬否决 + 软扣分 · 监控自选股严重负面与极端涨跌 · 风险事件随每轮研判触发提醒',
-       value: alerts.length?alerts.length+' 条提醒':'无极端异动',
-       detail:'硬否决 8 类 · 软扣分 · 擒妖通过初筛 A'+ab.A+' / B'+ab.B,
-       line: alert||'本轮自选股未见极端异动'},
-      {no:'10', grp:'治理', name:'研究主管', en:'RESEARCH LEAD',
-       duty:'合成市场温度、四策略摘要、热点主线、风险边界 · 签发盘前/午间/收盘/晚间简报',
-       value: upRatio===null?'—':upRatio.toFixed(1)+'%',
-       detail:'上涨家数占比 · 情绪 '+temp+' · 涨停 '+lu+' / 跌停 '+ld,
-       line: brief},
-      {no:'11', grp:'治理', name:'复盘进化官', en:'REVIEW & EVOLVE',
-       duty:'留存观察记录 · 自动计算前瞻收益与胜率 · 每日自动复盘、周日周报 · 样本不足拒绝调参',
-       value:'A '+rateA+'% / B '+rateB+'%',
-       detail:'2026H2 首板晋级率 · 基准 18.2% · 1142 段样本',
-       line:'每日 15:40 自动复盘 · 周日 17:00 周报 · 样本不足不调参'}
-    ];
+    var nar=document.getElementById('review-narrative');
+    if(nar){
+      nar.textContent='';
+      var p1='<b>市场：</b>上证 '+pnl(idxMap['上证指数'])+'、深成指 '+pnl(idxMap['深证成指'])+'、创业板指 '+pnl(idxMap['创业板指'])+'；全 A 成交 '+(kpi['全A成交额']||'—')+'，上涨 '+(up==null?'—':up)+' 家 / 下跌 '+(down==null?'—':down)+' 家。';
+      var p2='<b>结构：</b>行业 '+((sectors.length>=3)?('最强 '+sectors[0].name+' '+pnl(sectors[0].change)+'、'+sectors[1].name+' '+pnl(sectors[1].change)+'；最弱 '+sectors[sectors.length-1].name+' '+pnl(sectors[sectors.length-1].change)+'、'+sectors[sectors.length-2].name+' '+pnl(sectors[sectors.length-2].change)):'—')+'。';
+      if(cnames.length) p2+=' 概念主力净流入前三：'+cnames.slice(0,3).map(function(n,i){ return n+' '+(cvals[i]>=0?'+':'')+Number(cvals[i]).toFixed(1)+' 亿'; }).join('、')+'。';
+      var p3='<b>策略：</b>涨停 '+lu+' 家，最高 '+(sp.length?sp[0][0]+' '+sp[0][1]:'—')+'；擒妖 A '+ab.A+' / B '+ab.B+'；波段 '+sw.length+' 只、多因子 '+mf.length+' 只、事件 '+ev.length+' 条。';
+      var p4='<b>风险：</b>涨停 '+lu+' 家 / 跌停 '+ld+' 家，跌停与涨停持平；高位股防补跌，次日竞价高开>7% 或一字板不追，严格遵守 T+1。';
+      [p1,p2,p3,p4].forEach(function(h){ var p=el('p'); p.innerHTML=h; nar.appendChild(p); });
+    }
 
-    grid.textContent='';
-    items.forEach(function(it){
-      var card=tag('article','agent-card');
-      var top=tag('div','agent-top');
-      top.appendChild(tag('span','agent-no',it.no));
-      var grp=tag('span','agent-grp',it.grp); grp.setAttribute('data-g', it.grp); top.appendChild(grp);
-      top.appendChild(tag('span','agent-live','本轮在线'));
-      card.appendChild(top);
-      card.appendChild(tag('h3','agent-name',it.name));
-      card.appendChild(tag('p','agent-en',it.en));
-      card.appendChild(tag('p','agent-duty',it.duty));
-      var out=tag('div','agent-out');
-      out.appendChild(tag('strong','',it.value));
-      out.appendChild(tag('span','',it.detail));
-      card.appendChild(out);
-      card.appendChild(tag('p','agent-line',it.line));
-      grid.appendChild(card);
-    });
+    var links=document.getElementById('review-links');
+    if(links){
+      links.textContent='';
+      var rows=[
+        ['主要指数涨跌、涨停梯队', '总览', 'overview'],
+        ['行业热力（'+(sectors.length||'—')+' 个二级行业）', '总览', 'overview'],
+        ['概念主力净流入 TOP'+(cnames.length||8), '热点', 'hot'],
+        ['热股人气榜', '热点', 'hot'],
+        ['五类策略候选池（短线 / 擒妖 / 波段 / 多因子 / 事件）', '候选池', 'pools'],
+        ['盘中监控：分时与日 K', '盘中监控', 'monitor'],
+        ['资讯原文列表', '资讯', 'news']
+      ];
+      rows.forEach(function(r){
+        var b=el('button','review-link'); b.type='button';
+        b.appendChild(el('span', null, r[0]));
+        b.appendChild(el('span','arrow', r[1]+' →'));
+        b.onclick=function(){ go(r[2]); };
+        links.appendChild(b);
+      });
+    }
+
+    var notes=document.getElementById('review-notes');
+    if(notes){
+      notes.textContent='';
+      (review.notes||[]).filter(Boolean).forEach(function(note){
+        if(String(note).indexOf('本期要闻')>=0) return;
+        var d=el('details');
+        d.appendChild(el('summary', null, note));
+        var ex=null;
+        for(var i=0;i<EXTRA.length;i++){ if(String(note).indexOf(EXTRA[i].k)>=0){ ex=EXTRA[i].t; break; } }
+        d.appendChild(el('p', null, ex||'本条目为本次快照的取数与口径说明；可在「总览 / 候选池」核对对应原始数据。'));
+        notes.appendChild(d);
+      });
+    }
   }
 
-  window.__agentDeskRender = paint;
+  window.__deskRender = paintReview;
+  try { var fs=document.getElementById('feed-seed'); if(fs){ var sd=JSON.parse(fs.textContent); paintReview(sd.review, sd); } } catch(e){}
 
-  var flow=document.getElementById('agent-flow');
-  if(flow){
-    flow.textContent='';
-    [['01','情报采集'],['02','数据校验'],['03','策略研判'],['04','风险否决'],['05','主管签发'],['06','复盘进化']].forEach(function(f){
-      var s=tag('span'); s.appendChild(tag('b','',f[0])); s.appendChild(document.createTextNode(' '+f[1])); flow.appendChild(s);
+  /* ---------- 技术指标：股票名可点击 ---------- */
+  function linkIndicators(){
+    var rows=document.querySelectorAll('#indicator-table tbody tr[data-code]');
+    Array.prototype.forEach.call(rows, function(tr){
+      var td=tr.querySelector('td'); if(!td || td.querySelector('a')) return;
+      var code=tr.getAttribute('data-code'); if(!code) return;
+      var txt=null;
+      for(var i=0;i<td.childNodes.length;i++){ var n=td.childNodes[i]; if(n.nodeType===3 && n.textContent.trim()){ txt=n; break; } }
+      if(!txt) return;
+      var a=document.createElement('a');
+      a.href='https://stockpage.10jqka.com.cn/'+code+'/';
+      a.target='_blank'; a.rel='noopener';
+      a.textContent=txt.textContent;
+      a.style.color='#2563eb'; a.style.textDecoration='none';
+      td.replaceChild(a, txt);
     });
   }
-
-  try {
-    var seedEl=document.getElementById('feed-seed');
-    if(seedEl){ var seed=JSON.parse(seedEl.textContent); paint(seed.review, seed); }
-  } catch(e){}
+  var it=document.getElementById('indicator-table');
+  if(it){ new MutationObserver(function(){ linkIndicators(); }).observe(it,{childList:true,subtree:true}); linkIndicators(); }
 })();
 </script>
 </body>
