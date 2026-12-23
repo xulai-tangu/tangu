@@ -1429,8 +1429,29 @@ main button, .dashboard-picker { border-radius:10px; }
   #analysis-panels > .analysis-panel[data-tab="overview"]:nth-child(3){ grid-column:1; grid-row:2; }
   #analysis-panels > .analysis-panel[data-tab="overview"]:last-child:nth-child(odd){ grid-column:auto; }
 }
+.pulse-card{ margin-top:16px; border:1px solid #e6e8ef; border-radius:16px; background:#fff; padding:14px 16px; }
+.hero .summary + .pulse-card { margin-top:16px; }
+.pulse-card + .summary:not(:empty){ display:none; }
+.pulse-head{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.pulse-date{ font-size:12px; color:#64748b; font-variant-numeric:tabular-nums; }
+.pulse-tag{ font-size:10.5px; color:#2563eb; background:#eff6ff; border:1px solid #dbeafe; border-radius:999px; padding:1px 8px; letter-spacing:.04em; }
+.pulse-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.pulse-item{ border:1px solid #f1f3f9; border-radius:12px; background:#f8fafc; padding:10px 12px; min-width:0; }
+.pulse-label{ display:block; font-size:10.5px; color:#94a3b8; letter-spacing:.08em; margin-bottom:5px; }
+.pulse-main{ font-size:13.5px; font-weight:650; color:#0f172a; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pulse-main b{ font-variant-numeric:tabular-nums; }
+.pulse-meta{ margin-top:4px; font-size:11px; color:#64748b; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.pulse-card .up{ color:#d94a3d; } .pulse-card .down{ color:#1b9e6b; }
+.hero .pulse-card + .summary { display:none; }
+@media (max-width:900px){ .pulse-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:640px){
   .hero { padding-top:18px; }
+  .pulse-card{ padding:12px; margin-top:12px; }
+  .pulse-grid{ gap:8px; }
+  .pulse-item{ padding:9px 10px; }
+  .pulse-main{ font-size:13px; }
+  .pulse-meta{ font-size:10.5px; }
+}
   .hero .summary, .hero .summary:not(:empty){ font-size:13.5px; line-height:1.7; padding:10px 12px; margin-top:12px; }
   #analysis-kpis { margin-top:14px; }
   #analysis-panels { gap:18px; margin-top:16px; }
@@ -1484,6 +1505,7 @@ main button, .dashboard-picker { border-radius:10px; }
     </div>
     
     <button type="button" id="force-refresh">强制全量刷新</button><p class="status" id="status" role="status"></p>
+    <div id="pulse-card" class="pulse-card" hidden></div>
     <p id="analysis-summary" class="summary"></p>
   </header>
   <dl class="analysis-kpis" id="analysis-kpis" aria-label="复盘指标"></dl>
@@ -5608,6 +5630,94 @@ const renderInvestorReview = createInvestorReview();
     var inflow=sec.filter(function(x){return x.flow>0;}).length, outflow=sec.filter(function(x){return x.flow<0;}).length;
     if(sub) sub.textContent='共 '+sec.length+' 个二级行业：主力净流入 '+inflow+' 个、净流出 '+outflow+' 个 · 更新于 '+(d.updated_at||'')+' · 数据来源：同花顺问财';
   }).catch(function(){ var sub=document.getElementById('mf-sub'); if(sub) sub.textContent='主力资金数据加载失败（moneyflow.json）。'; });
+})();
+</script>
+<script>
+/* ===== 总览 · 盘面速览（结构化摘要） ===== */
+(function(){
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  var card=document.getElementById('pulse-card'); if(!card) return;
+  var st;
+  try{ st=JSON.parse(document.getElementById('feed-seed').textContent); }catch(e){ return; }
+  var rv=(st&&st.review)||{};
+  var kpis=rv.kpis||[], tables=rv.tables||[], charts=rv.charts||[];
+  function kpi(name,pos){
+    var hit=kpis.filter(function(k){ return (k.label||'').indexOf(name)>=0; })[0];
+    if(!hit) return null;
+    if(pos===null||pos===undefined) return hit.value||'';
+    var m=String(hit.value||'').match(/[+-]?\d+(?:\.\d+)?%?/g)||[];
+    return m[pos]||null;
+  }
+  var amount=kpi('成交额'), breadth=kpi('上涨'), limit=kpi('涨停');
+  var bg=String(breadth||'').split('/'), lg=String(limit||'').split('/');
+  var upn=(bg[0]||'').trim(), dnn=(bg[1]||'').trim();
+  var ztn=(lg[0]||'').trim(), dtn=(lg[1]||'').trim();
+  // 行业领涨/领跌
+  var heat=charts.filter(function(c){ return c.type==='sector-heatmap'; })[0];
+  var secs=((heat&&heat.sectors)||[]).slice().sort(function(a,b){ return b.change-a.change; });
+  var lead=secs.slice(0,2), lag=secs.slice(-2).reverse();
+  // 指数（海外）
+  var idxChart=charts.filter(function(c){ return c.title&&c.title.indexOf('主要指数')>=0; })[0];
+  var idxMap={};
+  try{
+    var names=idxChart.option.yAxis.data||[];
+    var vals=(idxChart.option.series[0].data||[]).map(function(x){ return typeof x==='object'?x.value:x; });
+    names.forEach(function(n,i){ idxMap[n]=vals[i]; });
+  }catch(e){}
+  // 擒妖 A/B
+  var qy=(tables.filter(function(t){ return t.title==='擒妖战法池'; })[0]||{}).rows||[];
+  var qyNames=qy.filter(function(r){ return r[0]==='A'||r[0]==='B'; }).map(function(r){ return r[1]; });
+  var ztRows=(tables.filter(function(t){ return t.title==='短线热点池'; })[0]||{}).rows||[];
+  var topBoard=ztRows[0]? (ztRows[0][1]||'') : '';
+  var topName=ztRows[0]? (ztRows[0][0]||'') : '';
+
+  function pct(v){ return (v==null||isNaN(v))?'—':((v>0?'+':'')+Number(v).toFixed(2)+'%'); }
+  function cls(v){ return v>0?'up':v<0?'down':''; }
+  function item(label,mainParts,metaText){
+    var it=el('div','pulse-item');
+    it.appendChild(el('span','pulse-label',label));
+    var m=el('div','pulse-main');
+    mainParts.forEach(function(p){
+      if(typeof p==='string'){ m.appendChild(document.createTextNode(p)); }
+      else { var b=el('b',p.cls||null,p.text); m.appendChild(b); }
+    });
+    it.appendChild(m);
+    if(metaText) it.appendChild(el('div','pulse-meta',metaText));
+    return it;
+  }
+  var grid=el('div','pulse-grid');
+  // 市场
+  grid.appendChild(item('市场',[
+    {text:'涨 '+upn,cls:'up'},{text:' / '},{text:'跌 '+dnn,cls:'down'}
+  ],'涨停 '+ztn+' · 跌停 '+dtn+(amount?' · 成交 '+amount:'')));
+  // 主线
+  if(lead.length&&lag.length){
+    grid.appendChild(item('主线',
+      [{text:lead.map(function(x){return x.name;}).join('、'),cls:'up'}],
+      '领涨 '+lead.map(function(x){return pct(x.change);}).join(' / ')+' · 领跌 '+lag.map(function(x){return x.name;}).join('、')+' '+lag.map(function(x){return pct(x.change);}).join(' / ')));
+  }
+  // 外盘
+  var hsi=idxMap['恒生指数'], hstech=idxMap['恒生科技'], nasdaq=idxMap['纳斯达克'];
+  if(hsi!=null||hstech!=null||nasdaq!=null){
+    grid.appendChild(item('外盘',[
+      {text:'恒指 '+(hsi==null?'—':pct(hsi)),cls:cls(hsi)}
+    ],'恒生科技 '+(hstech==null?'—':pct(hstech))+' · 纳指 '+(nasdaq==null?'—':pct(nasdaq))));
+  }
+  // 擒妖
+  if(qyNames.length){
+    grid.appendChild(item('擒妖 A/B',
+      [{text:'A/B '+qyNames.length+' 只'}, {text:' · 最高 '+(topBoard||'—'),cls:''}],
+      qyNames.join('、')+(topName?' · '+topName:'')));
+  }
+  if(!grid.children.length) return;
+  var head=el('div','pulse-head');
+  head.appendChild(el('span','pulse-date',(st.as_of||'').slice(0,10)));
+  head.appendChild(el('span','pulse-tag','盘面速览'));
+  card.appendChild(head);
+  card.appendChild(grid);
+  card.hidden=false;
+  var sum=document.getElementById('analysis-summary');
+  if(sum) sum.style.display='none';
 })();
 </script>
 <script type="application/json" id="briefs-seed">{
