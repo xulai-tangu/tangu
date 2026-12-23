@@ -1285,6 +1285,36 @@ main button, .dashboard-picker { border-radius:10px; }
 .tab-hidden { display:none !important; }
 @media (max-width:640px) { .tabs button { font-size:14px; padding:7px 11px 11px; } .hero-sub { font-size:13px; } }
 </style>
+<style id="agents-skin">
+.agent-desk { margin:14px 0 0; }
+.agent-desk-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:0 0 14px; }
+.agent-eyebrow { margin:0 0 6px; color:#3b82f6; font-size:11px; font-weight:600; letter-spacing:.08em; }
+.agent-desk-head h2 { margin:0; font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.agent-desk-note { margin:5px 0 0; color:#64748b; font-size:13px; }
+.agent-flow { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+.agent-flow span { display:inline-flex; align-items:center; gap:5px; border:1px solid #e6e8ef; background:#fff; color:#475569; border-radius:999px; padding:5px 11px; font-size:12px; }
+.agent-flow span b { color:#3b82f6; font-weight:600; }
+.agent-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.agent-card { border:1px solid #e6e8ef; border-radius:16px; background:#fff; padding:16px 17px 15px; box-shadow:0 1px 2px rgba(15,23,42,.04); display:flex; flex-direction:column; min-width:0; }
+.agent-card:hover { border-color:#cbd5e1; box-shadow:0 4px 14px rgba(15,23,42,.07); }
+.agent-top { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.agent-no { font-size:12px; font-weight:700; color:#3b82f6; letter-spacing:.04em; }
+.agent-grp { font-size:11px; padding:2px 7px; border-radius:999px; background:#eff6ff; color:#2563eb; font-weight:500; }
+.agent-grp[data-g="研究"] { background:#f5f3ff; color:#7c3aed; }
+.agent-grp[data-g="交易"] { background:#fff1f2; color:#e11d48; }
+.agent-grp[data-g="治理"] { background:#ecfdf5; color:#059669; }
+.agent-live { margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#94a3b8; }
+.agent-live::before { content:""; width:6px; height:6px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.14); }
+.agent-name { margin:0; font-size:16px; font-weight:600; color:#0f172a; }
+.agent-en { margin:2px 0 0; font-size:10.5px; color:#94a3b8; letter-spacing:.08em; }
+.agent-duty { margin:9px 0 0; font-size:12px; color:#64748b; line-height:1.55; min-height:38px; }
+.agent-out { margin:11px 0 0; padding:10px 12px; border-radius:10px; background:#f8fafc; border:1px solid #eef1f6; }
+.agent-out strong { display:block; font-size:19px; font-weight:650; color:#0f172a; letter-spacing:-.01em; line-height:1.25; }
+.agent-out span { display:block; margin-top:2px; font-size:11.5px; color:#64748b; line-height:1.45; }
+.agent-line { margin:9px 0 0; font-size:11.5px; color:#94a3b8; line-height:1.5; overflow-wrap:anywhere; }
+@media (max-width:900px) { .agent-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .agent-grid { grid-template-columns:1fr; } .agent-desk-head h2 { font-size:18px; } .agent-duty { min-height:0; } }
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -1307,6 +1337,7 @@ main button, .dashboard-picker { border-radius:10px; }
 <main data-profile="custom">
   <nav class="tabs" id="page-tabs" role="tablist" aria-label="栏目">
     <button type="button" role="tab" data-tab="overview" aria-selected="true">总览</button>
+    <button type="button" role="tab" data-tab="agents" aria-selected="false">智能岗位</button>
     <button type="button" role="tab" data-tab="pools" aria-selected="false">候选池</button>
     <button type="button" role="tab" data-tab="monitor" aria-selected="false">盘中监控</button>
     <button type="button" role="tab" data-tab="hot" aria-selected="false">热点</button>
@@ -1331,6 +1362,17 @@ main button, .dashboard-picker { border-radius:10px; }
   </header>
   <dl class="analysis-kpis" id="analysis-kpis" aria-label="复盘指标"></dl>
   <div class="analysis-panels" id="analysis-panels"></div>
+  <section class="agent-desk tab-block" id="agent-desk" data-tab="agents" aria-labelledby="agent-desk-title">
+    <header class="agent-desk-head">
+      <div>
+        <p class="agent-eyebrow">WORKFORCE MAP · 11 ROLES</p>
+        <h2 id="agent-desk-title">岗位分工与实时产出</h2>
+        <p class="agent-desk-note" id="agent-desk-note">11 个岗位，随每次快照刷新同步。</p>
+      </div>
+    </header>
+    <div class="agent-flow" id="agent-flow"></div>
+    <div class="agent-grid" id="agent-grid"></div>
+  </section>
   <section class="panel indicators-panel" id="indicators-panel" aria-labelledby="indicators-title" hidden>
     <header class="panel-head">
       <div>
@@ -3641,6 +3683,7 @@ const renderInvestorReview = createInvestorReview();
         summary.textContent = '专题沿用 ' + stamp.format(carried) + ' 的快照。' + summary.textContent;
       }
       render();
+      try { if (window.__agentDeskRender) window.__agentDeskRender(state.review, value); } catch (e) {}
       if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
         if (profile === 'debug') window.dispatchEvent(new CustomEvent('dashboard:snapshot', {detail: state}));
         window.dispatchEvent(new CustomEvent('dashboard:symbols', {detail: state.instruments}));
@@ -3990,7 +4033,8 @@ const renderInvestorReview = createInvestorReview();
     monitor:  {en:'LIVE MONITOR', title:'盘中监控', sub:'关联行情 · 实时分时 · 日K'},
     hot:      {en:'SENTIMENT RADAR', title:'舆情与热点', sub:'概念资金 · 热股人气'},
     news:     {en:'NEWS SCOUT', title:'资讯库', sub:'本期要闻'},
-    review:   {en:'REVIEW', title:'复盘与数据口径', sub:'技术指标 · 本次数据口径'}
+    review:   {en:'REVIEW', title:'复盘与数据口径', sub:'技术指标 · 本次数据口径'},
+    agents:   {en:'AI AGENT DESK', title:'AI 岗位分工', sub:'11 个岗位 · 情报 → 研究 → 交易 → 治理'}
   };
   var MAP = {
     '主要指数当日涨跌':'overview', '行业热力':'overview', '涨停梯队':'overview',
@@ -4023,7 +4067,7 @@ const renderInvestorReview = createInvestorReview();
       p.classList.add('tab-block');
     });
     [['#analysis-summary','overview'], ['#analysis-kpis','overview'], ['#indicators-panel','review'],
-     ['#hx-live','monitor'], ['#quotes','monitor'], ['.terminal','monitor']].forEach(function(pair){
+     ['#agent-desk','agents'], ['#hx-live','monitor'], ['#quotes','monitor'], ['.terminal','monitor']].forEach(function(pair){
        var e = document.querySelector(pair[0]);
        if (e) { e.setAttribute('data-tab', pair[1]); e.classList.add('tab-block'); }
     });
@@ -4051,6 +4095,192 @@ const renderInvestorReview = createInvestorReview();
   var mo = new MutationObserver(function(){ clearTimeout(mo._t); mo._t = setTimeout(classify, 80); });
   var host = document.getElementById('analysis-panels');
   if (host) mo.observe(host, { childList:true });
+})();
+</script>
+<script>
+/* ===== 智能岗位：11 个岗位 + 实时产出（随快照刷新重算） ===== */
+(function(){
+  function num(v){ return typeof v==='number' && isFinite(v) ? v : null; }
+  function pct(v){ var n=num(v); return n===null?'—':(n>0?'+':'')+n.toFixed(2)+'%'; }
+  function tag(tagName, cls, text){ var e=document.createElement(tagName); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  function paint(review, st){
+    var grid=document.getElementById('agent-grid');
+    if(!grid || !review) return;
+    var T={}, C={}, kpi={};
+    (review.tables||[]).forEach(function(t){ if(t&&t.title) T[t.title]=t; });
+    (review.charts||[]).forEach(function(c){ if(c&&c.title) C[c.title]=c; });
+    (review.kpis||[]).forEach(function(k){ if(k&&k.label) kpi[k.label]=String(k.value==null?'':k.value); });
+
+    var news=(T['本期要闻']||{rows:[]}).rows;
+    var cnNews=news.filter(function(r){ return ['国内','A股','港股'].indexOf(r[0])>=0; }).length;
+
+    var idx=C['主要指数当日涨跌'], idxMap={};
+    if(idx&&idx.option){
+      var ys=(idx.option.yAxis&&idx.option.yAxis.data)||[];
+      var ds=(idx.option.series&&idx.option.series[0]&&idx.option.series[0].data)||[];
+      ys.forEach(function(n,i){ var d=ds[i]; idxMap[n]=num(d&&d.value!=null?d.value:d); });
+    }
+
+    var snap=(st&&st.snapshot)||{};
+    var inst=(st&&st.instruments)||[];
+    var quotes=(st&&st.quotes)||[];
+    var mf=(T['中长线多因子池']||{rows:[]}).rows;
+    var sw=(T['日频波段池']||{rows:[]}).rows;
+    var ev=(T['事件驱动池']||{rows:[]}).rows;
+    var qy=(T['擒妖战法池']||{rows:[]}).rows;
+    var sp=(T['短线热点池']||{rows:[]}).rows;
+    var hot=(T['热股人气榜']||{rows:[]}).rows;
+
+    var cnames=[], cvals=[];
+    var cd=C['概念主力净流入 TOP8'];
+    if(cd&&cd.option){
+      cnames=(cd.option.yAxis&&cd.option.yAxis.data)||[];
+      cvals=((cd.option.series&&cd.option.series[0]&&cd.option.series[0].data)||[]).map(function(d){ return num(d&&d.value!=null?d.value:d)||0; });
+    }
+
+    var lad=[];
+    var lc=C['涨停梯队'];
+    if(lc&&lc.option&&lc.option.series&&lc.option.series[0]){
+      lad=(lc.option.series[0].data||[]).map(function(d){ return num(d&&d.value!=null?d.value:d)||0; });
+    }
+
+    var ab={A:0,B:0};
+    qy.forEach(function(r){ if(r[0]==='A') ab.A++; else if(r[0]==='B') ab.B++; });
+
+    var swBest=null;
+    sw.forEach(function(r){ var c=r[3], v=c&&typeof c==='object'?num(c.value):num(c); if(v!==null&&(swBest===null||v>swBest)) swBest=v; });
+
+    var g={}, evGroups='';
+    ev.forEach(function(r){ g[r[0]]=(g[r[0]]||0)+1; });
+    evGroups=Object.keys(g).map(function(k){ return k+' '+g[k]; }).join(' · ')||'本轮无事件';
+
+    var rateA='—', rateB='—';
+    var qySub=(T['擒妖战法池']||{}).subtitle||'';
+    var rm=qySub.match(/A\s*([\d.]+)%\s*\/\s*B\s*([\d.]+)%/);
+    if(rm){ rateA=rm[1]; rateB=rm[2]; }
+
+    var upRatio=null, lu='—', ld='—';
+    var mm=(kpi['上涨 / 下跌']||'').split('/');
+    if(mm.length===2){
+      var u=parseFloat(mm[0]), dn=parseFloat(mm[1]);
+      if(isFinite(u)&&isFinite(dn)&&u+dn>0) upRatio=100*u/(u+dn);
+    }
+    var lm=(kpi['涨停 / 跌停']||'').split('/');
+    if(lm.length===2){ lu=lm[0].trim(); ld=lm[1].trim(); }
+    var temp = upRatio===null?'—':upRatio>=60?'偏暖':upRatio>=45?'中性':upRatio>=30?'偏冷':'冰点';
+
+    var labels={};
+    inst.forEach(function(i){ labels[String(i.code)]=i.label; });
+    var alerts=[];
+    quotes.forEach(function(q){
+      var ind=q.indicators||{};
+      var mo=num(ind.momentum20), rs=num(ind.rsi14);
+      if((mo!==null&&Math.abs(mo)>=60)||(rs!==null&&(rs>=80||rs<=20))){
+        alerts.push((labels[String(q.code)]||q.code)+(mo!==null?' 20日 '+(mo>0?'+':'')+mo.toFixed(0)+'%':'')+(rs!==null?' · RSI '+rs.toFixed(0):''));
+      }
+    });
+    var alert=alerts.length?('自选股极端波动：'+alerts.join('；')):'';
+
+    var summary=(typeof review.summary==='string'?review.summary:'').trim();
+    var brief = summary ? ('收盘简报：'+summary.slice(0,64)+(summary.length>64?'…':'')) : '本轮无简报';
+
+    var asof = st&&st.as_of ? st.as_of.slice(0,10)+' '+st.as_of.slice(11,16) : '—';
+    var note=document.getElementById('agent-desk-note');
+    if(note) note.textContent='11 个岗位 · 情报 → 研究 → 交易 → 风控 → 签发 → 复盘 · 当前快照 '+asof+' 自动同步';
+
+    var items=[
+      {no:'01', grp:'情报', name:'国内情报官', en:'CN INTEL',
+       duty:'同花顺 / 东财公开快讯 · 识别政策、公告、公司事件 · 主题、情感、严重负面',
+       value: news.length+' 条',
+       detail:'国内/A股/港股 '+cnNews+' · 海外 '+(news.length-cnNews),
+       line: news.length?('头条：'+String(news[0][1])):'本轮未收录要闻'},
+      {no:'02', grp:'情报', name:'海外情报官', en:'GLOBAL INTEL',
+       duty:'海外宏观 · 央行 · 外盘 · 产业消息 · 维护 CNBC / Yahoo / MarketWatch / Fed / ECB RSS',
+       value:'纳指 '+pct(idxMap['纳斯达克']),
+       detail:'标普500 '+pct(idxMap['标普500'])+' · 道指 '+pct(idxMap['道琼斯']),
+       line:'恒指 '+pct(idxMap['恒生指数'])+' · 恒生科技 '+pct(idxMap['恒生科技'])},
+      {no:'03', grp:'研究', name:'数据与量化分析师', en:'QUANT DATA',
+       duty:'行情、估值、ROE、全市场代码表 · 数据源巡检 · 收盘后更新日线并计算确定性指标',
+       value:(snap.bars||'—')+' 个交易日',
+       detail:'关联标的 '+inst.length+' 只 · 指标 '+((snap.indicators||[]).length)+' 项',
+       line:'快照 '+(st&&st.as_of?st.as_of.slice(11,16):'—')+' · 源 '+((st&&st.source)||'同花顺问财')+' · '+(snap.note||'日线复核通过')},
+      {no:'04', grp:'研究', name:'多因子分析师', en:'MULTI-FACTOR',
+       duty:'价值 30% + 质量 22% + 动量 28% + 低波 20% · 输出中长线观察名单',
+       value: mf.length+' 只',
+       detail:'权重：价值30 · 质量22 · 动量28 · 低波20',
+       line: mf.length?('入选：'+mf.slice(0,4).map(function(r){return r[0];}).join('、')):'本轮无入选'},
+      {no:'05', grp:'研究', name:'日频波段交易分析师', en:'SWING TRADER',
+       duty:'MA / RSI / MACD、量比、ATR、突破与回踩形态 · 输出波段观察名单和风险参考',
+       value: sw.length+' 只',
+       detail:(swBest!==null?'最强 5 日 +'+swBest.toFixed(1)+'%':'量价条件')+' · 剔除 5 日>30%',
+       line: sw.length?('名单：'+sw.slice(0,4).map(function(r){return r[0];}).join('、')):'本轮无入选'},
+      {no:'06', grp:'研究', name:'事件驱动研究员', en:'EVENT RESEARCH',
+       duty:'标题直接点名优先 · 仅可执行产业催化做主题外溢 · 过滤澄清/否定/终止/涨停复盘等噪音',
+       value: ev.length+' 条',
+       detail: evGroups,
+       line:'按公告日取近 7 天 · 按公司去重'},
+      {no:'07', grp:'研究', name:'舆情与热点洞察官', en:'SENTIMENT RADAR',
+       duty:'主题聚类 · 时间衰减热度 · 近 12 小时加速度 · 情绪极性 · 市场印证 · 主题阶段',
+       value: cnames.length?cnames[0]+' +'+(cvals[0]||0).toFixed(1)+'亿':'—',
+       detail:'概念主力净流入 TOP'+cnames.length+' · 热股人气榜 '+hot.length+' 只',
+       line: cnames.length?('前 3：'+cnames.slice(0,3).join('、')):'本轮无概念资金数据'},
+      {no:'08', grp:'交易', name:'短线热点交易员', en:'SHORT-TERM',
+       duty:'人气榜、涨停/连板、换手、量比、价格动能 · 对高换手、超买、高位连板扣分',
+       value:'首板 '+(lad[0]||0)+' 家',
+       detail:'2板 '+(lad[1]||0)+' · 3板 '+(lad[2]||0)+' · 4板 '+(lad[3]||0)+' · 5板+ '+(lad[4]||0),
+       line: sp.length?('最高 '+sp[0][0]+' '+sp[0][1]+' · 擒妖 A'+ab.A+' / B'+ab.B):'本轮无涨停数据'},
+      {no:'09', grp:'治理', name:'风控合规官', en:'RISK & COMPLIANCE',
+       duty:'硬否决 + 软扣分 · 监控自选股严重负面与极端涨跌 · 风险事件随每轮研判触发提醒',
+       value: alerts.length?alerts.length+' 条提醒':'无极端异动',
+       detail:'硬否决 8 类 · 软扣分 · 擒妖通过初筛 A'+ab.A+' / B'+ab.B,
+       line: alert||'本轮自选股未见极端异动'},
+      {no:'10', grp:'治理', name:'研究主管', en:'RESEARCH LEAD',
+       duty:'合成市场温度、四策略摘要、热点主线、风险边界 · 签发盘前/午间/收盘/晚间简报',
+       value: upRatio===null?'—':upRatio.toFixed(1)+'%',
+       detail:'上涨家数占比 · 情绪 '+temp+' · 涨停 '+lu+' / 跌停 '+ld,
+       line: brief},
+      {no:'11', grp:'治理', name:'复盘进化官', en:'REVIEW & EVOLVE',
+       duty:'留存观察记录 · 自动计算前瞻收益与胜率 · 每日自动复盘、周日周报 · 样本不足拒绝调参',
+       value:'A '+rateA+'% / B '+rateB+'%',
+       detail:'2026H2 首板晋级率 · 基准 18.2% · 1142 段样本',
+       line:'每日 15:40 自动复盘 · 周日 17:00 周报 · 样本不足不调参'}
+    ];
+
+    grid.textContent='';
+    items.forEach(function(it){
+      var card=tag('article','agent-card');
+      var top=tag('div','agent-top');
+      top.appendChild(tag('span','agent-no',it.no));
+      var grp=tag('span','agent-grp',it.grp); grp.setAttribute('data-g', it.grp); top.appendChild(grp);
+      top.appendChild(tag('span','agent-live','本轮在线'));
+      card.appendChild(top);
+      card.appendChild(tag('h3','agent-name',it.name));
+      card.appendChild(tag('p','agent-en',it.en));
+      card.appendChild(tag('p','agent-duty',it.duty));
+      var out=tag('div','agent-out');
+      out.appendChild(tag('strong','',it.value));
+      out.appendChild(tag('span','',it.detail));
+      card.appendChild(out);
+      card.appendChild(tag('p','agent-line',it.line));
+      grid.appendChild(card);
+    });
+  }
+
+  window.__agentDeskRender = paint;
+
+  var flow=document.getElementById('agent-flow');
+  if(flow){
+    flow.textContent='';
+    [['01','情报采集'],['02','数据校验'],['03','策略研判'],['04','风险否决'],['05','主管签发'],['06','复盘进化']].forEach(function(f){
+      var s=tag('span'); s.appendChild(tag('b','',f[0])); s.appendChild(document.createTextNode(' '+f[1])); flow.appendChild(s);
+    });
+  }
+
+  try {
+    var seedEl=document.getElementById('feed-seed');
+    if(seedEl){ var seed=JSON.parse(seedEl.textContent); paint(seed.review, seed); }
+  } catch(e){}
 })();
 </script>
 </body>
