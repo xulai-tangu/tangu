@@ -5145,6 +5145,8 @@ const renderInvestorReview = createInvestorReview();
   var allaBtn=document.querySelector('#page-tabs button[data-tab="alla"]');
   if(allaBtn) allaBtn.addEventListener('click', getA);
   if((location.hash||'')==='#alla') getA();
+  if(document.readyState==='complete') setTimeout(getA, 1200);
+  else window.addEventListener('load', function(){ setTimeout(getA, 1200); });
 })();
 </script>
 </body>
