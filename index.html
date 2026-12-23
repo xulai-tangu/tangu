@@ -1175,21 +1175,19 @@ get lastTiming() { return lastTiming; },
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
 <div id="tg-login" class="tg-login">
   <div class="tg-card">
-    <div class="tg-brand">谈股论经 <span>AI选股器</span><span class="tg-ver">v4</span></div>
-    <p class="tg-sub">会员码登录 · 登录后查看当盘看板</p>
+    <div class="tg-brand">谈股论经 <span>AI选股器</span><span class="tg-ver">v5</span></div>
+    <p class="tg-sub">账号登录 · 登录后查看当盘看板</p>
     <p class="tg-status" id="tg-status">脚本未运行：请用手机「浏览器」打开本文件（在聊天预览里点登录不会生效）</p>
     <form id="tg-form" autocomplete="off">
-      <label>会员码<textarea id="tg-code" rows="3" placeholder="粘贴管理员发给你的会员码（TG1. 开头的一整串）"></textarea></label>
-      <button type="submit">验证并进入</button>
+      <label>账号<input id="tg-user" placeholder="请输入账号" autocomplete="username"></label>
+      <label>密码<input id="tg-pwd" type="password" placeholder="请输入密码" autocomplete="current-password"></label>
+      <button type="submit">登 录</button>
       <p id="tg-err"></p>
     </form>
-    <p class="tg-tip"><button type="button" class="tg-link" id="tg-demo">填入体验会员码（2026-12-31 到期）</button></p>
     <noscript><p style="margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:12px;line-height:1.6">当前环境没有运行页面脚本（JavaScript 被禁用），登录和看板都不会工作。请把文件下载到手机/电脑，用 Chrome、Safari、Edge 等浏览器打开。</p></noscript>
-    <p class="tg-tip">会员码内含到期日并使用私钥签名，改一个字符即失效。页面只内置公钥，不需要服务器和账号数据库。</p>
+    <p class="tg-tip">账号、密码和到期时间由管理员在后台设置；当页只保存加盐哈希，不存明文密码。</p>
   </div>
 </div>
-
-
 
 <main data-profile="custom">
   <header class="hero">
@@ -3781,86 +3779,76 @@ const renderInvestorReview = createInvestorReview();
 </script>
 
 <script>
-/* ===== 谈股论经ai选股器 · 会员码登录（Ed25519 验签，无服务器） ===== */
+/* ===== 谈股论经ai选股器 · 账号密码登录（读同目录 accounts.json，密码存加盐哈希） ===== */
 (function () {
-  var PUB = 'ZDQHRAzdniccMuyuUR37_Ra2kO4y7TepGxb_WBuJsIc';
-  var DEMO = 'TG1.eyJuIjoi5L2T6aqM5Lya5ZGYIiwiZSI6IjIwMjYtMTItMzEiLCJpZCI6IlQwMDAxIn0.ACCWhJOcuCfRRVGSnZ8g5SqEM20OUmSz0fZy4NDr6iC66ukx6cUfgldHfx4JKXMwcwZMybVtOCHcgte15SDjCw';
-  var SK = 'tangu_license_v4';
-
-  function b64uToBytes(str) {
-    var s = String(str).replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    var bin = atob(s), out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-  function daysLeft(exp) { return Math.ceil((new Date(exp + 'T23:59:59') - new Date()) / 86400000); }
-
-  // 解析并验签：失败抛出中文原因，成功返回 {n:会员名, e:到期日, id:编号}
-  function verifyToken(token) {
-    var t = String(token || '').replace(/\s+/g, '');
-    if (!t) throw '请先粘贴会员码';
-    if (t.indexOf('TG1.') !== 0) throw '格式不对：会员码应以 TG1. 开头';
-    var parts = t.split('.');
-    if (parts.length !== 3) throw '格式不对：复制时可能缺了一段';
-    if (!window.nacl) throw '验签组件未加载，请刷新页面';
-    var payload = b64uToBytes(parts[1]), sig = b64uToBytes(parts[2]);
-    if (sig.length !== 64) throw '会员码不完整（签名段长度不对）';
-    if (!nacl.sign.detached.verify(payload, sig, b64uToBytes(PUB))) throw '会员码无效：字符被改过或抄漏了';
-    var o = JSON.parse(new TextDecoder().decode(payload));
-    if (!o || !o.e) throw '会员码内容不完整';
-    return o;
-  }
-
+  var SK = 'tangu_account_v5';
   var login = document.getElementById('tg-login');
   var err = document.getElementById('tg-err');
+  var statusEl = document.getElementById('tg-status');
+  var cache = null;
+
+  function b64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function hashPwd(salt, pwd) { return b64(nacl.hash(new TextEncoder().encode(salt + ':' + pwd))); }
+  function daysLeft(exp) { return Math.ceil((new Date(exp + 'T23:59:59') - new Date()) / 86400000); }
+  function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
   function show(msg) { if (msg) err.textContent = msg; login.classList.remove('tg-hide'); }
 
-  function enter(o) {
+  function loadAccounts() {
+    if (cache) return Promise.resolve(cache);
+    return fetch('accounts.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { cache = d; return d; });
+  }
+  function findUser(d, name) {
+    var us = (d && d.users) || [], n = norm(name);
+    for (var i = 0; i < us.length; i++) if (norm(us[i].u) === n) return us[i];
+    return null;
+  }
+  function enter(u) {
     login.classList.add('tg-hide');
-    var left = daysLeft(o.e);
+    var left = daysLeft(u.exp);
     document.getElementById('tg-member').textContent =
-      '会员：' + (o.n || '会员') + ' · 有效期至 ' + o.e + (left >= 0 ? '（剩余 ' + left + ' 天）' : '（已到期）');
+      '会员：' + u.u + ' · 有效期至 ' + u.exp + (left >= 0 ? '（剩余 ' + left + ' 天）' : '（已到期）');
     document.getElementById('tg-logout').classList.remove('tg-hide');
     err.textContent = '';
   }
 
-  function signIn(token) {
-    var t = String(token || '').replace(/\s+/g, '');
-    var o;
-    try { o = verifyToken(t); } catch (e) { show(String(e.message || e)); return; }
-    var left = daysLeft(o.e);
-    if (left < 0) { show('这个会员码已到期（' + o.e + '），请找管理员续期'); return; }
-    try { localStorage.setItem(SK, t); } catch (e) {}
-    enter(o);
+  function submit() {
+    var name = document.getElementById('tg-user').value;
+    var pwd = document.getElementById('tg-pwd').value;
+    if (!name.trim() || !pwd) { show('请输入账号和密码'); return; }
+    loadAccounts().then(function (d) {
+      var u = findUser(d, name);
+      if (!u) { show('账号不存在，或已被管理员删除'); return; }
+      if (hashPwd(u.salt, pwd) !== u.hash) { show('密码不正确'); return; }
+      if (daysLeft(u.exp) < 0) { show('该账号已到期（' + u.exp + '），请联系管理员续期'); return; }
+      try { localStorage.setItem(SK, JSON.stringify({ u: u.u })); } catch (e) {}
+      enter(u);
+    }).catch(function (e) {
+      show('读取账号数据失败：' + (e.message || e) + '（请通过网址访问）');
+    });
   }
 
-  document.getElementById('tg-form').addEventListener('submit', function (ev) {
-    ev.preventDefault(); signIn(document.getElementById('tg-code').value);
-  });
+  document.getElementById('tg-form').addEventListener('submit', function (ev) { ev.preventDefault(); submit(); });
   var btn = document.querySelector('#tg-form button[type=submit]');
-  if (btn) btn.addEventListener('click', function (ev) { ev.preventDefault(); signIn(document.getElementById('tg-code').value); });
-  document.getElementById('tg-demo').addEventListener('click', function () {
-    document.getElementById('tg-code').value = DEMO; err.textContent = '';
-  });
+  if (btn) btn.addEventListener('click', function (ev) { ev.preventDefault(); submit(); });
   document.getElementById('tg-logout').addEventListener('click', function () {
     try { localStorage.removeItem(SK); } catch (e) {}
     location.reload();
   });
 
-  var st = document.getElementById('tg-status');
-  st.textContent = '脚本已就绪（v4）· 粘贴会员码即可登录'; st.className = 'tg-status ok';
+  statusEl.textContent = '脚本已就绪（v5）· 请输入账号密码'; statusEl.className = 'tg-status ok';
 
-  // 自动登录：上次的码还在且没过期（等整页和签名库加载完再验签）
   window.addEventListener('load', function () {
     var saved = null;
-    try { saved = localStorage.getItem(SK); } catch (e) {}
-    if (!saved) return;
-    try {
-      var o = verifyToken(saved);
-      if (daysLeft(o.e) >= 0) enter(o);
-      else show('上次的会员码已到期（' + o.e + '）');
-    } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) {}
+    if (!saved || !saved.u) return;
+    loadAccounts().then(function (d) {
+      var u = findUser(d, saved.u);
+      if (!u) { try { localStorage.removeItem(SK); } catch (e) {} return; }
+      if (daysLeft(u.exp) >= 0) enter(u);
+      else show('该账号已到期（' + u.exp + '），请联系管理员续期');
+    }).catch(function () {});
   });
 })();</script>
 
