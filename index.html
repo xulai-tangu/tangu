@@ -1340,6 +1340,64 @@ main button, .dashboard-picker { border-radius:10px; }
 @media (max-width:900px) { .review-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:640px) { .review-grid { grid-template-columns:1fr; } .desk-head h2 { font-size:18px; } }
 </style>
+<style id="strategy-skin">
+.strat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.strat-card { border:1px solid #e6e8ef; border-radius:16px; background:#fff; padding:15px 17px; box-shadow:0 1px 2px rgba(15,23,42,.04); display:flex; flex-direction:column; gap:8px; min-width:0; }
+.strat-top { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.strat-tier { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#eff6ff; color:#2563eb; }
+.strat-tier[data-t="B"] { background:#f5f3ff; color:#7c3aed; }
+.strat-name { font-size:16.5px; font-weight:650; color:#0f172a; text-decoration:none; }
+.strat-name:hover { color:#2563eb; }
+.strat-code { font-size:11px; color:#94a3b8; }
+.strat-score { margin-left:auto; font-size:13px; font-weight:600; color:#0f172a; }
+.strat-theme { margin:0; font-size:12px; color:#3b82f6; }
+.strat-logic { margin:0; font-size:12.5px; color:#475569; line-height:1.65; }
+.strat-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.strat-chips span { font-size:11.5px; padding:3px 8px; border-radius:7px; background:#f1f5f9; color:#475569; }
+.strat-meta { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:#64748b; border-top:1px dashed #e6e8ef; padding-top:8px; }
+.strat-meta b { color:#0f172a; font-weight:600; }
+.watch-list { display:flex; flex-direction:column; gap:6px; }
+.watch-row { border:1px solid #e6e8ef; border-radius:10px; background:#fff; padding:9px 13px; font-size:12.5px; color:#334155; line-height:1.55; }
+.watch-row b { color:#2563eb; font-weight:600; margin-right:6px; }
+.watch-row em { font-style:normal; color:#64748b; }
+.rule-list { margin:0; padding:0 0 0 18px; }
+.rule-list li { font-size:12.5px; color:#475569; line-height:1.7; }
+.sd-wrap { border:1px solid #e6e8ef; border-radius:14px; background:#fff; overflow-x:auto; }
+.sd-table { width:100%; border-collapse:collapse; font-size:12.5px; background:#fff; }
+.sd-table th { text-align:left; font-weight:600; color:#64748b; font-size:11.5px; padding:8px; border-bottom:1px solid #e6e8ef; white-space:nowrap; }
+.sd-table td { padding:7px 8px; border-bottom:1px solid #f1f3f9; color:#334155; white-space:nowrap; }
+.sd-table tr:last-child td { border-bottom:0; }
+.sd-table a { color:#0f172a; text-decoration:none; font-weight:600; }
+.sd-table a:hover { color:#2563eb; }
+.sd-table .num { text-align:right; font-variant-numeric:tabular-nums; }
+.sd-up { color:#e11d48; } .sd-down { color:#059669; }
+.bt-bars { display:flex; flex-direction:column; gap:8px; }
+.bt-row { display:grid; grid-template-columns:56px 1fr 122px; align-items:center; gap:10px; font-size:12.5px; color:#475569; }
+.bt-track { background:#f1f3f9; border-radius:999px; height:10px; position:relative; overflow:hidden; }
+.bt-fill { position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:#3b82f6; }
+.bt-row b { font-weight:600; color:#0f172a; }
+.alla-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.alla-stat { border:1px solid #e6e8ef; border-radius:14px; background:#fff; padding:11px 13px; }
+.alla-stat span { display:block; font-size:11.5px; color:#94a3b8; }
+.alla-stat strong { display:block; margin-top:2px; font-size:19px; font-weight:650; color:#0f172a; letter-spacing:-.01em; }
+.alla-dist { border:1px solid #e6e8ef; border-radius:14px; background:#fff; padding:12px 15px; margin-bottom:12px; }
+.alla-dist h4 { margin:0 0 8px; font-size:12.5px; font-weight:600; color:#475569; }
+.alla-dist-row { display:grid; grid-template-columns:74px 1fr 46px; gap:8px; align-items:center; font-size:11.5px; color:#64748b; margin:3px 0; }
+.alla-dist-bar { height:9px; border-radius:999px; background:#f1f3f9; overflow:hidden; }
+.alla-dist-bar i { display:block; height:100%; background:#d94a3d; border-radius:999px; }
+.alla-dist-row[data-dir="down"] .alla-dist-bar i { background:#1b9e6b; }
+.alla-dist-row[data-dir="flat"] .alla-dist-bar i { background:#94a3b8; }
+.alla-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.alla-controls input { flex:1 1 180px; min-width:140px; height:36px; border:1px solid #e6e8ef; border-radius:10px; padding:0 12px; font-size:13px; background:#fff; color:#0f172a; }
+.alla-filters { display:flex; gap:6px; flex-wrap:wrap; }
+.alla-filters button { border:1px solid #e6e8ef; background:#fff; color:#64748b; border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; }
+.alla-filters button[aria-pressed="true"] { background:#eff6ff; border-color:#bfdbfe; color:#2563eb; font-weight:600; }
+.alla-controls select { height:36px; border:1px solid #e6e8ef; border-radius:10px; padding:0 8px; font-size:12.5px; background:#fff; color:#334155; }
+.alla-pager { display:flex; align-items:center; justify-content:center; gap:10px; margin:12px 0 0; font-size:12.5px; color:#64748b; }
+.alla-pager button { border:1px solid #e6e8ef; background:#fff; border-radius:8px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
+.alla-pager button:disabled { opacity:.4; cursor:default; }
+@media (max-width:900px){ .strat-grid{grid-template-columns:1fr;} .alla-stats{grid-template-columns:repeat(2,minmax(0,1fr));} .bt-row{grid-template-columns:50px 1fr 96px;} }
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -1362,6 +1420,8 @@ main button, .dashboard-picker { border-radius:10px; }
 <main data-profile="custom">
   <nav class="tabs" id="page-tabs" role="tablist" aria-label="栏目">
     <button type="button" role="tab" data-tab="overview" aria-selected="true">总览</button>
+    <button type="button" role="tab" data-tab="strategy" aria-selected="false">当日策略</button>
+    <button type="button" role="tab" data-tab="alla" aria-selected="false">全A池</button>
     <button type="button" role="tab" data-tab="pools" aria-selected="false">候选池</button>
     <button type="button" role="tab" data-tab="monitor" aria-selected="false">盘中监控</button>
     <button type="button" role="tab" data-tab="hot" aria-selected="false">热点</button>
@@ -1385,6 +1445,43 @@ main button, .dashboard-picker { border-radius:10px; }
     <p id="analysis-summary" class="summary"></p>
   </header>
   <dl class="analysis-kpis" id="analysis-kpis" aria-label="复盘指标"></dl>
+  <section class="desk-section tab-block" id="strategy-desk" data-tab="strategy">
+    <header class="desk-head desk-head-slim">
+      <p class="desk-sub" id="strategy-sub">正在载入当日策略…</p>
+    </header>
+    <div class="strat-grid" id="strat-grid"></div>
+    <h3 class="desk-h3">观察池（未触发建仓）</h3>
+    <div class="watch-list" id="watch-list"></div>
+    <h3 class="desk-h3">建仓纪律</h3>
+    <ul class="rule-list" id="rule-list"></ul>
+    <h3 class="desk-h3">候选跟踪：12-22 入选 → 12-23 结果</h3>
+    <div class="sd-wrap" id="track-wrap"></div>
+    <h3 class="desk-h3">2026H2 分级回测：首板→2板晋级率</h3>
+    <div class="bt-bars" id="bt-bars"></div>
+  </section>
+  <section class="desk-section tab-block" id="all-a-desk" data-tab="alla">
+    <header class="desk-head desk-head-slim">
+      <p class="desk-sub" id="alla-sub">正在载入全 A 快照…</p>
+    </header>
+    <div class="alla-stats" id="alla-stats"></div>
+    <div class="alla-dist" id="alla-dist"></div>
+    <div class="alla-controls">
+      <input id="alla-search" type="search" placeholder="搜索 股票代码 / 简称" autocomplete="off">
+      <div class="alla-filters" id="alla-filters"></div>
+      <select id="alla-sort" aria-label="排序">
+        <option value="chg_desc">涨跌幅从高到低</option>
+        <option value="chg_asc">涨跌幅从低到高</option>
+        <option value="amount">成交额从高到低</option>
+        <option value="turn">换手率从高到低</option>
+        <option value="fmv">流通市值从高到低</option>
+      </select>
+    </div>
+    <div class="sd-wrap"><table class="sd-table alla-table">
+      <thead><tr><th>#</th><th>股票</th><th class="num">最新价</th><th class="num">涨跌幅</th><th class="num">成交额(亿)</th><th class="num">换手率</th><th class="num">量比</th><th class="num">振幅</th><th class="num">流通市值(亿)</th></tr></thead>
+      <tbody id="alla-body"></tbody>
+    </table></div>
+    <div class="alla-pager" id="alla-pager"></div>
+  </section>
   <div class="analysis-panels" id="analysis-panels"></div>
   <section class="desk-section tab-block" id="news-desk" data-tab="news">
     <header class="desk-head desk-head-slim">
@@ -4068,7 +4165,9 @@ const renderInvestorReview = createInvestorReview();
     monitor:  {en:'LIVE MONITOR', title:'盘中监控', sub:'关联行情 · 实时分时 · 日K'},
     hot:      {en:'SENTIMENT RADAR', title:'舆情与热点', sub:'概念资金 · 热股人气'},
     news:     {en:'NEWS SCOUT', title:'财经资讯', sub:'7×24 快讯 · 政策 / A股 / 海外 / 产业 · 点击看原文'},
-    review:   {en:'REVIEW', title:'盘后复盘', sub:'复盘结论 · 技术指标 · 核对清单 · 数据口径'}
+    review:   {en:'REVIEW', title:'盘后复盘', sub:'复盘结论 · 技术指标 · 核对清单 · 数据口径'},
+    strategy: {en:"TODAY'S PLAYBOOK", title:'当日策略', sub:'建仓标的 · 建仓条件 · 建仓逻辑 · 跟踪与回测'},
+    alla:     {en:'ALL A-SHARES', title:'全A池', sub:'全部 A 股涨跌快照 · 搜索 / 排序 / 分页'}
   };
   var MAP = {
     '主要指数当日涨跌':'overview', '行业热力':'overview', '涨停梯队':'overview',
@@ -4494,6 +4593,558 @@ const renderInvestorReview = createInvestorReview();
   }
   var it=document.getElementById('indicator-table');
   if(it){ new MutationObserver(function(){ linkIndicators(); }).observe(it,{childList:true,subtree:true}); linkIndicators(); }
+})();
+</script>
+<script type="application/json" id="strategy-seed">{
+ "updated_at": "2026-12-23 22:26",
+ "session": "2026-12-23",
+ "candidates": [
+  {
+   "code": "002104.SZ",
+   "name": "恒宝股份",
+   "tier": "A",
+   "score": 78,
+   "price": 11.1,
+   "theme": "量子科技",
+   "seal": 2.5,
+   "turn": 6.2,
+   "seal_time": "09:30",
+   "float_mv": 67.0,
+   "stop": 10.55,
+   "position": "5–10% 仓",
+   "logic": "首板→2板晋级评分 78 分（A 档）：量子科技 首板，封流比 2.5%、首封 09:30、换手 6.2%、流通 67 亿。",
+   "conditions": [
+    "竞价高开 2–6%",
+    "量能 ≥ 前日 60%",
+    "高开>7% 或一字板不追"
+   ]
+  },
+  {
+   "code": "003043.SZ",
+   "name": "华亚智能",
+   "tier": "A",
+   "score": 72,
+   "price": 45.9,
+   "theme": "半导体设备",
+   "seal": 2.2,
+   "turn": 7.6,
+   "seal_time": "09:35",
+   "float_mv": 45.0,
+   "stop": 43.61,
+   "position": "5–10% 仓",
+   "logic": "首板→2板晋级评分 72 分（A 档）：半导体设备 首板，封流比 2.2%、首封 09:35、换手 7.6%、流通 45 亿。",
+   "conditions": [
+    "竞价高开 2–6%",
+    "量能 ≥ 前日 60%",
+    "高开>7% 或一字板不追"
+   ]
+  },
+  {
+   "code": "603221.SH",
+   "name": "爱丽家居",
+   "tier": "B",
+   "score": 76,
+   "price": 15.51,
+   "theme": "存储测试",
+   "seal": 1.1,
+   "turn": 2.6,
+   "seal_time": "09:30",
+   "float_mv": 38.0,
+   "stop": 14.73,
+   "position": "≤5% 仓",
+   "logic": "首板→2板晋级评分 76 分（B 档）：存储测试 首板，封流比 1.1%、首封 09:30、换手 2.6%、流通 38 亿。",
+   "conditions": [
+    "竞价高开 2–6%",
+    "量能 ≥ 前日 60%",
+    "高开>7% 或一字板不追"
+   ]
+  },
+  {
+   "code": "600467.SH",
+   "name": "好当家",
+   "tier": "B",
+   "score": 64,
+   "price": 3.38,
+   "theme": "海参全产业链",
+   "seal": 2.3,
+   "turn": 19.1,
+   "seal_time": "10:21",
+   "float_mv": 49.0,
+   "stop": 3.21,
+   "position": "≤5% 仓",
+   "logic": "首板→2板晋级评分 64 分（B 档）：海参全产业链 首板，封流比 2.3%、首封 10:21、换手 19.1%、流通 49 亿。",
+   "conditions": [
+    "竞价高开 2–6%",
+    "量能 ≥ 前日 60%",
+    "高开>7% 或一字板不追"
+   ]
+  },
+  {
+   "code": "603307.SH",
+   "name": "扬州金泉",
+   "tier": "B",
+   "score": 64,
+   "price": 34.43,
+   "theme": "户外用品",
+   "seal": 0.7,
+   "turn": 4.1,
+   "seal_time": "09:48",
+   "float_mv": 33.0,
+   "stop": 32.71,
+   "position": "≤5% 仓",
+   "logic": "首板→2板晋级评分 64 分（B 档）：户外用品 首板，封流比 0.7%、首封 09:48、换手 4.1%、流通 33 亿。",
+   "conditions": [
+    "竞价高开 2–6%",
+    "量能 ≥ 前日 60%",
+    "高开>7% 或一字板不追"
+   ]
+  }
+ ],
+ "tracking": {
+  "base_date": "2026-12-22",
+  "next_date": "2026-12-23",
+  "rows": [
+   {
+    "date": "2026-12-22",
+    "code": "000985.SZ",
+    "name": "大庆华科",
+    "tier": "A",
+    "score": 66,
+    "chg": -6.92,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603677.SH",
+    "name": "奇精机械",
+    "tier": "B",
+    "score": 64,
+    "chg": 4.48,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "000908.SZ",
+    "name": "石药景峰",
+    "tier": "B",
+    "score": 62,
+    "chg": 4.25,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "002918.SZ",
+    "name": "蒙娜丽莎",
+    "tier": "C",
+    "score": 59,
+    "chg": 9.98,
+    "promoted": true
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603178.SH",
+    "name": "圣龙股份",
+    "tier": "C",
+    "score": 57,
+    "chg": -1.99,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603352.SH",
+    "name": "至信股份",
+    "tier": "C",
+    "score": 56,
+    "chg": 1.66,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "002101.SZ",
+    "name": "广东鸿图",
+    "tier": "C",
+    "score": 54,
+    "chg": 9.99,
+    "promoted": true
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603719.SH",
+    "name": "良品铺子",
+    "tier": "D",
+    "score": 47,
+    "chg": 5.92,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603395.SH",
+    "name": "红四方",
+    "tier": "D",
+    "score": 42,
+    "chg": 6.98,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "002662.SZ",
+    "name": "峰璟股份",
+    "tier": "D",
+    "score": 39,
+    "chg": -2.53,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "002406.SZ",
+    "name": "远东传动",
+    "tier": "D",
+    "score": 37,
+    "chg": 0.84,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603696.SH",
+    "name": "安记食品",
+    "tier": "D",
+    "score": 34,
+    "chg": 10.03,
+    "promoted": true
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603196.SH",
+    "name": "璞源材料",
+    "tier": "D",
+    "score": 32,
+    "chg": 4.51,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "000795.SZ",
+    "name": "英洛华",
+    "tier": "D",
+    "score": 25,
+    "chg": 10.03,
+    "promoted": true
+   },
+   {
+    "date": "2026-12-22",
+    "code": "002366.SZ",
+    "name": "融发核电",
+    "tier": "D",
+    "score": 21,
+    "chg": -3.66,
+    "promoted": false
+   },
+   {
+    "date": "2026-12-22",
+    "code": "603069.SH",
+    "name": "海汽集团",
+    "tier": "D",
+    "score": 19,
+    "chg": 0.22,
+    "promoted": false
+   }
+  ]
+ },
+ "backtest": {
+  "sample": "2026H2 首板样本（排除后）",
+  "rows": [
+   {
+    "tier": "A",
+    "n": 172,
+    "promote": 37.8
+   },
+   {
+    "tier": "B",
+    "n": 985,
+    "promote": 24.7
+   },
+   {
+    "tier": "C",
+    "n": 918,
+    "promote": 19.4
+   },
+   {
+    "tier": "D",
+    "n": 2346,
+    "promote": 13.6
+   },
+   {
+    "tier": "基准",
+    "n": 4421,
+    "promote": 18.2
+   }
+  ]
+ },
+ "rules": [
+  "仓位：A 级单票 ≤10%，B 级 ≤5%；同一交易日最多 2 只，总仓位 ≤40%",
+  "触发：次日 09:26 集合竞价高开 2–6%，且竞价量能 ≥ 前日 60% 才执行；高开>7% 或一字板不追",
+  "止损：跌破首板收盘价 ×0.95 即离场（表内已换算为具体止损价）",
+  "卖出：次日 14:50 仍未封板则尾盘了结；严格遵守 A 股 T+1",
+  "所有名单仅供研究参考，不构成买卖建议；单笔风险控制在总资金 1% 以内"
+ ]
+}</script>
+<script>
+/* ===== 当日策略 + 全A池 ===== */
+(function(){
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function fmt(v, nd){ return (v==null||!isFinite(v)) ? '—' : Number(v).toFixed(nd==null?2:nd); }
+  function unit(v, u, nd){ return (v==null||!isFinite(v)) ? '—' : Number(v).toFixed(nd==null?2:nd)+u; }
+  function pct(v){ return (v==null||!isFinite(v)) ? '—' : (v>0?'+':'')+Number(v).toFixed(2)+'%'; }
+  function code6(c){ return String(c||'').split('.')[0]; }
+  function stockLink(code, name, cls){ var a=el('a', cls||null, name); a.href='https://stockpage.10jqka.com.cn/'+code6(code)+'/'; a.target='_blank'; a.rel='noopener'; return a; }
+
+  var SD={}, RV={};
+  try{ SD=JSON.parse(document.getElementById('strategy-seed').textContent)||{}; }catch(e){}
+  try{ RV=JSON.parse(document.getElementById('feed-seed').textContent).review||{}; }catch(e){}
+
+  function paintStrategy(){
+    var cands=SD.candidates||[];
+    var na=cands.filter(function(c){ return c.tier==='A'; }).length;
+    var sub=document.getElementById('strategy-sub');
+    if(sub && cands.length) sub.textContent=(SD.session||'')+' 收盘复盘签发 · 建仓候选 '+cands.length+' 只（A '+na+' / B '+(cands.length-na)+'）· 次日 09:26 集合竞价确认后执行';
+
+    var g=document.getElementById('strat-grid');
+    if(g){
+      g.textContent='';
+      cands.forEach(function(c){
+        var card=el('article','strat-card');
+        var top=el('div','strat-top');
+        var tier=el('span','strat-tier', c.tier+' 档'); tier.setAttribute('data-t', c.tier); top.appendChild(tier);
+        top.appendChild(stockLink(c.code, c.name, 'strat-name'));
+        top.appendChild(el('span','strat-code', c.code));
+        top.appendChild(el('span','strat-score', c.score+' 分'));
+        card.appendChild(top);
+        card.appendChild(el('p','strat-theme', c.theme + ' · 首板 → 2 板'));
+        card.appendChild(el('p','strat-logic', c.logic));
+        var chips=el('div','strat-chips');
+        (c.conditions||[]).forEach(function(x){ chips.appendChild(el('span',null,x)); });
+        card.appendChild(chips);
+        var meta=el('div','strat-meta');
+        [['仓位', c.position],['止损', fmt(c.stop)],['跟踪','12-24 待验证']].forEach(function(kv){
+          var s=el('span',null,kv[0]+' '); s.appendChild(el('b',null,kv[1])); meta.appendChild(s);
+        });
+        card.appendChild(meta);
+        g.appendChild(card);
+      });
+    }
+
+    var wl=document.getElementById('watch-list');
+    if(wl){
+      wl.textContent='';
+      var T={}; (RV.tables||[]).forEach(function(t){ if(t&&t.title) T[t.title]=t; });
+      var rows=[
+        ['短线热点池', 0, '当日涨停按连板/封单排序，次日竞价观察', '只'],
+        ['日频波段池', 0, '站上 20 日线 + 成交额 >5 亿，回踩关注', '只'],
+        ['中长线多因子池', 0, 'ROE / 股息 / 低估值，中长线观察', '只'],
+        ['事件驱动池', 1, '业绩预增 / 重大合同 / 增持，事件催化', '条']
+      ];
+      rows.forEach(function(r){
+        var tb=T[r[0]]; if(!tb||!tb.rows||!tb.rows.length) return;
+        var names=tb.rows.map(function(x){ return x[r[1]]; });
+        var line=el('div','watch-row');
+        line.appendChild(el('b',null, r[0]+' · '+names.length+' '+r[3]));
+        line.appendChild(document.createTextNode(names.slice(0,6).join('、')+(names.length>6?' 等':'')+' '));
+        line.appendChild(el('em',null, r[2]));
+        wl.appendChild(line);
+      });
+    }
+
+    var rl=document.getElementById('rule-list');
+    if(rl){
+      rl.textContent='';
+      (SD.rules||[]).forEach(function(x){ rl.appendChild(el('li',null,x)); });
+    }
+
+    var tw=document.getElementById('track-wrap');
+    if(tw){
+      tw.textContent='';
+      var trk=SD.tracking||{}, rows2=trk.rows||[];
+      var table=el('table','sd-table');
+      var thead=el('thead'), hr=el('tr');
+      ['日期','标的','档位','得分',(trk.next_date||'次日')+' 涨跌幅','结果'].forEach(function(h){ hr.appendChild(el('th',null,h)); });
+      thead.appendChild(hr); table.appendChild(thead);
+      var tbody=el('tbody');
+      rows2.forEach(function(r){
+        var trow=el('tr');
+        trow.appendChild(el('td',null,(r.date||'').slice(5)));
+        var c=el('td'); c.appendChild(stockLink(r.code, r.name)); trow.appendChild(c);
+        trow.appendChild(el('td',null,r.tier));
+        trow.appendChild(el('td',null,String(r.score)));
+        trow.appendChild(el('td','num '+(r.chg>0?'sd-up':r.chg<0?'sd-down':''), pct(r.chg)));
+        trow.appendChild(el('td',null, r.promoted?'晋级 2 板':'未晋级'));
+        tbody.appendChild(trow);
+      });
+      table.appendChild(tbody); tw.appendChild(table);
+    }
+
+    var bb=document.getElementById('bt-bars');
+    if(bb){
+      bb.textContent='';
+      var bt=(SD.backtest||{}).rows||[];
+      var max=0; bt.forEach(function(b){ if(b.promote>max) max=b.promote; });
+      bt.forEach(function(b){
+        var row=el('div','bt-row');
+        row.appendChild(el('b',null,b.tier));
+        var track=el('div','bt-track');
+        var fill=el('i','bt-fill'); fill.style.width=(max?100*b.promote/max:0)+'%';
+        if(b.tier==='基准') fill.style.background='#94a3b8';
+        track.appendChild(fill); row.appendChild(track);
+        row.appendChild(el('span',null,'n='+b.n+' · '+b.promote+'%'));
+        bb.appendChild(row);
+      });
+      if(bt.length){
+        bb.appendChild(el('p','desk-sub','回测口径：2026H2 首板样本（剔除 ST / 20cm / 北交所 / 一字板 / 上市<90 天 / 开板>3 次 / 换手>20% / 流通>300 亿，共 4421 只）。12-23 入选的 5 只将在 12-24 收盘后按同一口径回填。'));
+      }
+    }
+  }
+  paintStrategy();
+
+  /* ---------- 全A池 ---------- */
+  var A=null, ast={q:'',filter:'全部',sort:'chg_desc',page:1,per:50};
+
+  function getA(){
+    if(A) return;
+    fetch('all_a.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.items) throw new Error('empty');
+      A=d; paintAllA();
+    }).catch(function(){
+      var sub=document.getElementById('alla-sub');
+      if(sub) sub.textContent='全 A 快照加载失败：请在联网环境打开（all_a.json）。';
+    });
+  }
+
+  function paintAllA(){
+    if(!A) return;
+    var items=A.items||[], n=items.length;
+    var up=0,down=0,flat=0,susp=0,amt=0;
+    items.forEach(function(it){
+      var c=it[3];
+      if(c==null) susp++; else if(c>0) up++; else if(c<0) down++; else flat++;
+      if(it[4]) amt+=it[4];
+    });
+    var sub=document.getElementById('alla-sub');
+    if(sub) sub.textContent='快照 '+A.as_of+' 收盘（'+A.updated_at+' 更新） · 共 '+n+' 只 · 搜索 / 筛选 / 排序 / 分页';
+
+    var stats=document.getElementById('alla-stats');
+    if(stats){
+      stats.textContent='';
+      [['全部 A 股', n+' 只', ''], ['上涨', up+' 只', 'sd-up'], ['下跌', down+' 只', 'sd-down'], ['平盘 / 停牌', flat+' / '+susp, ''], ['成交额合计', (amt/10000).toFixed(2)+' 万亿', '']].forEach(function(k){
+        var box=el('div','alla-stat'); box.appendChild(el('span',null,k[0]));
+        var v=el('strong',null,k[1]); if(k[2]) v.className=k[2]; box.appendChild(v); stats.appendChild(box);
+      });
+    }
+
+    var dist=document.getElementById('alla-dist');
+    if(dist){
+      dist.textContent='';
+      dist.appendChild(el('h4',null,'涨跌幅分布（按个股家数，共 '+n+' 只）'));
+      var labels=['≤ −9.5%','−9.5~−7%','−7~−5%','−5~−3%','−3~−1%','−1~0%','平盘','0~1%','1~3%','3~5%','5~7%','7~9.5%','≥ 9.5%'];
+      var dirs=['down','down','down','down','down','down','flat','up','up','up','up','up','up'];
+      var counts=[0,0,0,0,0,0,0,0,0,0,0,0,0];
+      items.forEach(function(it){
+        var c=it[3]; if(c==null) return;
+        if(c===0){ counts[6]++; return; }
+        if(c<=-9.5) counts[0]++;
+        else if(c<-7) counts[1]++;
+        else if(c<-5) counts[2]++;
+        else if(c<-3) counts[3]++;
+        else if(c<-1) counts[4]++;
+        else if(c<0) counts[5]++;
+        else if(c<1) counts[7]++;
+        else if(c<3) counts[8]++;
+        else if(c<5) counts[9]++;
+        else if(c<7) counts[10]++;
+        else if(c<9.5) counts[11]++;
+        else counts[12]++;
+      });
+      var mx=Math.max.apply(null,counts)||1;
+      counts.forEach(function(cnt,i){
+        var r=el('div','alla-dist-row'); r.setAttribute('data-dir',dirs[i]);
+        r.appendChild(el('span',null,labels[i]));
+        var bar=el('div','alla-dist-bar'); var f=el('i'); f.style.width=(100*cnt/mx)+'%'; bar.appendChild(f); r.appendChild(bar);
+        r.appendChild(el('span',null,String(cnt)));
+        dist.appendChild(r);
+      });
+    }
+
+    var fb=document.getElementById('alla-filters');
+    if(fb){
+      fb.textContent='';
+      [['全部',n],['上涨',up],['下跌',down],['平盘',flat],['停牌',susp]].forEach(function(f){
+        var b=el('button',null,f[0]+' '+f[1]); b.type='button';
+        b.setAttribute('aria-pressed', ast.filter===f[0]?'true':'false');
+        b.onclick=function(){ ast.filter=f[0]; ast.page=1; paintAllA(); };
+        fb.appendChild(b);
+      });
+    }
+
+    var q=(ast.q||'').trim().toLowerCase();
+    var rows=items.filter(function(it){
+      var c=it[3];
+      if(ast.filter==='上涨' && !(c>0)) return false;
+      if(ast.filter==='下跌' && !(c<0)) return false;
+      if(ast.filter==='平盘' && c!==0) return false;
+      if(ast.filter==='停牌' && c!=null) return false;
+      if(q && String(it[0]).toLowerCase().indexOf(q)<0 && String(it[1]).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    rows.sort(function(x,y){
+      if(ast.sort==='chg_asc') return (x[3]==null?999:x[3])-(y[3]==null?999:y[3]);
+      if(ast.sort==='amount') return (y[4]||0)-(x[4]||0);
+      if(ast.sort==='turn') return (y[5]||0)-(x[5]||0);
+      if(ast.sort==='fmv') return (y[7]||0)-(x[7]||0);
+      return (y[3]==null?-999:y[3])-(x[3]==null?-999:x[3]);
+    });
+
+    var pages=Math.max(1, Math.ceil(rows.length/ast.per));
+    if(ast.page>pages) ast.page=pages;
+    var from=(ast.page-1)*ast.per, slice=rows.slice(from, from+ast.per);
+
+    var body=document.getElementById('alla-body');
+    if(body){
+      body.textContent='';
+      slice.forEach(function(it, idx){
+        var tr=el('tr');
+        tr.appendChild(el('td',null,String(from+idx+1)));
+        var ctd=el('td'); ctd.appendChild(stockLink(it[0], it[1])); ctd.appendChild(el('span','rank-label', it[0])); tr.appendChild(ctd);
+        tr.appendChild(el('td','num', fmt(it[2])));
+        tr.appendChild(el('td','num '+(it[3]>0?'sd-up':it[3]<0?'sd-down':''), pct(it[3])));
+        tr.appendChild(el('td','num', fmt(it[4])));
+        tr.appendChild(el('td','num', unit(it[5],'%')));
+        tr.appendChild(el('td','num', fmt(it[6])));
+        tr.appendChild(el('td','num', unit(it[8],'%')));
+        tr.appendChild(el('td','num', fmt(it[7],1)));
+        body.appendChild(tr);
+      });
+      if(!slice.length){
+        var tr=el('tr'); var td=el('td',null,'没有匹配的股票'); td.colSpan=9; td.style.textAlign='center'; td.style.padding='18px'; tr.appendChild(td); body.appendChild(tr);
+      }
+    }
+
+    var pg=document.getElementById('alla-pager');
+    if(pg){
+      pg.textContent='';
+      var prev=el('button',null,'上一页'); prev.disabled=ast.page<=1; prev.onclick=function(){ ast.page--; paintAllA(); };
+      var next=el('button',null,'下一页'); next.disabled=ast.page>=pages; next.onclick=function(){ ast.page++; paintAllA(); };
+      pg.appendChild(prev);
+      pg.appendChild(el('span',null,'第 '+ast.page+' / '+pages+' 页 · 共 '+rows.length+' 条'));
+      pg.appendChild(next);
+    }
+  }
+
+  var si=document.getElementById('alla-search');
+  if(si) si.addEventListener('input', function(){ ast.q=si.value||''; ast.page=1; if(A) paintAllA(); });
+  var so=document.getElementById('alla-sort');
+  if(so) so.addEventListener('change', function(){ ast.sort=so.value; ast.page=1; if(A) paintAllA(); });
+
+  var allaBtn=document.querySelector('#page-tabs button[data-tab="alla"]');
+  if(allaBtn) allaBtn.addEventListener('click', getA);
+  if((location.hash||'')==='#alla') getA();
 })();
 </script>
 </body>
