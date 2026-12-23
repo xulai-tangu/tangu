@@ -8,6 +8,13 @@
       "hash": "NevxUSUvI4L05YOL2M/B5j39D244/inoTJPZy7hFR2gLo4kxOk3LqVmS0XkU6M9LVpqPl5YKuYH/wvKHO7forQ==",
       "exp": "2027-01-23",
       "note": "初始账号"
+    },
+    {
+      "u": "YUBB",
+      "salt": "kbfOrXyh/kM=",
+      "hash": "vEyUY3zulBwE5bVgxtNdN2jwmUHxUN+qiTqnV04KDj7D1ITiajlpIuJe4Q1rVMBpq9kDcc1nta7p6d88EspOfA==",
+      "exp": "2026-12-30",
+      "note": ""
     }
   ]
 }
