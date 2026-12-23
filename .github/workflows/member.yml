@@ -1,0 +1,52 @@
+name: 会员管理
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '操作：add 添加 / update 改密码或到期日 / delete 删除'
+        type: choice
+        required: true
+        default: 'update'
+        options:
+          - update
+          - add
+          - delete
+      username:
+        description: '用户名（登录账号）'
+        required: true
+        type: string
+      password:
+        description: '新密码（update 留空不改；add 必填，至少 6 位）'
+        required: false
+        type: string
+      expiry:
+        description: '到期日 YYYY-MM-DD（update 留空不改；add 必填）'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 更新 accounts.json
+        env:
+          ACTION: ${{ inputs.action }}
+          USERNAME: ${{ inputs.username }}
+          PASSWORD: ${{ inputs.password }}
+          EXPIRY: ${{ inputs.expiry }}
+        run: python3 .github/scripts/member_update.py
+
+      - name: 提交并推送
+        run: |
+          if git diff --quiet accounts.json; then echo "accounts.json 没有变化"; exit 0; fi
+          git config user.name "tangu-member-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add accounts.json
+          git commit -m "会员管理: ${{ inputs.action }} ${{ inputs.username }}"
+          git push
