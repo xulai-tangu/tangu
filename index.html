@@ -1606,6 +1606,31 @@ main button, .dashboard-picker { border-radius:10px; }
     <div class="ww-strip-head"><span id="ww-strip-title">全部监控池 · 可滚动浏览</span><div class="ww-arrows"><button type="button" id="ww-prev" aria-label="向左滚动">‹</button><button type="button" id="ww-next" aria-label="向右滚动">›</button></div></div>
     <div class="ww-strip" id="ww-strip"></div>
   </section>
+  <section class="panel" id="daily-panel" aria-labelledby="dp-title">
+    <style>
+      #daily-panel{margin:6px 0 8px;padding:12px 14px;border:1px solid #e6e8ef;border-radius:16px;background:#fff;min-width:0}
+      #daily-panel h2{margin:0;font-size:15px}
+      #dp-note{margin:2px 0 0;font-size:11.5px;color:#94a3b8}
+      #daily-panel .chart-body{margin:0}
+      #dp-chart{width:100%;height:clamp(260px,40vw,400px)}
+      #dp-date{margin:0;font-size:11.5px;color:#64748b}
+      #daily-panel .meta-strip{padding:10px 0}
+      #daily-panel .chart-controls{padding:0 0 8px}
+    </style>
+    <header class="panel-head">
+      <div><h2 id="dp-title">日 K 线</h2><p id="dp-note">未复权 · K 线 + 成交量</p></div>
+      <p id="dp-date" class="numeral"></p>
+    </header>
+    <div class="meta-strip" id="dp-metrics"></div>
+    <div class="chart-controls" aria-label="图表工具">
+      <span class="study-label">副图</span><div id="dp-study" aria-label="副图"></div>
+      <button id="dp-reset" type="button">全览</button>
+    </div>
+    <div class="chart-body"><div id="dp-chart" aria-label="日 K 线与成交量图"></div></div>
+    <footer class="chart-footer">
+      <span class="line-key"><b class="lg-up">涨</b><b class="lg-down">跌</b><b class="lg-ma5">MA5</b><b class="lg-ma10">MA10</b><b class="lg-ma20">MA20</b><b class="lg-vol">成交量</b></span>
+    </footer>
+  </section>
   <section id="hx-live" class="panel" aria-labelledby="hx-live-title">
   <style>
     #hx-live{margin:6px 0 8px;padding:9px 11px;border:1px solid var(--border,rgba(15,23,42,.08));border-radius:11px;background:var(--panel,#ffffff);color:var(--text,#0f172a);min-width:0;grid-column:1/-1;box-shadow:var(--shadow,0 1px 2px rgba(15,23,42,.04))}
@@ -4978,7 +5003,7 @@ const renderInvestorReview = createInvestorReview();
       var c=el('td','num '+(r.chg>0?'mp-up':r.chg<0?'mp-down':''),r.chg==null?'—':((r.chg>0?'+':'')+fmt(r.chg)+'%'));
       tr.appendChild(c);
       tr.appendChild(el('td',null,r.note||''));
-      tr.onclick=function(){ if(window.__hxLiveSelect) window.__hxLiveSelect(r.code); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); };
+      tr.onclick=function(){ if(window.__monPick) window.__monPick(r.code); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); };
       body.appendChild(tr);
     });
     if(!show.length){ var tr=el('tr'); var td=el('td',null,'该分组暂无标的'); td.colSpan=6; td.style.textAlign='center'; td.style.padding='16px'; tr.appendChild(td); body.appendChild(tr); }
@@ -5006,7 +5031,7 @@ const renderInvestorReview = createInvestorReview();
     add.onclick=function(){
       var c=sel.value; if(!c) return;
       if(watch.indexOf(c)<0){ if(watch.length>=8) watch.shift(); watch.push(c); save(); }
-      wcur=c; if(window.__hxLiveSelect) window.__hxLiveSelect(c);
+      wcur=c; if(window.__monPick) window.__monPick(c);
       paintWatch(); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'});
     };
     function paintWatch(){
@@ -5025,12 +5050,13 @@ const renderInvestorReview = createInvestorReview();
         var chg=el('div','ww-chg '+(it.chg>0?'ww-up':it.chg<0?'ww-down':''),it.chg==null?'—':((it.chg>0?'+':'')+num2(it.chg)+'%'));
         card.appendChild(chg);
         card.appendChild(el('div','ww-tags',(it.tier?it.tier+' 档 ':'')+(it.score!=null?it.score+' 分 · ':'')+(it.note||(it.groups||[]).join('/'))));
-        card.onclick=function(){ wcur=code; if(window.__hxLiveSelect) window.__hxLiveSelect(code); paintWatch(); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); };
+        card.onclick=function(){ wcur=code; if(window.__monPick) window.__monPick(code); paintWatch(); var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'}); };
         box.appendChild(card);
       });
       if(!watch.length){ var em=el('p','desk-sub','观察窗口为空，请从上方选择监控池标的并点击「加入观察窗口」。'); em.style.margin='6px 0'; box.appendChild(em); }
       var n=document.getElementById('ww-note');
       if(n) n.textContent='上方为已选观察窗口（最多 8 个，默认建仓候选）· 下方可左右滚动浏览监控池全部 '+M.count+' 只 · 点击任意卡片切换下方「盘中实时行情」的分时/日K';
+      window.__wwCurrent = wcur || watch[0] || '';
       var st=document.getElementById('ww-strip');
       if(st && !st.children.length){
         M.items.forEach(function(it){
@@ -5042,7 +5068,7 @@ const renderInvestorReview = createInvestorReview();
           mc.onclick=function(){
             wcur=it.code;
             if(watch.indexOf(it.code)<0){ if(watch.length>=8) watch.shift(); watch.push(it.code); save(); }
-            if(window.__hxLiveSelect) window.__hxLiveSelect(it.code);
+            if(window.__monPick) window.__monPick(it.code);
             paintWatch();
             var h=document.getElementById('hx-live'); if(h) h.scrollIntoView({behavior:'smooth',block:'center'});
           };
@@ -5076,6 +5102,80 @@ const renderInvestorReview = createInvestorReview();
       window.dispatchEvent(new CustomEvent('dashboard:symbols',{detail:list}));
     }catch(e){}
   }).catch(function(){ var n=document.getElementById('mp-note'); if(n) n.textContent='监控池加载失败（monitor.json）。'; });
+})();
+</script>
+<script>
+/* ===== 观察窗口 · 日K线 ===== */
+(function(){
+  var D=null, pending=null, chart=null, cur=null, loading=false;
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function fmt(v,d){ return (v==null||isNaN(v))?'—':Number(v).toFixed(d==null?2:d); }
+  function pct(v,d){ return (v==null||isNaN(v))?'—':((v>0?'+':'')+Number(v).toFixed(d==null?2:d)+'%'); }
+  function load(){
+    if(D || loading) return;
+    loading=true;
+    fetch('daily.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      loading=false;
+      if(!d||!d.items) throw new Error('empty');
+      D=d;
+      if(pending) paint(pending);
+    }).catch(function(){ loading=false; var n=document.getElementById('dp-note'); if(n) n.textContent='日线数据加载失败（daily.json）。'; });
+  }
+  function drawChart(code, it){
+    var bars=it.bars.map(function(b){ return {timestamp:b[0],open:b[1],high:b[2],low:b[3],close:b[4],volume:b[5]}; });
+    var target=document.getElementById('dp-chart');
+    if(target.offsetWidth===0) return false;
+    if(!chart){
+      try{ chart=window.DashboardChart.create(target); }catch(e){ var n=document.getElementById('dp-note'); if(n) n.textContent='行情图暂不可用（HXKline 未加载）。'; return false; }
+      var st=document.getElementById('dp-study');
+      if(st){
+        window.DashboardPicker(st,[['','成交量'],['MACD','MACD'],['RSI','RSI'],['KDJ','KDJ']]);
+        st.onchange=function(ev){ if(chart) chart.setExtraIndicator(ev.target.value); };
+      }
+      var rs=document.getElementById('dp-reset');
+      if(rs) rs.onclick=function(){ if(chart&&chart.resetView) chart.resetView(); };
+    }
+    chart.setSeries({id:code,label:it.name,kind:'candles',bars:bars},'1d');
+    return true;
+  }
+  function paint(code){
+    if(!code) return;
+    cur=code; pending=code;
+    if(!D){ load(); return; }
+    var it=D.items[code];
+    var title=document.getElementById('dp-title'), note=document.getElementById('dp-note'), dateEl=document.getElementById('dp-date');
+    var metrics=document.getElementById('dp-metrics');
+    if(!it || !it.bars || !it.bars.length){
+      if(title) title.textContent='日 K 线';
+      if(note) note.textContent='该标的暂无可用日线数据';
+      if(metrics) metrics.textContent='';
+      return;
+    }
+    var bars=it.bars, last=bars[bars.length-1], prev=bars[bars.length-2];
+    var chg=prev? (last[4]/prev[4]-1)*100 : null;
+    var hi=-Infinity, lo=Infinity;
+    bars.forEach(function(b){ if(b[2]>hi) hi=b[2]; if(b[3]<lo) lo=b[3]; });
+    var amp=bars.length? (hi-lo)/bars[0][1]*100 : null;
+    if(title) title.textContent=it.name+' · 日 K 线';
+    if(note) note.textContent='未复权 · K 线 + 成交量（'+(D.updated_at||'')+'）';
+    if(dateEl){ var d=new Date(last[0]); dateEl.textContent='日 K 日期 '+d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0'); }
+    if(metrics){
+      metrics.textContent='';
+      [['较昨收',pct(chg),chg],['日线范围',bars.length+' 个交易日',null],['区间振幅',fmt(amp)+'%',null]].forEach(function(row){
+        var item=el('div','meta-item'); item.appendChild(el('span',null,row[0]));
+        var b=el('strong','numeral',row[1]); if(row[2]!=null) b.style.color=row[2]>0?'#d94a3d':row[2]<0?'#1b9e6b':''; item.appendChild(b);
+        metrics.appendChild(item);
+      });
+    }
+    var ok=drawChart(code,it);
+    if(!ok && pending) setTimeout(function(){ if(pending) paint(pending); }, 400);
+  }
+  window.__monDailySet=function(code){ load(); paint(code); };
+  window.__monPick=function(code){ if(window.__hxLiveSelect) window.__hxLiveSelect(code); if(window.__monDailySet) window.__monDailySet(code); };
+  var tabBtn=document.querySelector('#page-tabs button[data-tab="monitor"]');
+  if(tabBtn) tabBtn.addEventListener('click',function(){ setTimeout(function(){ var c=pending||window.__wwCurrent; if(c) paint(c); }, 80); });
+  if(document.readyState==='complete') setTimeout(load, 800);
+  else window.addEventListener('load', function(){ setTimeout(load, 800); });
 })();
 </script>
 <script type="application/json" id="briefs-seed">{
