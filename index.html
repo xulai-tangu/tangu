@@ -1586,12 +1586,42 @@ main button, .dashboard-picker { border-radius:10px; }
         #zt-panel .zt-sub{color:#94a3b8;font-size:11px;margin-left:5px}
         #zt-panel .zt-right{color:#64748b;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
         #zt-panel .zt-badge{display:inline-block;padding:1px 6px;border-radius:999px;background:#fff1f0;color:#d94a3d;font-size:11px;margin-right:5px}
+        #zt-panel #zt-detail{margin-top:10px}
+        #zt-panel .zt-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+        #zt-panel .zt-controls input{flex:1 1 180px;min-width:140px;height:32px;border:1px solid #e6e8ef;border-radius:8px;padding:0 10px;font-size:12px;background:#fff;color:#0f172a}
+        #zt-panel .zt-controls select{height:32px;border:1px solid #e6e8ef;border-radius:8px;padding:0 8px;font-size:12px;background:#fff;color:#334155}
+        #zt-panel .zt-table-wrap{max-height:360px;overflow:auto;border:1px solid #eef0f5;border-radius:10px}
+        #zt-panel #zt-table{width:100%;border-collapse:collapse;font-size:12px}
+        #zt-panel #zt-table th{position:sticky;top:0;background:#f8fafc;text-align:left;color:#64748b;font-weight:600;padding:6px 8px;border-bottom:1px solid #e6e8ef;white-space:nowrap;z-index:1}
+        #zt-panel #zt-table td{padding:6px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+        #zt-panel #zt-table td.zt-reason{white-space:normal;min-width:160px;color:#475569}
+        #zt-panel #zt-table a{color:#0f172a;text-decoration:none;font-weight:550}
+        #zt-panel #zt-table a:hover{color:#2563eb}
+        #zt-panel #zt-table .zt-b{display:inline-block;padding:1px 6px;border-radius:999px;background:#fff1f0;color:#d94a3d;font-size:10.5px}
         @media (max-width:900px){#zt-panel .zt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#zt-panel .zt-cols{grid-template-columns:1fr}}
       </style>
       <div class="zt-stats" id="zt-stats"></div>
       <div class="zt-cols">
         <div class="zt-card"><h4>连板梯队</h4><ul class="zt-list" id="zt-ladder"></ul></div>
         <div class="zt-card"><h4>涨停原因 TOP5</h4><ul class="zt-list" id="zt-reasons"></ul></div>
+      </div>
+      <div class="zt-card" id="zt-detail">
+        <h4>当日涨停明细 <span class="zt-sub" id="zt-detail-count"></span></h4>
+        <div class="zt-controls">
+          <input id="zt-search" type="search" placeholder="搜索 名称 / 代码 / 涨停原因" autocomplete="off">
+          <select id="zt-sort" aria-label="排序">
+            <option value="board">连板数 ↓</option>
+            <option value="first">首次涨停时间 ↑</option>
+            <option value="seal">封单额 ↓</option>
+            <option value="turn">换手率 ↓</option>
+          </select>
+        </div>
+        <div class="zt-table-wrap">
+          <table id="zt-table">
+            <thead><tr><th>股票</th><th>板数</th><th>首次封板</th><th>封单额(亿)</th><th>成交额(亿)</th><th>换手率</th><th>涨停原因</th></tr></thead>
+            <tbody id="zt-body"></tbody>
+          </table>
+        </div>
       </div>
     </div>
     <div class="review-narrative" id="review-narrative"></div>
@@ -5347,6 +5377,43 @@ const renderInvestorReview = createInvestorReview();
     });
     var dt=document.getElementById('zt-panel');
     dt.setAttribute('data-as-of', d.as_of||'');
+    // 当日涨停明细表
+    var rows=(d.list||[]).slice();
+    var q='', sortKey='board';
+    function fmt(v,dg){ return (v==null||isNaN(v))?'—':Number(v).toFixed(dg==null?2:dg); }
+    function renderTable(){
+      var list=rows.filter(function(x){
+        if(!q) return true;
+        var s=(x.name+' '+x.code+' '+(x.reason||'')).toLowerCase();
+        return s.indexOf(q)>=0;
+      });
+      list.sort(function(a,b){
+        if(sortKey==='board') return (b.board-a.board) || ((a.first||'99:99').localeCompare(b.first||'99:99'));
+        if(sortKey==='first') return (a.first||'99:99').localeCompare(b.first||'99:99') || (b.board-a.board);
+        if(sortKey==='seal') return ((b.seal||0)-(a.seal||0)) || (b.board-a.board);
+        if(sortKey==='turn') return ((b.turn||0)-(a.turn||0)) || (b.board-a.board);
+        return 0;
+      });
+      var tb=document.getElementById('zt-body'); tb.textContent='';
+      list.forEach(function(x){
+        var tr=el('tr');
+        var td=el('td');
+        var a=el('a',null,x.name); a.href='https://stockpage.10jqka.com.cn/'+x.code+'/'; a.target='_blank'; a.rel='noopener';
+        td.appendChild(a); tr.appendChild(td);
+        var b=el('td'); b.appendChild(el('span','zt-b',x.board+'板')); tr.appendChild(b);
+        tr.appendChild(el('td',null,x.first||'—'));
+        tr.appendChild(el('td',null,fmt(x.seal,2)));
+        tr.appendChild(el('td',null,fmt(x.amount,1)));
+        tr.appendChild(el('td',null,x.turn==null?'—':fmt(x.turn,1)+'%'));
+        tr.appendChild(el('td','zt-reason',x.reason||'—'));
+        tb.appendChild(tr);
+      });
+      if(!list.length){ var tr=el('tr'); var td=el('td',null,'没有匹配的涨停股'); td.colSpan=7; td.style.textAlign='center'; td.style.padding='16px'; tr.appendChild(td); tb.appendChild(tr); }
+      var c=document.getElementById('zt-detail-count'); if(c) c.textContent='共 '+list.length+' 只';
+    }
+    var si=document.getElementById('zt-search'); if(si) si.addEventListener('input',function(){ q=(si.value||'').trim().toLowerCase(); renderTable(); });
+    var so=document.getElementById('zt-sort'); if(so) so.addEventListener('change',function(){ sortKey=so.value; renderTable(); });
+    renderTable();
   }).catch(function(){
     var st=document.getElementById('zt-stats');
     if(st) st.textContent='涨停复盘数据加载失败（zt_review.json）。';
