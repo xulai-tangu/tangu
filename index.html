@@ -1489,6 +1489,210 @@ main[data-active-tab="pools"] #analysis-panels > .analysis-panel[data-tab="pools
   #force-refresh { display:none; }
 }
 </style>
+
+<style id="festive-skin">
+/* ===== 红金喜庆主题：暖金底 / 中国红 / 鎏金描边 ===== */
+:root {
+  color-scheme: light;
+  --bg:#fbf1de; --bg-soft:#fff7e8; --panel:#fffdf7; --panel-alt:#fff4df; --panel-raised:#ffefd0;
+  --border:#ecd4ab; --border-strong:#dcb26a;
+  --text:#3b1d16; --text-sub:#5b3428; --muted:#8a6552; --faint:#ad8a73;
+  --up:#d51f2b; --up-bg:#fff0ec; --down:#0d8d63; --down-bg:#eafaf3;
+  --control-bg:#fffaf0; --table-head:#fff0d3; --row-even:#fffdf8; --row-hover:#fff3da;
+  --track:#f2ddbd; --track-mid:#b08b5d; --scroll-thumb:rgba(153,29,29,.25);
+  --tag-bg:#fff0d2; --tag-border:#e6b55b; --tag-text:#a52a1c;
+  --dialog-bg:#fffaf0; --backdrop:rgba(55,11,11,.55);
+  --segment-bg:#fff1d9; --segment-active:#fffdf6; --segment-shadow:0 1px 2px rgba(128,52,20,.12);
+  --shadow:0 2px 4px rgba(138,62,22,.05), 0 10px 24px -16px rgba(138,32,22,.22);
+  --accent:#be1a20; --tint:#ffeadf; --tint-soft:rgba(190,26,32,.08);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+:root:is([data-theme="dark"],[theme-mode="dark"],.dark) {
+  color-scheme:light;
+  --bg:#fbf1de; --bg-soft:#fff7e8; --panel:#fffdf7; --panel-alt:#fff4df; --panel-raised:#ffefd0;
+  --border:#ecd4ab; --border-strong:#dcb26a;
+  --text:#3b1d16; --text-sub:#5b3428; --muted:#8a6552; --faint:#ad8a73;
+  --up:#d51f2b; --up-bg:#fff0ec; --down:#0d8d63; --down-bg:#eafaf3;
+  --control-bg:#fffaf0; --table-head:#fff0d3; --row-even:#fffdf8; --row-hover:#fff3da;
+  --track:#f2ddbd; --track-mid:#b08b5d; --scroll-thumb:rgba(153,29,29,.25);
+  --tag-bg:#fff0d2; --tag-border:#e6b55b; --tag-text:#a52a1c;
+  --dialog-bg:#fffaf0; --backdrop:rgba(55,11,11,.55);
+  --segment-bg:#fff1d9; --segment-active:#fffdf6; --segment-shadow:0 1px 2px rgba(128,52,20,.12);
+  --chart-bg:#fffdf8; --shadow:0 2px 4px rgba(138,62,22,.05), 0 10px 24px -16px rgba(138,32,22,.22);
+  --accent:#be1a20; --tint:#ffeadf; --tint-soft:rgba(190,26,32,.08);
+}
+html,body { background:#fbf1de; }
+body {
+  background:
+    radial-gradient(900px 360px at 50% -160px, rgba(197,25,32,.22), transparent 62%),
+    radial-gradient(720px 300px at 8% 0, rgba(246,190,84,.32), transparent 58%),
+    radial-gradient(760px 280px at 94% 2%, rgba(255,214,122,.28), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(198,145,56,.035) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg,#fdf4e2 0%,#f9edd7 60%,#f8ead2 100%) !important;
+  color:var(--text);
+}
+main, main[data-profile], main[data-profile="money"], main[data-profile="global"], main[data-profile="heat"], main[data-profile="custom"] {
+  --accent:#be1a20; --tint:#ffeadf; --tint-soft:rgba(190,26,32,.08);
+  padding-top:12px;
+}
+:root:is([data-theme="dark"],[theme-mode="dark"],.dark) main { --accent:#be1a20; --tint:#ffeadf; --tint-soft:rgba(190,26,32,.08); }
+main h2, main h3, main .desk-head h2, main .brief-h3 { color:#7a1718; }
+main a { color:#a51e1b; }
+main a:hover { color:#d32622; }
+
+/* 顶部喜庆 banner */
+.site-banner {
+  margin:0 0 12px; padding:22px 26px; border-radius:22px; min-height:126px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255,214,108,.26) 0 0, transparent 34%),
+    radial-gradient(circle at 14% 110%, rgba(255,170,80,.22) 0 0, transparent 38%),
+    linear-gradient(112deg,#7c0910 0%,#a90f18 30%,#d21c24 58%,#b8121b 82%,#820a11 100%);
+  border:1px solid #ecc15f;
+  box-shadow:0 16px 34px -18px rgba(122,8,15,.7), inset 0 0 0 1px rgba(255,234,173,.25), inset 0 0 42px rgba(255,173,72,.12);
+  color:#fff8e8;
+}
+.site-banner::before {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255,225,150,.28) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 62%, rgba(255,225,150,.20) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 42% 82%, rgba(255,225,150,.16) 0 2px, transparent 3px);
+  background-size:52px 52px, 70px 70px, 46px 46px;
+}
+.site-banner::after {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:5px; z-index:3;
+  background:linear-gradient(90deg,#c9932f 0%,#ffe7a0 22%,#d4a23d 45%,#fff0b8 63%,#cf9632 82%,#f7d67a 100%);
+  box-shadow:0 -1px 8px rgba(255,209,111,.55);
+}
+.site-banner .sb-copy { position:relative; z-index:4; max-width:72%; }
+.site-banner .sb-eyebrow { color:#ffdb86; letter-spacing:.14em; font-weight:700; text-shadow:0 1px 4px rgba(60,0,0,.4); }
+.site-banner .sb-title { color:#fff7e0; text-shadow:0 2px 14px rgba(55,0,0,.45); letter-spacing:.03em; font-weight:700; }
+.site-banner .sb-title span { color:#ffd96f; }
+.site-banner .sb-sub { color:#ffe8bf; opacity:.92; }
+.site-banner .sb-art { opacity:.78; z-index:1; }
+.site-banner .sb-badge {
+  z-index:5; color:#ffe8a8; background:rgba(88,4,8,.34); border:1px solid rgba(255,215,120,.65);
+  font-weight:600; box-shadow:0 2px 8px rgba(60,0,0,.25);
+}
+/* 灯笼 */
+.sb-lanterns { position:absolute; right:128px; top:0; z-index:4; display:flex; align-items:flex-start; gap:14px; pointer-events:none; }
+.sb-lanterns i { position:relative; display:block; width:26px; height:33px; margin-top:27px; border-radius:48%;
+  background:radial-gradient(circle at 34% 28%, #ff9a5d 0, #ef3a30 42%, #b30f1a 100%);
+  box-shadow:0 0 20px rgba(255,181,76,.55), inset 0 0 7px rgba(255,228,150,.55);
+}
+.sb-lanterns i::before { content:""; position:absolute; left:4px; right:4px; top:-4px; height:5px; border-radius:2px;
+  background:linear-gradient(180deg,#ffe695,#c68a26); box-shadow:0 1px 0 rgba(90,40,0,.35);
+}
+.sb-lanterns i::after { content:""; position:absolute; left:50%; top:100%; width:2px; height:16px; margin-left:-1px;
+  background:linear-gradient(180deg,#ffd36b,#d4962c); box-shadow:0 0 6px rgba(255,206,110,.5);
+}
+.sb-lanterns i:nth-child(2) { transform:translateY(10px) scale(.88); opacity:.92; }
+.sb-lanterns i:nth-child(3) { transform:translateY(-2px) scale(.78); opacity:.82; }
+
+/* 导航：红金胶囊 */
+.tabs {
+  top:6px; gap:4px; padding:5px; margin:2px 0 12px; border-radius:999px;
+  background:rgba(255,249,236,.92); border:1px solid #e8c88f;
+  box-shadow:0 8px 18px -14px rgba(132,26,21,.45); backdrop-filter:blur(10px);
+}
+.tabs button { color:#77503c; border-radius:999px; padding:8px 14px; border-bottom:0 !important; font-weight:600; }
+.tabs button:hover { color:#b2181d; background:#fff0d4; }
+.tabs button[aria-selected="true"] {
+  color:#ffe9a9; background:linear-gradient(135deg,#cc1c25,#99101a);
+  box-shadow:0 5px 12px -6px rgba(172,15,24,.75); border-bottom-color:transparent !important;
+}
+.tabs button[aria-selected="true"]:hover { color:#fff2c6; }
+
+/* 页头与卡片 */
+.hero { padding-top:18px; }
+.hero-eyebrow { color:#b26a22; font-weight:700; letter-spacing:.12em; }
+.brand-logo { background:linear-gradient(135deg,#e22a30,#9e101a); color:#ffe5a0; box-shadow:0 1px 0 #f3cd78, 0 6px 14px -8px rgba(164,17,26,.7); }
+.hero h1 { color:#6d1817; letter-spacing:.01em; }
+.hero .source-line { color:#8d6a57; }
+.tg-member { color:#a61b1b; }
+.primary { background:linear-gradient(135deg,#cd1c25,#a11019) !important; color:#ffe8a8 !important; border:1px solid #e9bd5f !important; box-shadow:0 6px 14px -8px rgba(154,14,22,.7); }
+.primary:not(:disabled):hover { background:linear-gradient(135deg,#de2630,#b3121b) !important; }
+#force-refresh { color:#a51e1b !important; }
+.panel, .analysis-panel, .pulse-card, .brief-card, .news-item, .review-card, .strat-card, .watch-row,
+.alla-stat, .alla-dist, .sd-wrap, .review-narrative, .review-notes details, .analysis-kpi {
+  border-color:#ecd5ad !important; background:#fffdf8 !important; box-shadow:var(--shadow) !important;
+}
+.analysis-panel { border-top:2px solid #e5bc67 !important; }
+.panel .panel-head h2, .analysis-panel .panel-head h2, .desc-head h2 { color:#741719; }
+.desk-eyebrow { color:#b26a22; }
+.desk-sub, .brief-hint { color:#94735f; }
+.desk-h3, .brief-h3 { color:#741719; }
+.brief-h3::before, .desk-head h2::before {
+  content:""; display:inline-block; width:5px; height:1em; margin-right:8px; vertical-align:-2px; border-radius:3px;
+  background:linear-gradient(180deg,#f0c35a,#b51b1b);
+}
+.pulse-card { border-top:2px solid #e5bc67; }
+.pulse-tag { background:#fff0d0 !important; color:#a52a1c !important; border-color:#e6b55b !important; }
+.pulse-item { background:#fff7e6 !important; border-color:#f0ddbd !important; }
+
+/* 表格与控件 */
+.data-table th, table th, .sd-table th, .alla-dist, .bt-row b { color:#74452f; }
+table th, .sd-table th { background:#fff0d3; }
+table tr:nth-child(even) td, .sd-table tr:nth-child(even) td { background:var(--row-even); }
+table tr:hover td, .sd-table tr:hover td { background:#fff3da; }
+input, select, textarea { background:#fffaf0 !important; border-color:#e4cda5 !important; color:#3b1d16 !important; }
+input:focus, select:focus, textarea:focus { border-color:#c99a45 !important; box-shadow:0 0 0 3px rgba(219,173,86,.22) !important; outline:none !important; }
+.news-filters button, .alla-filters button, .review-link, .alla-pager button, .desk-links a {
+  border-color:#e7d0aa !important; background:#fffaf0 !important; color:#7e4b35 !important;
+}
+.news-filters button[aria-pressed="true"], .alla-filters button[aria-pressed="true"] {
+  background:linear-gradient(135deg,#cd1c25,#a11019) !important; border-color:#c9932f !important; color:#ffe8a8 !important;
+}
+.news-item:hover, .review-card:hover, .review-link:hover { border-color:#d9ad63 !important; }
+.news-title { color:#4a2118; } .news-title:hover { color:#b2181d !important; }
+.news-cat { background:#fff0d0 !important; color:#a52a1c !important; }
+.strat-tier { background:#fff0d0 !important; color:#a52a1c !important; }
+.strat-tier[data-t="B"] { background:#fff3d6 !important; color:#9a6a12 !important; }
+.strat-name { color:#4a2118; } .strat-name:hover { color:#b2181d !important; }
+.strat-chips span { background:#fff1d9 !important; color:#754b37 !important; }
+.strat-meta b { color:#6d1817; }
+.brief-card { border-top:2px solid #e5bc67; }
+.brief-card.is-empty { background:#fff9ee !important; border-style:dashed !important; }
+.brief-name { color:#6d1817; }
+.brief-time, .brief-sched { color:#a68570; }
+.brief-text { color:#5a3a2d; }
+.brief-more { color:#b21b1d !important; font-weight:600; }
+.review-card b.go, .review-link:hover { color:#b2181d !important; }
+.review-narrative b { color:#6d1817; }
+.alla-dist-bar i, .bt-fill { background:linear-gradient(90deg,#e0322e,#bb1a20) !important; }
+.alla-dist-row[data-dir="down"] .alla-dist-bar i { background:linear-gradient(90deg,#2aa978,#0c8d63) !important; }
+.sd-up, .up { color:#d51f2b !important; } .sd-down, .down { color:#0d8d63 !important; }
+
+/* 登录页也换喜庆皮肤 */
+.tg-login {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,206,104,.26), transparent 42%),
+    linear-gradient(135deg,#6f080d 0%,#a30f18 45%,#c91a22 100%) !important;
+}
+.tg-card { background:#fffaf0 !important; border:2px solid #e6b85c !important; box-shadow:0 28px 70px rgba(40,0,0,.55), inset 0 0 0 1px rgba(255,238,190,.8) !important; }
+.tg-brand { color:#8f1217; }
+.tg-brand span { color:#b2181d; }
+.tg-sub, .tg-tip { color:#8f6a53; }
+.tg-card label { color:#6d4634; }
+.tg-card input, .tg-card textarea { background:#fff6e6 !important; border-color:#e4cda5 !important; color:#3b1d16 !important; }
+.tg-card input:focus, .tg-card textarea:focus { border-color:#c9932f !important; box-shadow:0 0 0 3px rgba(219,173,86,.25); }
+.tg-card button[type=submit] { background:linear-gradient(135deg,#ce1c25,#9c1019) !important; color:#ffe8a8 !important; border:1px solid #e6b85c; font-weight:700; }
+.tg-card button[type=submit]:hover { background:linear-gradient(135deg,#df2831,#b0141c) !important; }
+
+@media (max-width:640px) {
+  .site-banner { padding:15px 16px; min-height:92px; border-radius:16px; margin-bottom:8px; }
+  .site-banner .sb-copy { max-width:100%; }
+  .site-banner .sb-title { font-size:19px; }
+  .site-banner .sb-sub { font-size:10.5px; }
+  .site-banner .sb-art { width:60%; opacity:.3; }
+  .site-banner .sb-badge { display:none; }
+  .sb-lanterns { right:14px; top:2px; gap:8px; transform:scale(.72); transform-origin:top right; }
+  .sb-lanterns i:nth-child(3) { display:none; }
+  .tabs { top:4px; border-radius:16px; padding:4px; }
+  .tabs button { font-size:13.5px; padding:7px 11px; }
+  .hero { padding-top:12px; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -1511,26 +1715,27 @@ main[data-active-tab="pools"] #analysis-panels > .analysis-panel[data-tab="pools
 <main data-profile="custom">
   <section class="site-banner" aria-label="谈股论经 AI 选股器">
     <div class="sb-copy">
-      <p class="sb-eyebrow">TANGU · AI STOCK SCREENER</p>
+      <p class="sb-eyebrow">红运当头 · TANGU AI STOCK SCREENER</p>
       <div class="sb-title">谈股论经 <span>AI</span> 选股器</div>
       <p class="sb-sub">A股 · 港股 每日复盘 · 全A快照 · 策略候选 · 主力跟踪</p>
     </div>
     <svg class="sb-art" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="sbArea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#60a5fa" stop-opacity="0.45"/>
-          <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+          <stop offset="0" stop-color="#ffd166" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <g opacity="0.22" stroke="#93c5fd" stroke-width="1">
+      <g opacity="0.22" stroke="#ffe1a0" stroke-width="1">
         <line x1="0" y1="32" x2="440" y2="32"/><line x1="0" y1="64" x2="440" y2="64"/><line x1="0" y1="96" x2="440" y2="96"/>
       </g>
       <path d="M0,104 L38,92 L70,98 L104,76 L138,84 L170,60 L204,70 L236,48 L270,56 L304,36 L338,44 L372,24 L408,30 L440,12 L440,130 L0,130 Z" fill="url(#sbArea)"/>
-      <path d="M0,104 L38,92 L70,98 L104,76 L138,84 L170,60 L204,70 L236,48 L270,56 L304,36 L338,44 L372,24 L408,30 L440,12" fill="none" stroke="#bfdbfe" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-      <g fill="#e0f2fe">
+      <path d="M0,104 L38,92 L70,98 L104,76 L138,84 L170,60 L204,70 L236,48 L270,56 L304,36 L338,44 L372,24 L408,30 L440,12" fill="none" stroke="#ffe7ae" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#fff1c9">
         <circle cx="104" cy="76" r="3"/><circle cx="170" cy="60" r="3"/><circle cx="236" cy="48" r="3"/><circle cx="304" cy="36" r="3"/><circle cx="372" cy="24" r="3"/><circle cx="440" cy="12" r="3.4"/>
       </g>
     </svg>
+    <div class="sb-lanterns" aria-hidden="true"><i></i><i></i><i></i></div>
     <span class="sb-badge">版权所有人：拾億徐来！</span>
   </section>
   <nav class="tabs" id="page-tabs" role="tablist" aria-label="栏目">
@@ -1888,7 +2093,11 @@ main[data-active-tab="pools"] #analysis-panels > .analysis-panel[data-tab="pools
     :root:is([data-theme="dark"],[theme-mode="dark"],.dark) #hx-live .dashboard-picker,:root:is([data-theme="dark"],[theme-mode="dark"],.dark) #hx-live button{background:var(--panel-alt,#182336);color:var(--text,#edf2fb);border-color:var(--border-strong,rgba(148,163,184,.26))}
     :root:is([data-theme="dark"],[theme-mode="dark"],.dark) #hx-live-status{color:var(--muted,#94a3b8)}
     :root:is([data-theme="dark"],[theme-mode="dark"],.dark) #hx-live-chart{border-color:var(--border,rgba(148,163,184,.14));background:var(--chart-bg,#131b2b)}
-  </style>
+  
+.tg-brand::before { background:linear-gradient(135deg,#e32a2e,#9a0f18) !important; color:#ffe6a3 !important; box-shadow:0 4px 10px -6px rgba(154,15,24,.7) !important; }
+.tg-brand span { color:#9a1218 !important; }
+.tg-ver { background:#fff0d0 !important; color:#a52a1c !important; }
+</style>
   <header><h2 id="hx-live-title">盘中实时行情</h2>
     <div><div id="hx-live-symbol" aria-label="行情证券"></div>
     <div id="hx-live-period" aria-label="行情周期"></div>
