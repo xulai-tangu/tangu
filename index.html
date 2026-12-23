@@ -1693,6 +1693,135 @@ input:focus, select:focus, textarea:focus { border-color:#c99a45 !important; box
   .hero { padding-top:12px; }
 }
 </style>
+
+<style id="poster-skin">
+/* ===== 参考海报版面：超大红色 banner + 奶油金胶囊 + 暖米底红金卡片 ===== */
+:root { --bg:#fbe9d2; --bg-soft:#fff5e2; --panel:#fffdf8; --panel-alt:#fff2da; --panel-raised:#ffeccf;
+  --border:#edd3a6; --border-strong:#dba957; --accent:#c2181f; --tint:#ffeadf; --tint-soft:rgba(190,26,32,.08); }
+html,body { background:#fbe9d2; }
+body {
+  background:
+    radial-gradient(900px 420px at 50% -160px, rgba(238,178,86,.30), transparent 60%),
+    linear-gradient(180deg,#fdf1dd 0%,#fbe8d0 55%,#f8e1c3 100%) !important;
+}
+main,main[data-profile],main[data-profile="money"],main[data-profile="global"],main[data-profile="heat"],main[data-profile="custom"] { padding-top:8px; }
+
+/* 超大海报 banner */
+.site-banner {
+  margin:6px 0 14px; padding:74px 28px 112px; min-height:348px; border-radius:26px;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(255,223,134,.28) 0 0, transparent 42%),
+    radial-gradient(circle at 14% 105%, rgba(255,163,74,.25) 0 0, transparent 40%),
+    linear-gradient(155deg,#8d0a11 0%,#b5111a 28%,#d82227 55%,#bb121b 80%,#900a12 100%);
+  border:2px solid #f1c760;
+  box-shadow:0 20px 42px -20px rgba(123,8,15,.72), inset 0 0 0 1px rgba(255,236,177,.32), inset 0 0 60px rgba(255,176,74,.14);
+}
+.site-banner::before { opacity:.5; background-image:
+  radial-gradient(circle at 18% 28%, rgba(255,228,154,.30) 0 2px, transparent 3px),
+  radial-gradient(circle at 72% 62%, rgba(255,228,154,.22) 0 1.5px, transparent 2.5px),
+  radial-gradient(circle at 42% 82%, rgba(255,228,154,.18) 0 2px, transparent 3px);
+  background-size:52px 52px,70px 70px,46px 46px; }
+.site-banner::after { height:6px; background:linear-gradient(90deg,#c9932f,#ffe8a5 22%,#d5a13b 45%,#fff1bc 63%,#cf9632 82%,#f7d67a); }
+
+/* 顶部奶油金标题牌（参考图 LOGO 牌） */
+.sb-ribbon {
+  position:absolute; left:50%; top:-2px; transform:translateX(-50%); z-index:7;
+  display:flex; align-items:center; gap:9px; padding:9px 30px 11px;
+  background:linear-gradient(180deg,#fff9e8 0%,#f4deb0 100%); color:#9c1418;
+  font-size:16px; font-weight:800; letter-spacing:.05em; white-space:nowrap;
+  border:1px solid #e4b65d; border-top:0; border-radius:0 0 18px 18px;
+  box-shadow:0 6px 14px -6px rgba(65,5,5,.45), inset 0 -2px 0 rgba(255,255,255,.6);
+}
+.sb-ribbon-logo { width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#d62229,#9a1118); color:#ffe7a5; font-size:14px; font-weight:800; border:1px solid #edc66a; }
+.sb-ribbon-div { color:#d39435; font-weight:400; }
+
+.site-banner .sb-copy { max-width:86%; z-index:5; margin:0 auto; }
+.site-banner .sb-eyebrow { display:inline-block; margin:0 0 12px; padding:4px 14px; border-radius:999px;
+  color:#ffe39b; background:rgba(88,4,8,.26); border:1px solid rgba(255,220,130,.55);
+  font-size:11.5px; letter-spacing:.22em; font-weight:700; }
+.site-banner .sb-title { font-size:clamp(32px,4.7vw,54px); line-height:1.1; letter-spacing:.05em; font-weight:800; color:#fff9e8;
+  text-shadow:0 3px 16px rgba(60,0,0,.4), 0 1px 0 rgba(255,235,170,.25); }
+.site-banner .sb-title span { color:#ffdd7d; }
+.site-banner .sb-sub { margin-top:12px; font-size:14px; color:#ffe9c5; letter-spacing:.1em; opacity:.95; }
+.site-banner .sb-art { width:min(56%,720px); height:74%; right:50%; transform:translateX(50%); bottom:38px; opacity:.17; z-index:1; }
+
+/* 底部奶油金信息胶囊（参考图价格条） */
+.sb-metrics {
+  position:absolute; left:50%; bottom:24px; transform:translateX(-50%); z-index:6;
+  width:min(760px,90%); display:flex; align-items:center;
+  padding:10px 16px; border-radius:999px; border:1px solid #e4bd6d;
+  background:linear-gradient(180deg,#fff9e6 0%,#f4ddb1 100%);
+  box-shadow:0 10px 22px -10px rgba(72,4,4,.5), inset 0 0 0 2px rgba(255,255,255,.55);
+}
+.sb-metrics div { flex:1; text-align:center; position:relative; padding:1px 8px; }
+.sb-metrics div + div::before { content:""; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:rgba(166,82,43,.25); }
+.sb-metrics span { display:block; font-size:10.5px; color:#996b4d; letter-spacing:.14em; }
+.sb-metrics b { display:block; margin-top:2px; font-size:15px; color:#a31318; font-weight:800; letter-spacing:.02em; }
+.site-banner .sb-badge { right:18px; top:16px; z-index:8; font-size:10.5px; }
+.site-banner .sb-lanterns { left:6.5%; right:auto; z-index:4; }
+.site-banner .sb-lanterns i { width:30px; height:38px; margin-top:31px; }
+.site-banner .sb-lanterns i:nth-child(2) { transform:translateY(14px) scale(.9); }
+.site-banner .sb-lanterns i:nth-child(3) { transform:translateY(2px) scale(.78); }
+
+/* 登录后续的「更新快照」卡：做成参考图优惠券式的红白卡 */
+.hero { margin:0 0 12px; padding:16px 18px; border-radius:18px; background:linear-gradient(135deg,#fffdf8 0%,#fff4df 100%) !important;
+  border:1.5px solid #e9c78c; box-shadow:0 10px 24px -18px rgba(126,33,20,.45); }
+.hero-top { align-items:center; }
+.hero-left { gap:5px; }
+.hero .brand-logo { width:54px; height:54px; border-radius:14px; font-size:26px; font-weight:800; background:linear-gradient(135deg,#dc252c,#991019); color:#ffe6a3; box-shadow:0 8px 16px -10px rgba(153,16,25,.7); }
+.hero h1 { font-size:clamp(22px,2.4vw,30px); font-weight:800; color:#8d1218; letter-spacing:.02em; }
+.hero-eyebrow { color:#ba7a34; letter-spacing:.2em; font-size:11px; }
+.hero-sub { color:#98735c; margin-top:2px; }
+.hero .source-line { color:#9a7a65; margin-top:2px; }
+.hero .primary { min-height:44px; padding:0 22px; border-radius:12px; font-size:15px; font-weight:700; }
+
+/* 参考图的大号红色栏目标题 */
+.desk-head h2, .brief-h3 { font-size:24px; font-weight:800; color:#b0151b; letter-spacing:.02em; }
+.desk-eyebrow { color:#c08a4a; letter-spacing:.2em; font-weight:700; }
+.desk-sub, .brief-hint { color:#9b7b65; }
+.desk-h3 { font-size:17px; font-weight:800; color:#a9151b; }
+
+/* 卡片：红标题 + 奶油白底 + 金边 */
+.analysis-panel { border-top:3px solid #d3272b !important; border-radius:18px !important; }
+.pulse-card { border:1.5px solid #e9c78c !important; background:linear-gradient(135deg,#fffdf8,#fff2d9) !important; border-radius:18px !important; }
+.pulse-item { background:#fff9ec !important; border-color:#f0dcb8 !important; border-radius:13px !important; }
+.pulse-tag { background:linear-gradient(135deg,#d5262b,#a21219) !important; color:#ffe7a5 !important; border-color:#d9a440 !important; }
+.pulse-label { color:#a77754 !important; }
+.brief-card { border-top:3px solid #d3272b !important; border-radius:16px !important; background:linear-gradient(180deg,#fffdf8,#fff7e8) !important; }
+.brief-card.is-empty { background:#fff8eb !important; border:1.5px dashed #dbb67a !important; border-top:3px dashed #dbb67a !important; }
+.brief-name { color:#a9151b; font-weight:800; }
+.strat-card, .news-item, .review-card, .watch-row, .alla-stat, .alla-dist, .sd-wrap, .review-narrative, .review-notes details { border-radius:16px !important; }
+.strat-card { border-top:3px solid #d9a94e !important; }
+.news-item { border-left:4px solid #d3272b !important; }
+.review-card { border-top:3px solid #d9a94e !important; }
+/* 胶囊筛选与按钮沿用红金 */
+.news-filters button[aria-pressed="true"], .alla-filters button[aria-pressed="true"] { background:linear-gradient(135deg,#da252c,#a11119) !important; }
+.primary { background:linear-gradient(135deg,#dc262d,#a1111a) !important; }
+
+@media (max-width:640px) {
+  .site-banner { min-height:286px; padding:58px 14px 82px; border-radius:20px; margin:4px 0 10px; }
+  .sb-ribbon { font-size:12.5px; padding:7px 16px 8px; gap:6px; border-radius:0 0 14px 14px; }
+  .sb-ribbon-logo { width:20px; height:20px; font-size:12px; }
+  .site-banner .sb-copy { max-width:100%; }
+  .site-banner .sb-eyebrow { font-size:9.5px; padding:3px 10px; margin-bottom:8px; letter-spacing:.14em; }
+  .site-banner .sb-title { font-size:27px; letter-spacing:.03em; }
+  .site-banner .sb-sub { font-size:10.5px; margin-top:7px; letter-spacing:.04em; }
+  .site-banner .sb-art { width:90%; height:58%; bottom:58px; opacity:.14; }
+  .sb-metrics { bottom:14px; width:94%; padding:8px 6px; }
+  .sb-metrics span { font-size:9px; letter-spacing:.06em; }
+  .sb-metrics b { font-size:12px; }
+  .site-banner .sb-badge { display:none; }
+  .site-banner .sb-lanterns { display:none; }
+  .hero { padding:13px 13px; border-radius:16px; margin-bottom:10px; }
+  .hero .brand-logo { width:44px; height:44px; font-size:21px; border-radius:11px; }
+  .hero h1 { font-size:20px; }
+  .hero .primary { min-height:38px; font-size:13px; padding:0 15px; }
+  .desk-head h2, .brief-h3 { font-size:21px; }
+  .tabs { margin:0 0 8px; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -1714,11 +1843,7 @@ input:focus, select:focus, textarea:focus { border-color:#c99a45 !important; box
 
 <main data-profile="custom">
   <section class="site-banner" aria-label="谈股论经 AI 选股器">
-    <div class="sb-copy">
-      <p class="sb-eyebrow">红运当头 · TANGU AI STOCK SCREENER</p>
-      <div class="sb-title">谈股论经 <span>AI</span> 选股器</div>
-      <p class="sb-sub">A股 · 港股 每日复盘 · 全A快照 · 策略候选 · 主力跟踪</p>
-    </div>
+    <div class="sb-ribbon" aria-hidden="true"><span class="sb-ribbon-logo">谈</span><span>谈股论经</span><span class="sb-ribbon-div">|</span><span>AI 选股器</span></div>
     <svg class="sb-art" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="sbArea" x1="0" y1="0" x2="0" y2="1">
@@ -1735,6 +1860,16 @@ input:focus, select:focus, textarea:focus { border-color:#c99a45 !important; box
         <circle cx="104" cy="76" r="3"/><circle cx="170" cy="60" r="3"/><circle cx="236" cy="48" r="3"/><circle cx="304" cy="36" r="3"/><circle cx="372" cy="24" r="3"/><circle cx="440" cy="12" r="3.4"/>
       </g>
     </svg>
+    <div class="sb-copy">
+      <p class="sb-eyebrow">红运当头 · 每日智选</p>
+      <div class="sb-title">谈股论经 <span>AI</span> 选股器</div>
+      <p class="sb-sub">A股 · 港股 每日复盘 · 全A快照 · 策略候选 · 主力跟踪</p>
+    </div>
+    <div class="sb-metrics">
+      <div><span>覆盖市场</span><b>A股 · 港股</b></div>
+      <div><span>策略体系</span><b>五类候选池</b></div>
+      <div><span>盘后更新</span><b>每日 15:40</b></div>
+    </div>
     <div class="sb-lanterns" aria-hidden="true"><i></i><i></i><i></i></div>
     <span class="sb-badge">版权所有人：拾億徐来！</span>
   </section>
