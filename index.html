@@ -1420,6 +1420,35 @@ main button, .dashboard-picker { border-radius:10px; }
 .hero { padding-top: 26px; }
 .hero .summary, .hero .summary:not(:empty){ background:#f8fafc; border:1px solid #eef0f5; border-radius:12px; padding:12px 14px; line-height:1.75; font-size:14px; color:#475569; margin-top:16px; }
 #analysis-kpis { display:none !important; }
+/* ===== 顶部 banner ===== */
+.site-banner{ position:relative; overflow:hidden; margin:0 0 10px; padding:20px 24px; border-radius:20px;
+  background:linear-gradient(115deg,#0b1220 0%,#13254d 45%,#1d4ed8 100%); color:#fff; min-height:118px;
+  box-shadow:0 10px 30px -18px rgba(29,78,216,.65); }
+.site-banner .sb-copy{ position:relative; z-index:2; max-width:75%; }
+.site-banner .sb-eyebrow{ margin:0 0 6px; font-size:10.5px; letter-spacing:.18em; color:#93c5fd; font-weight:600; }
+.site-banner .sb-title{ font-size:clamp(20px,2.4vw,29px); font-weight:650; letter-spacing:.01em; line-height:1.15; }
+.site-banner .sb-title span{ color:#7dd3fc; }
+.site-banner .sb-sub{ margin:7px 0 0; font-size:12.5px; color:rgba(219,234,254,.78); letter-spacing:.02em; }
+.site-banner .sb-art{ position:absolute; right:0; bottom:0; width:min(46%,520px); height:100%; opacity:.85; z-index:1; }
+.site-banner .sb-badge{ position:absolute; right:18px; top:16px; z-index:2; font-size:10.5px; color:#dbeafe;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:2px 9px; backdrop-filter:blur(4px); }
+@media (max-width:640px){
+  .site-banner{ padding:14px 16px; min-height:92px; border-radius:16px; margin-bottom:8px; }
+  .site-banner .sb-copy{ max-width:100%; }
+  .site-banner .sb-eyebrow{ font-size:9.5px; letter-spacing:.12em; margin-bottom:4px; }
+  .site-banner .sb-title{ font-size:19px; }
+  .site-banner .sb-sub{ font-size:10.5px; margin-top:4px; }
+  .site-banner .sb-art{ width:60%; opacity:.35; }
+  .site-banner .sb-badge{ display:none; }
+}
+/* ===== 候选池对齐 ===== */
+main[data-active-tab="pools"] #analysis-panels{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+main[data-active-tab="pools"] #analysis-panels > .analysis-panel{ padding:14px 16px; border-radius:16px; }
+main[data-active-tab="pools"] #analysis-panels > .analysis-panel[data-tab="pools"]:nth-child(9){ grid-column:1/-1; }
+@media (max-width:900px){
+  main[data-active-tab="pools"] #analysis-panels{ grid-template-columns:minmax(0,1fr); }
+  main[data-active-tab="pools"] #analysis-panels > .analysis-panel[data-tab="pools"]:nth-child(9){ grid-column:auto; }
+}
 #analysis-panels { gap:18px; margin-top:18px; }
 #analysis-panels > .analysis-panel { padding:14px 16px; border-radius:16px; }
 @media (min-width:900px){
@@ -1480,6 +1509,30 @@ main button, .dashboard-picker { border-radius:10px; }
 </div>
 
 <main data-profile="custom">
+  <section class="site-banner" aria-label="谈股论经 AI 选股器">
+    <div class="sb-copy">
+      <p class="sb-eyebrow">TANGU · AI STOCK SCREENER</p>
+      <div class="sb-title">谈股论经 <span>AI</span> 选股器</div>
+      <p class="sb-sub">A股 · 港股 每日复盘 · 全A快照 · 策略候选 · 主力跟踪</p>
+    </div>
+    <svg class="sb-art" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sbArea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#60a5fa" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g opacity="0.22" stroke="#93c5fd" stroke-width="1">
+        <line x1="0" y1="32" x2="440" y2="32"/><line x1="0" y1="64" x2="440" y2="64"/><line x1="0" y1="96" x2="440" y2="96"/>
+      </g>
+      <path d="M0,104 L38,92 L70,98 L104,76 L138,84 L170,60 L204,70 L236,48 L270,56 L304,36 L338,44 L372,24 L408,30 L440,12 L440,130 L0,130 Z" fill="url(#sbArea)"/>
+      <path d="M0,104 L38,92 L70,98 L104,76 L138,84 L170,60 L204,70 L236,48 L270,56 L304,36 L338,44 L372,24 L408,30 L440,12" fill="none" stroke="#bfdbfe" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#e0f2fe">
+        <circle cx="104" cy="76" r="3"/><circle cx="170" cy="60" r="3"/><circle cx="236" cy="48" r="3"/><circle cx="304" cy="36" r="3"/><circle cx="372" cy="24" r="3"/><circle cx="440" cy="12" r="3.4"/>
+      </g>
+    </svg>
+    <span class="sb-badge">每日 15:40 自动更新</span>
+  </section>
   <nav class="tabs" id="page-tabs" role="tablist" aria-label="栏目">
     <button type="button" role="tab" data-tab="overview" aria-selected="true">总览</button>
     <button type="button" role="tab" data-tab="strategy" aria-selected="false">当日策略</button>
