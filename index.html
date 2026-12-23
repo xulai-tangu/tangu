@@ -3822,7 +3822,7 @@ const renderInvestorReview = createInvestorReview();
       if (!u) { show('账号不存在，或已被管理员删除'); return; }
       if (hashPwd(u.salt, pwd) !== u.hash) { show('密码不正确'); return; }
       if (daysLeft(u.exp) < 0) { show('该账号已到期（' + u.exp + '），请联系管理员续期'); return; }
-      try { localStorage.setItem(SK, JSON.stringify({ u: u.u })); } catch (e) {}
+      try { localStorage.setItem(SK, JSON.stringify({ u: u.u, h: u.hash })); } catch (e) {}
       enter(u);
     }).catch(function (e) {
       show('读取账号数据失败：' + (e.message || e) + '（请通过网址访问）');
@@ -3845,7 +3845,7 @@ const renderInvestorReview = createInvestorReview();
     if (!saved || !saved.u) return;
     loadAccounts().then(function (d) {
       var u = findUser(d, saved.u);
-      if (!u) { try { localStorage.removeItem(SK); } catch (e) {} return; }
+      if (!u || (saved.h && saved.h !== u.hash)) { try { localStorage.removeItem(SK); } catch (e) {} return; }
       if (daysLeft(u.exp) >= 0) enter(u);
       else show('该账号已到期（' + u.exp + '），请联系管理员续期');
     }).catch(function () {});
