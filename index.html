@@ -1822,6 +1822,55 @@ main,main[data-profile],main[data-profile="money"],main[data-profile="global"],m
   .tabs { margin:0 0 8px; }
 }
 </style>
+
+<style id="fullbleed-skin">
+/* ===== 全宽无边框：banner/导航通栏，主内容不限宽 ===== */
+main, main[data-profile], main[data-profile="money"], main[data-profile="global"], main[data-profile="heat"], main[data-profile="custom"] {
+  width:100% !important; max-width:none !important; margin:0 !important; padding:0 0 100px !important;
+}
+main > *:not(.site-banner):not(.tabs):not(style):not(script) {
+  margin-left:clamp(14px, 2.4vw, 36px) !important;
+  margin-right:clamp(14px, 2.4vw, 36px) !important;
+}
+.site-banner {
+  width:100% !important; max-width:none !important; margin:0 !important;
+  border-radius:0 !important; border:0 !important; min-height:clamp(330px, 24vw, 420px);
+  padding:86px 24px 126px; box-shadow:inset 0 0 60px rgba(255,176,74,.14), inset 0 -1px 0 rgba(255,234,173,.25) !important;
+}
+.site-banner::after { height:6px; }
+.site-banner .sb-art { width:min(64%, 1100px); height:76%; bottom:42px; }
+.site-banner .sb-copy { max-width:min(92%, 1200px); }
+.site-banner .sb-title { font-size:clamp(32px, 4.6vw, 68px); }
+.site-banner .sb-sub { font-size:clamp(12px, 1.05vw, 16px); }
+.sb-metrics { width:min(820px, 92%); }
+.site-banner .sb-badge { right:24px; top:18px; }
+.site-banner .sb-lanterns { left:4.5%; }
+
+/* 导航：全宽无边框吸顶条 */
+.tabs {
+  width:100% !important; max-width:none !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; padding:7px clamp(14px, 2.4vw, 36px) !important;
+  background:rgba(255,250,239,.96) !important;
+  box-shadow:0 6px 16px -12px rgba(110,25,18,.45) !important;
+  top:0 !important; gap:4px;
+}
+.tabs button { padding:9px 16px; }
+@media (min-width:900px){ .tabs{ justify-content:center; } }
+.tabs button[aria-selected="true"] { border-radius:999px; }
+main > .hero { margin-top:14px !important; }
+
+@media (max-width:640px) {
+  .site-banner { min-height:300px; padding:60px 14px 88px; border-radius:0 !important; }
+  .site-banner .sb-title { font-size:29px; }
+  .site-banner .sb-copy { max-width:100%; }
+  .site-banner .sb-art { width:96%; height:58%; bottom:60px; }
+  .sb-metrics { width:94%; bottom:14px; }
+  .site-banner .sb-badge { display:none; }
+  .tabs { padding:5px 10px !important; }
+  .tabs button { padding:8px 12px; }
+  main > *:not(.site-banner):not(.tabs):not(style):not(script) { margin-left:10px !important; margin-right:10px !important; }
+}
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
