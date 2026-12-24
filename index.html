@@ -1384,7 +1384,7 @@ main button, .dashboard-picker { border-radius:10px; }
 .sd-table .num { text-align:right; font-variant-numeric:tabular-nums; }
 .sd-up { color:#e11d48; } .sd-down { color:#059669; }
 .bt-bars { display:flex; flex-direction:column; gap:8px; }
-.bt-row { display:grid; grid-template-columns:56px 1fr 122px; align-items:center; gap:10px; font-size:12.5px; color:#475569; }
+.bt-row { display:grid; grid-template-columns:56px 1fr 220px; align-items:center; gap:10px; font-size:12.5px; color:#475569; }
 .bt-track { background:#f1f3f9; border-radius:999px; height:10px; position:relative; overflow:hidden; }
 .bt-fill { position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:#3b82f6; }
 .bt-row b { font-weight:600; color:#0f172a; }
@@ -1408,7 +1408,7 @@ main button, .dashboard-picker { border-radius:10px; }
 .alla-pager { display:flex; align-items:center; justify-content:center; gap:10px; margin:12px 0 0; font-size:12.5px; color:#64748b; }
 .alla-pager button { border:1px solid #e6e8ef; background:#fff; border-radius:8px; padding:5px 12px; font-size:12.5px; cursor:pointer; }
 .alla-pager button:disabled { opacity:.4; cursor:default; }
-@media (max-width:900px){ .strat-grid{grid-template-columns:1fr;} .alla-stats{grid-template-columns:repeat(2,minmax(0,1fr));} .bt-row{grid-template-columns:50px 1fr 96px;} }
+@media (max-width:900px){ .strat-grid{grid-template-columns:1fr;} .alla-stats{grid-template-columns:repeat(2,minmax(0,1fr));} .bt-row{grid-template-columns:50px 1fr 170px;} }
 </style>
 <style id="brief-skin">
 .brief-wrap { margin:0 0 20px; }
@@ -1901,19 +1901,19 @@ main > .hero { margin-top:14px !important; }
 .brief-body-wrap{position:relative;margin:2px 0 0}
 .brief-body-wrap.is-clamped{max-height:500px;overflow:hidden}
 .brief-body-wrap.is-clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(255,248,233,0),#fff8e9 88%);pointer-events:none}
-.brief-text{font-size:13.5px;color:#4c3529;line-height:1.88;padding:12px 22px 6px;white-space:normal;overflow-wrap:anywhere}
-.brief-text .b-doc-title{font-size:11.5px;letter-spacing:.12em;color:#a47e5c;padding-bottom:8px;margin:0 0 10px;border-bottom:1px solid #f0dfbf;font-weight:600}
-.brief-text .b-h{margin:20px 0 9px;padding:0 0 0 11px;position:relative;font-family:"Songti SC","Noto Serif SC",STSong,serif;font-size:14.5px;font-weight:800;color:#7d1a1b;letter-spacing:.03em;line-height:1.5}
+.brief-text{font-size:14px;color:#4a3428;line-height:1.95;padding:14px 24px 8px;white-space:normal;overflow-wrap:anywhere;letter-spacing:.01em}
+.brief-text .b-doc-title{display:none}
+.brief-text .b-h{margin:24px 0 10px;padding:0 0 0 12px;position:relative;font-family:"Songti SC","Noto Serif SC",STSong,serif;font-size:15.5px;font-weight:800;color:#7d1a1b;letter-spacing:.04em;line-height:1.5}
 .brief-text .b-h::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:2px;background:linear-gradient(180deg,#c51f2b,#d9a440)}
 .brief-text .b-h:first-child{margin-top:4px}
-.brief-text .b-p{margin:8px 0;color:#4c3529;font-size:13.5px;line-height:1.88}
+.brief-text .b-p{margin:10px 0;color:#4a3428;font-size:14px;line-height:1.95}
 .brief-text .b-p strong,.brief-text .b-h strong,.brief-text li strong{color:#8d1c1c;font-weight:700}
 .brief-text .b-tag{color:#8d1c1c;font-weight:700}
 .brief-text .b-p em{font-style:normal;color:#a3542d}
-.brief-text .b-lead{margin:2px 0 14px;padding:11px 14px;background:linear-gradient(90deg,#fff3d9,#fffaf0);border-left:3px solid #d3a24a;border-radius:0 10px 10px 0;color:#5b2a20;font-weight:600;line-height:1.8}
+.brief-text .b-lead{margin:2px 0 18px;padding:12px 15px;background:linear-gradient(90deg,#fff3d9,#fffaf0);border-left:3px solid #d3a24a;border-radius:0 10px 10px 0;color:#5b2a20;font-weight:600;line-height:1.8}
 .brief-text .b-note{margin:16px 0 2px;padding-top:10px;border-top:1px dashed #e8d1ab;color:#9a7c64;font-size:11.5px;line-height:1.7}
 .brief-text .b-ol,.brief-text .b-ul{margin:7px 0 11px;padding-left:1.45em;color:#4c3529}
-.brief-text li{font-size:13.5px;line-height:1.82;margin:5px 0;padding-left:2px}
+.brief-text li{font-size:14px;line-height:1.88;margin:6px 0;padding-left:2px}
 .brief-text li::marker{color:#b78745;font-weight:700}
 .brief-text .b-ol li::marker{color:#a91d24}
 .brief-text .b-quote{margin:10px 0;padding:10px 14px;border-left:3px solid #d3a24c;background:#fff6e5;border-radius:0 10px 10px 0;color:#684838;font-size:13px;line-height:1.8}
@@ -1935,13 +1935,35 @@ main > .hero { margin-top:14px !important; }
   .brief-grid{gap:14px}
   .brief-head{padding:16px 16px 0}
   .brief-sched{padding:4px 16px 0}
-  .brief-text{padding:11px 16px 5px;font-size:13.2px;line-height:1.86}
+  .brief-text{padding:13px 17px 6px;font-size:14px;line-height:1.95}
   .brief-name{font-size:15.5px}
   .brief-more{margin:8px 16px 16px}
   .brief-body-wrap.is-clamped{max-height:460px}
   .b-table th,.b-table td{padding:8px 10px}
+  .b-table-wrap::before{content:"← 左右滑动查看完整表格 →";display:block;position:sticky;left:0;padding:7px 12px;font-size:10.5px;color:#a28364;background:#fff8ea;border-bottom:1px solid #f0dfbf;letter-spacing:.03em}
 }
 </style>
+
+<style id="strategy-perf-skin">
+.trk-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px 14px 0}
+.trk-stat{background:linear-gradient(180deg,#fffdf8,#fff5e3);border:1px solid #e9cf9b;border-radius:12px;padding:10px 12px;min-width:0}
+.trk-stat span{display:block;font-size:11px;color:#9b7b63;letter-spacing:.03em;white-space:nowrap}
+.trk-stat b{display:block;margin-top:4px;font-size:18px;line-height:1.15;color:#a9151b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk-stat b.up{color:#c51f2b}.trk-stat b.down{color:#0d8d63}
+.trk-note{padding:0 14px 12px;margin:0;font-size:11.5px;color:#9b7b63;line-height:1.7}
+#track-wrap .sd-table{margin-top:2px}
+#track-wrap .sd-table th{background:#fbf2df;color:#7b1a19;font-weight:700;border-bottom:1px solid #ead2a8;padding:9px 10px}
+#track-wrap .sd-table td{padding:9px 10px;border-bottom:1px solid #f3e7d3}
+#track-wrap .sd-table tbody tr:nth-child(even){background:rgba(255,247,230,.35)}
+#perf-wrap .sd-table th{background:#fbf2df;color:#7b1a19;font-weight:700}
+#perf-wrap .sd-table td,#perf-wrap .sd-table th{padding:9px 10px}
+.trk-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#eefaf4;color:#117a55;border:1px solid #cfeadd}
+.trk-badge.warn{background:#fff6e6;color:#a56a15;border-color:#f0d6a4}
+.trk-badge.bad{background:#fff0f0;color:#b21b1d;border-color:#f1c5c5}
+@media (max-width:900px){.trk-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.trk-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trk-stat b{font-size:16px}}
+</style>
+<style>@media (max-width:640px){ #track-wrap .sd-table .hm{display:none} }</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -2041,9 +2063,11 @@ main > .hero { margin-top:14px !important; }
     <div class="watch-list" id="watch-list"></div>
     <h3 class="desk-h3">建仓纪律</h3>
     <ul class="rule-list" id="rule-list"></ul>
-    <h3 class="desk-h3">候选跟踪：12-22 入选 → 12-23 结果</h3>
+    <h3 class="desk-h3" id="track-h3">前一日选股监控</h3>
     <div class="sd-wrap" id="track-wrap"></div>
-    <h3 class="desk-h3">2026H2 分级回测：首板→2板晋级率</h3>
+    <h3 class="desk-h3">近期选股批次 · 区间收益</h3>
+    <div class="sd-wrap" id="perf-wrap"></div>
+    <h3 class="desk-h3">2026H2 区间回测：晋级率 / 平均区间涨幅</h3>
     <div class="bt-bars" id="bt-bars"></div>
   </section>
   <section class="desk-section tab-block" id="all-a-desk" data-tab="alla">
@@ -5295,7 +5319,7 @@ const renderInvestorReview = createInvestorReview();
   if(it){ new MutationObserver(function(){ linkIndicators(); }).observe(it,{childList:true,subtree:true}); linkIndicators(); }
 })();
 </script>
-<script type="application/json" id="strategy-seed">{"updated_at": "2026-12-24 15:13", "session": "2026-12-24", "candidates": [{"code": "001326.SZ", "name": "联域股份", "tier": "B", "score": 75, "price": 63.88, "theme": "机器人零部件", "seal": 2.9, "turn": 11.2, "seal_time": "09:31", "float_mv": 18.2, "stop": 60.69, "position": "≤5% 仓", "logic": "首板→2板晋级评分 75 分（B 档）：机器人零部件 首板，封流比 2.9%、首封 09:31、换手 11.2%、流通 18 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603270.SH", "name": "金帝股份", "tier": "B", "score": 74, "price": 33.24, "theme": "人形机器人", "seal": 1.9, "turn": 7.1, "seal_time": "09:50", "float_mv": 34.5, "stop": 31.58, "position": "≤5% 仓", "logic": "首板→2板晋级评分 74 分（B 档）：人形机器人 首板，封流比 1.9%、首封 09:50、换手 7.1%、流通 34 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603028.SH", "name": "赛福天", "tier": "B", "score": 72, "price": 6.61, "theme": "人形机器人", "seal": 1.8, "turn": 3.7, "seal_time": "09:38", "float_mv": 18.7, "stop": 6.28, "position": "≤5% 仓", "logic": "首板→2板晋级评分 72 分（B 档）：人形机器人 首板，封流比 1.8%、首封 09:38、换手 3.7%、流通 19 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "002347.SZ", "name": "泰尔股份", "tier": "B", "score": 71, "price": 6.28, "theme": "工业机器人", "seal": 1.4, "turn": 3.7, "seal_time": "09:34", "float_mv": 31.0, "stop": 5.97, "position": "≤5% 仓", "logic": "首板→2板晋级评分 71 分（B 档）：工业机器人 首板，封流比 1.4%、首封 09:34、换手 3.7%、流通 31 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "000837.SZ", "name": "秦川机床", "tier": "B", "score": 70, "price": 12.43, "theme": "机器人概念", "seal": 1.3, "turn": 4.0, "seal_time": "09:34", "float_mv": 125.2, "stop": 11.81, "position": "≤5% 仓", "logic": "首板→2板晋级评分 70 分（B 档）：机器人概念 首板，封流比 1.3%、首封 09:34、换手 4.0%、流通 125 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603348.SH", "name": "文灿股份", "tier": "B", "score": 70, "price": 15.04, "theme": "机器人铸件", "seal": 0.8, "turn": 1.2, "seal_time": "09:33", "float_mv": 47.3, "stop": 14.29, "position": "≤5% 仓", "logic": "首板→2板晋级评分 70 分（B 档）：机器人铸件 首板，封流比 0.8%、首封 09:33、换手 1.2%、流通 47 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "002903.SZ", "name": "宇环数控", "tier": "B", "score": 69, "price": 21.36, "theme": "机器人加工", "seal": 1.4, "turn": 10.7, "seal_time": "09:33", "float_mv": 23.1, "stop": 20.29, "position": "≤5% 仓", "logic": "首板→2板晋级评分 69 分（B 档）：机器人加工 首板，封流比 1.4%、首封 09:33、换手 10.7%、流通 23 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "001339.SZ", "name": "智微智能", "tier": "B", "score": 68, "price": 60.83, "theme": "定增过会", "seal": 1.3, "turn": 5.3, "seal_time": "09:44", "float_mv": 98.5, "stop": 57.79, "position": "≤5% 仓", "logic": "首板→2板晋级评分 68 分（B 档）：定增过会 首板，封流比 1.3%、首封 09:44、换手 5.3%、流通 98 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "000026.SZ", "name": "飞亚达", "tier": "B", "score": 66, "price": 31.0, "theme": "人形机器人", "seal": 1.4, "turn": 6.3, "seal_time": "09:37", "float_mv": 113.0, "stop": 29.45, "position": "≤5% 仓", "logic": "首板→2板晋级评分 66 分（B 档）：人形机器人 首板，封流比 1.4%、首封 09:37、换手 6.3%、流通 113 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "003033.SZ", "name": "征和工业", "tier": "B", "score": 65, "price": 90.07, "theme": "收购酷尔芯", "seal": 1.7, "turn": 4.0, "seal_time": "10:52", "float_mv": 72.9, "stop": 85.57, "position": "≤5% 仓", "logic": "首板→2板晋级评分 65 分（B 档）：收购酷尔芯 首板，封流比 1.7%、首封 10:52、换手 4.0%、流通 73 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}], "tracking": {"base_date": "2026-12-23", "next_date": "2026-12-24", "rows": [{"date": "2026-12-23", "code": "002104.SZ", "name": "恒宝股份", "tier": "A", "score": 78, "chg": 10.0, "promoted": false}, {"date": "2026-12-23", "code": "003043.SZ", "name": "华亚智能", "tier": "A", "score": 72, "chg": 7.76, "promoted": false}, {"date": "2026-12-23", "code": "603221.SH", "name": "爱丽家居", "tier": "B", "score": 76, "chg": 9.99, "promoted": false}, {"date": "2026-12-23", "code": "600467.SH", "name": "好当家", "tier": "B", "score": 64, "chg": -1.78, "promoted": false}, {"date": "2026-12-23", "code": "603307.SH", "name": "扬州金泉", "tier": "B", "score": 64, "chg": 4.56, "promoted": false}, {"date": "2026-12-23", "code": "001278.SZ", "name": "一彬科技", "tier": "C", "score": 58, "chg": 4.18, "promoted": false}, {"date": "2026-12-23", "code": "603335.SH", "name": "迪生力", "tier": "C", "score": 52, "chg": 1.18, "promoted": false}, {"date": "2026-12-23", "code": "603122.SH", "name": "合富中国", "tier": "C", "score": 50, "chg": 10.04, "promoted": false}, {"date": "2026-12-23", "code": "002519.SZ", "name": "银河电子", "tier": "D", "score": 47, "chg": -0.2, "promoted": false}, {"date": "2026-12-23", "code": "003039.SZ", "name": "顺控发展", "tier": "D", "score": 47, "chg": -5.74, "promoted": false}, {"date": "2026-12-23", "code": "001296.SZ", "name": "长江材料", "tier": "D", "score": 44, "chg": 0.16, "promoted": false}, {"date": "2026-12-23", "code": "605108.SH", "name": "同庆楼", "tier": "D", "score": 43, "chg": -5.19, "promoted": false}, {"date": "2026-12-23", "code": "603880.SH", "name": "南卫股份", "tier": "D", "score": 42, "chg": -4.96, "promoted": false}, {"date": "2026-12-23", "code": "002191.SZ", "name": "劲嘉股份", "tier": "D", "score": 40, "chg": -4.43, "promoted": false}, {"date": "2026-12-23", "code": "603578.SH", "name": "三星新材", "tier": "D", "score": 36, "chg": -9.96, "promoted": false}]}, "backtest": {"sample": "2026H2 首板样本（排除后）", "rows": [{"tier": "A", "n": 172, "promote": 37.8}, {"tier": "B", "n": 985, "promote": 24.7}, {"tier": "C", "n": 918, "promote": 19.4}, {"tier": "D", "n": 2346, "promote": 13.6}, {"tier": "基准", "n": 4421, "promote": 18.2}]}, "rules": ["仓位：A 级单票 ≤10%，B 级 ≤5%；同一交易日最多 2 只，总仓位 ≤40%", "触发：次日 09:26 集合竞价高开 2–6%，且竞价量能 ≥ 前日 60% 才执行；高开>7% 或一字板不追", "止损：跌破首板收盘价 ×0.95 即离场（表内已换算为具体止损价）", "卖出：次日 14:50 仍未封板则尾盘了结；严格遵守 A 股 T+1", "所有名单仅供研究参考，不构成买卖建议；单笔风险控制在总资金 1% 以内"]}</script>
+<script type="application/json" id="strategy-seed">{"updated_at": "2026-12-24 15:40", "session": "2026-12-24", "candidates": [{"code": "001326.SZ", "name": "联域股份", "tier": "B", "score": 75, "price": 63.88, "theme": "机器人零部件", "seal": 2.9, "turn": 11.2, "seal_time": "09:31", "float_mv": 18.2, "stop": 60.69, "position": "≤5% 仓", "logic": "首板→2板晋级评分 75 分（B 档）：机器人零部件 首板，封流比 2.9%、首封 09:31、换手 11.2%、流通 18 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603270.SH", "name": "金帝股份", "tier": "B", "score": 74, "price": 33.24, "theme": "人形机器人", "seal": 1.9, "turn": 7.1, "seal_time": "09:50", "float_mv": 34.5, "stop": 31.58, "position": "≤5% 仓", "logic": "首板→2板晋级评分 74 分（B 档）：人形机器人 首板，封流比 1.9%、首封 09:50、换手 7.1%、流通 34 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603028.SH", "name": "赛福天", "tier": "B", "score": 72, "price": 6.61, "theme": "人形机器人", "seal": 1.8, "turn": 3.7, "seal_time": "09:38", "float_mv": 18.7, "stop": 6.28, "position": "≤5% 仓", "logic": "首板→2板晋级评分 72 分（B 档）：人形机器人 首板，封流比 1.8%、首封 09:38、换手 3.7%、流通 19 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "002347.SZ", "name": "泰尔股份", "tier": "B", "score": 71, "price": 6.28, "theme": "工业机器人", "seal": 1.4, "turn": 3.7, "seal_time": "09:34", "float_mv": 31.0, "stop": 5.97, "position": "≤5% 仓", "logic": "首板→2板晋级评分 71 分（B 档）：工业机器人 首板，封流比 1.4%、首封 09:34、换手 3.7%、流通 31 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "000837.SZ", "name": "秦川机床", "tier": "B", "score": 70, "price": 12.43, "theme": "机器人概念", "seal": 1.3, "turn": 4.0, "seal_time": "09:34", "float_mv": 125.2, "stop": 11.81, "position": "≤5% 仓", "logic": "首板→2板晋级评分 70 分（B 档）：机器人概念 首板，封流比 1.3%、首封 09:34、换手 4.0%、流通 125 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603348.SH", "name": "文灿股份", "tier": "B", "score": 70, "price": 15.04, "theme": "机器人铸件", "seal": 0.8, "turn": 1.2, "seal_time": "09:33", "float_mv": 47.3, "stop": 14.29, "position": "≤5% 仓", "logic": "首板→2板晋级评分 70 分（B 档）：机器人铸件 首板，封流比 0.8%、首封 09:33、换手 1.2%、流通 47 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "002903.SZ", "name": "宇环数控", "tier": "B", "score": 69, "price": 21.36, "theme": "机器人加工", "seal": 1.4, "turn": 10.7, "seal_time": "09:33", "float_mv": 23.1, "stop": 20.29, "position": "≤5% 仓", "logic": "首板→2板晋级评分 69 分（B 档）：机器人加工 首板，封流比 1.4%、首封 09:33、换手 10.7%、流通 23 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "001339.SZ", "name": "智微智能", "tier": "B", "score": 68, "price": 60.83, "theme": "定增过会", "seal": 1.3, "turn": 5.3, "seal_time": "09:44", "float_mv": 98.5, "stop": 57.79, "position": "≤5% 仓", "logic": "首板→2板晋级评分 68 分（B 档）：定增过会 首板，封流比 1.3%、首封 09:44、换手 5.3%、流通 98 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "000026.SZ", "name": "飞亚达", "tier": "B", "score": 66, "price": 31.0, "theme": "人形机器人", "seal": 1.4, "turn": 6.3, "seal_time": "09:37", "float_mv": 113.0, "stop": 29.45, "position": "≤5% 仓", "logic": "首板→2板晋级评分 66 分（B 档）：人形机器人 首板，封流比 1.4%、首封 09:37、换手 6.3%、流通 113 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "003033.SZ", "name": "征和工业", "tier": "B", "score": 65, "price": 90.07, "theme": "收购酷尔芯", "seal": 1.7, "turn": 4.0, "seal_time": "10:52", "float_mv": 72.9, "stop": 85.57, "position": "≤5% 仓", "logic": "首板→2板晋级评分 65 分（B 档）：收购酷尔芯 首板，封流比 1.7%、首封 10:52、换手 4.0%、流通 73 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}], "tracking": {"base_date": "2026-12-23", "next_date": "2026-12-24", "rows": [{"date": "2026-12-23", "code": "002104.SZ", "name": "恒宝股份", "tier": "A", "score": 78, "base_close": 11.1, "latest_date": "2026-12-24", "latest_close": 12.21, "chg": 10.0, "t1": 10.0, "cum_ret": 10.0, "days": 1, "promoted": false, "stop_hit": false, "max_gain": 10.0, "max_drawdown": 10.0}, {"date": "2026-12-23", "code": "003043.SZ", "name": "华亚智能", "tier": "A", "score": 72, "base_close": 45.9, "latest_date": "2026-12-24", "latest_close": 49.46, "chg": 7.76, "t1": 7.76, "cum_ret": 7.76, "days": 1, "promoted": false, "stop_hit": false, "max_gain": 10.0, "max_drawdown": -2.81}, {"date": "2026-12-23", "code": "603221.SH", "name": "爱丽家居", "tier": "B", "score": 76, "base_close": 15.51, "latest_date": "2026-12-24", "latest_close": 17.06, "chg": 9.99, "t1": 9.99, "cum_ret": 9.99, "days": 1, "promoted": false, "stop_hit": false, "max_gain": 9.99, "max_drawdown": 9.99}, {"date": "2026-12-23", "code": "600467.SH", "name": "好当家", "tier": "B", "score": 64, "base_close": 3.38, "latest_date": "2026-12-24", "latest_close": 3.32, "chg": -1.78, "t1": -1.78, "cum_ret": -1.78, "days": 1, "promoted": false, "stop_hit": true, "max_gain": 1.78, "max_drawdown": -8.88}, {"date": "2026-12-23", "code": "603307.SH", "name": "扬州金泉", "tier": "B", "score": 64, "base_close": 34.43, "latest_date": "2026-12-24", "latest_close": 36.0, "chg": 4.56, "t1": 4.56, "cum_ret": 4.56, "days": 1, "promoted": false, "stop_hit": false, "max_gain": 7.12, "max_drawdown": 0.2}], "summary": {"n": 5, "avg_t1": 6.11, "win_rate": 80.0, "avg_cum": 6.11, "win_cum": 80.0, "limit_up": 2, "stop_hit": 1, "max_gain": 7.78, "max_drawdown": 1.7}}, "backtest": {"sample": "2026H2 首板样本（排除后）", "rows": [{"tier": "A", "n": 172, "promote": 37.8, "avg_range": 31.9}, {"tier": "B", "n": 985, "promote": 24.7, "avg_range": 28.5}, {"tier": "C", "n": 918, "promote": 19.4, "avg_range": 27.0}, {"tier": "D", "n": 2346, "promote": 13.6, "avg_range": 25.8}, {"tier": "基准", "n": 4421, "promote": 18.2, "avg_range": null}]}, "rules": ["仓位：A 级单票 ≤10%，B 级 ≤5%；同一交易日最多 2 只，总仓位 ≤40%", "触发：次日 09:26 集合竞价高开 2–6%，且竞价量能 ≥ 前日 60% 才执行；高开>7% 或一字板不追", "止损：跌破首板收盘价 ×0.95 即离场（表内已换算为具体止损价）", "卖出：次日 14:50 仍未封板则尾盘了结；严格遵守 A 股 T+1", "所有名单仅供研究参考，不构成买卖建议；单笔风险控制在总资金 1% 以内"], "perf": {"as_of": "2026-12-24", "latest_matured": "2026-12-23", "batches": [{"date": "2026-12-23", "n_ab": 5, "n_all": 15, "days": 1, "avg_t1": 6.11, "avg_cum": 6.11, "win_rate": 80.0, "avg_t1_all": 1.04, "avg_cum_all": 1.04, "win_rate_all": 53.3}, {"date": "2026-12-24", "n_ab": 10, "n_all": 36, "days": 0, "avg_t1": null, "avg_cum": null, "win_rate": null, "avg_t1_all": null, "avg_cum_all": null, "win_rate_all": null}], "by_tier": [{"tier": "A", "n": 2, "avg_t1": 8.88, "win_rate": 100.0, "avg_cum": 8.88, "stop_hit": 0}, {"tier": "B", "n": 16, "avg_t1": 4.26, "win_rate": 66.7, "avg_cum": 4.26, "stop_hit": 1}, {"tier": "C", "n": 11, "avg_t1": 5.13, "win_rate": 100.0, "avg_cum": 5.13, "stop_hit": 0}, {"tier": "D", "n": 22, "avg_t1": -4.33, "win_rate": 14.3, "avg_cum": -4.33, "stop_hit": 6}], "overall": {"n": 5, "avg_t1": 6.11, "win_rate": 80.0, "avg_cum": 6.11, "win_cum": 80.0, "limit_up": 2, "stop_hit": 1, "max_gain": 7.78, "max_drawdown": 1.7}}}</script>
 <script>
 /* ===== 当日策略 + 全A池 ===== */
 (function(){
@@ -5366,7 +5390,7 @@ const renderInvestorReview = createInvestorReview();
         (c.conditions||[]).forEach(function(x){ chips.appendChild(el('span',null,x)); });
         card.appendChild(chips);
         var meta=el('div','strat-meta');
-        [['仓位', c.position],['止损', fmt(c.stop)],['跟踪','12-24 待验证']].forEach(function(kv){
+        [['仓位', c.position],['止损', fmt(c.stop)],['跟踪','次日验证']].forEach(function(kv){
           var s=el('span',null,kv[0]+' '); s.appendChild(el('b',null,kv[1])); meta.appendChild(s);
         });
         if(c.auction){
@@ -5459,22 +5483,84 @@ const renderInvestorReview = createInvestorReview();
     if(tw){
       tw.textContent='';
       var trk=SD.tracking||{}, rows2=trk.rows||[];
-      var table=el('table','sd-table');
-      var thead=el('thead'), hr=el('tr');
-      ['日期','标的','档位','得分',(trk.next_date||'次日')+' 涨跌幅','结果'].forEach(function(h){ hr.appendChild(el('th',null,h)); });
-      thead.appendChild(hr); table.appendChild(thead);
-      var tbody=el('tbody');
-      rows2.forEach(function(r){
-        var trow=el('tr');
-        trow.appendChild(el('td',null,(r.date||'').slice(5)));
-        var c=el('td'); c.appendChild(stockLink(r.code, r.name)); trow.appendChild(c);
-        trow.appendChild(el('td',null,r.tier));
-        trow.appendChild(el('td',null,String(r.score)));
-        trow.appendChild(el('td','num '+(r.chg>0?'sd-up':r.chg<0?'sd-down':''), pct(r.chg)));
-        trow.appendChild(el('td',null, r.promoted?'晋级 2 板':'未晋级'));
-        tbody.appendChild(trow);
-      });
-      table.appendChild(tbody); tw.appendChild(table);
+      var th3=document.getElementById('track-h3');
+      if(th3) th3.textContent='前一日选股监控：'+(trk.base_date||'—')+' 入选 → '+(trk.next_date||'—')+' 结果';
+      var sm=trk.summary||{};
+      if(rows2.length && sm.n){
+        var stats=el('div','trk-stats');
+        [['前日发布候选', sm.n+' 只', ''],
+         ['次日平均收益', pct(sm.avg_t1), (sm.avg_t1||0)>=0?'up':'down'],
+         ['区间平均收益', pct(sm.avg_cum), (sm.avg_cum||0)>=0?'up':'down'],
+         ['胜率', (sm.win_rate==null?'—':fmt(sm.win_rate,1)+'%'), ''],
+         ['涨停/晋级', (sm.limit_up||0)+' 只', ''],
+         ['触发止损', (sm.stop_hit||0)+' 只', (sm.stop_hit?'down':'')]
+        ].forEach(function(kv){
+          var c=el('div','trk-stat'); c.appendChild(el('span',null,kv[0])); c.appendChild(el('b',kv[2],kv[1])); stats.appendChild(c);
+        });
+        tw.appendChild(stats);
+      }
+      if(rows2.length){
+        var table=el('table','sd-table');
+        var thead=el('thead'), hr=el('tr');
+        [['入选日','hm'],['标的',''],['档位',''],['得分','hm'],['入选收盘',''],['最新价',''],[(trk.next_date||'次日')+' 涨跌',''],['区间收益',''],['最大涨幅','hm'],['最大回撤','hm'],['结果','']].forEach(function(h){ hr.appendChild(el('th',h[1]||null,h[0])); });
+        thead.appendChild(hr); table.appendChild(thead);
+        var tbody=el('tbody');
+        rows2.forEach(function(r){
+          var trow=el('tr');
+          var tdcls=['hm','','','hm','','','','','hm','hm',''];
+          function addTd(text, cls){ var td=el('td',cls||null,text); trow.appendChild(td); return td; }
+          addTd((r.date||'').slice(5), tdcls[0]);
+          var c=el('td'); c.appendChild(stockLink(r.code, r.name)); trow.appendChild(c);
+          addTd(r.tier, tdcls[1]);
+          addTd(String(r.score), tdcls[3]);
+          addTd(fmt(r.base_close), (tdcls[4]?'hm ':'')+'num');
+          addTd(fmt(r.latest_close), 'num');
+          addTd(pct(r.chg), 'num '+(r.chg>0?'sd-up':r.chg<0?'sd-down':''));
+          addTd(pct(r.cum_ret), 'num '+(r.cum_ret>0?'sd-up':r.cum_ret<0?'sd-down':''));
+          addTd(pct(r.max_gain), 'hm num '+(r.max_gain>0?'sd-up':''));
+          addTd(pct(r.max_drawdown), 'hm num '+(r.max_drawdown<0?'sd-down':''));
+          var res=el('td');
+          if(r.days===0){ res.appendChild(el('span','trk-badge warn','待验证')); }
+          else if(r.stop_hit){ res.appendChild(el('span','trk-badge bad','触发止损')); }
+          else if(r.promoted){ res.appendChild(el('span','trk-badge','晋级 / 持有')); }
+          else { res.appendChild(el('span','trk-badge','持有观察')); }
+          trow.appendChild(res);
+          tbody.appendChild(trow);
+        });
+        table.appendChild(tbody); tw.appendChild(table);
+        var note=el('p','trk-note','口径：T+1 = 入选日收盘 → 次日收盘；区间收益 = 入选日收盘 → 最新收盘（'+(rows2[0].latest_date||'')+'）；最大涨幅/回撤按跟踪区间最高/最低价计算，止损线为入选收盘 −5%。');
+        tw.appendChild(note);
+      } else {
+        tw.appendChild(el('p','desk-sub','暂无前一日选股记录'));
+      }
+    }
+
+    var pw=document.getElementById('perf-wrap');
+    if(pw){
+      pw.textContent='';
+      var perf=SD.perf||{}, pbs=perf.batches||[];
+      if(!pbs.length){
+        pw.appendChild(el('p','desk-sub','暂无批次区间收益'));
+      } else {
+        var ptab=el('table','sd-table'), phead=el('thead'), phr=el('tr');
+        ['入选日','发布候选','已跟踪','次日均收益','区间均收益','胜率','全档 T+1 均值'].forEach(function(h){ phr.appendChild(el('th',null,h)); });
+        phead.appendChild(phr); ptab.appendChild(phead);
+        var pbody=el('tbody');
+        pbs.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); }).forEach(function(b){
+          var tr2=el('tr');
+          tr2.appendChild(el('td',null,b.date||'—'));
+          tr2.appendChild(el('td','num',(b.n_ab||0)+' 只'));
+          tr2.appendChild(el('td','num',(b.days||0)+' 日'));
+          tr2.appendChild(el('td','num '+(b.avg_t1>0?'sd-up':b.avg_t1<0?'sd-down':''), b.avg_t1==null?'待次日':pct(b.avg_t1)));
+          tr2.appendChild(el('td','num '+(b.avg_cum>0?'sd-up':b.avg_cum<0?'sd-down':''), b.avg_cum==null?'待验证':pct(b.avg_cum)));
+          tr2.appendChild(el('td','num',b.win_rate==null?'—':fmt(b.win_rate,1)+'%'));
+          tr2.appendChild(el('td','num '+(b.avg_t1_all>0?'sd-up':b.avg_t1_all<0?'sd-down':''), b.avg_t1_all==null?'—':pct(b.avg_t1_all)));
+          pbody.appendChild(tr2);
+        });
+        ptab.appendChild(pbody); pw.appendChild(ptab);
+        var on=perf.overall||{};
+        if(on.n) pw.appendChild(el('p','trk-note','已到期发布候选累计 '+on.n+' 只：T+1 平均 '+(on.avg_t1==null?'—':pct(on.avg_t1))+'，胜率 '+(on.win_rate==null?'—':fmt(on.win_rate,1)+'%')+'，区间平均 '+(on.avg_cum==null?'—':pct(on.avg_cum))+'；每日盘后自动追加最新收盘价并滚动重算。'));
+      }
     }
 
     var bb=document.getElementById('bt-bars');
@@ -5489,11 +5575,11 @@ const renderInvestorReview = createInvestorReview();
         var fill=el('i','bt-fill'); fill.style.width=(max?100*b.promote/max:0)+'%';
         if(b.tier==='基准') fill.style.background='#94a3b8';
         track.appendChild(fill); row.appendChild(track);
-        row.appendChild(el('span',null,'n='+b.n+' · '+b.promote+'%'));
+        row.appendChild(el('span',null,'n='+b.n+' · 晋级 '+b.promote+'%'+(b.avg_range!=null?' · 区间 '+b.avg_range+'%':'')));
         bb.appendChild(row);
       });
       if(bt.length){
-        bb.appendChild(el('p','desk-sub','回测口径：2026H2 首板样本（剔除 ST / 20cm / 北交所 / 一字板 / 上市<90 天 / 开板>3 次 / 换手>20% / 流通>300 亿，共 4421 只）。12-23 入选的 5 只将在 12-24 收盘后按同一口径回填。'));
+        bb.appendChild(el('p','desk-sub','回测口径：2026H2 首板样本（剔除 ST / 20cm / 北交所 / 一字板 / 上市<90 天 / 开板>3 次 / 换手>20% / 流通>300 亿，共 4421 只）；区间涨幅为启动日→连板末日按每日涨跌幅复利。前日候选按 T+1 与区间收益在每日盘后自动回填。'));
       }
     }
   }
@@ -6309,8 +6395,8 @@ const renderInvestorReview = createInvestorReview();
       }
       if(/^([-*_])\1{2,}$/.test(line)){ out.push('<hr class="b-hr">'); i++; continue; }
       var hm=line.match(/^(#{1,4})\s*(.+)$/);
-      if(hm){ var hcls=hm[1].length===1?'b-doc-title':'b-h'; out.push('<div class="'+hcls+'">'+inlineMd(hm[2])+'</div>'); i++; continue; }
-      if(/^【[^】]+】$/.test(line)){ out.push('<h4 class="b-h">'+inlineMd(line)+'</h4>'); i++; continue; }
+      if(hm){ var hcls=hm[1].length===1?'b-doc-title':'b-h'; var ht=hm[2].replace(/^【(.+)】$/,'$1'); out.push('<div class="'+hcls+'">'+inlineMd(ht)+'</div>'); i++; continue; }
+      if(/^【[^】]+】$/.test(line)){ out.push('<h4 class="b-h">'+inlineMd(line.replace(/^【|】$/g,''))+'</h4>'); i++; continue; }
       if(/^>\s?/.test(line)){
         var q=[];
         while(i<lines.length && /^>\s?/.test(lines[i].trim())){ q.push(lines[i].trim().replace(/^>\s?/,'')); i++; }
