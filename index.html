@@ -2058,6 +2058,15 @@ main > .hero { margin-top:14px !important; }
       .mf-bar i{display:block;height:100%;border-radius:999px}
       .mf-bar.in i{background:#d94a3d}.mf-bar.out i{background:#1b9e6b}
       .mf-rank{color:#94a3b8;width:18px;display:inline-block}
+      .mf-flow-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+      .mf-flow-stat{border:1px solid #f0e2cf;border-radius:12px;background:#fffaf1;padding:10px 12px;min-width:0}
+      .mf-flow-stat .k{font-size:11.5px;color:#8a6d4b;margin-bottom:4px}
+      .mf-flow-stat .v{font-size:20px;font-weight:800;color:#c51f2b;font-variant-numeric:tabular-nums;line-height:1.15}
+      .mf-flow-stat .u{font-size:11px;color:#a58a6a;margin-left:3px;font-weight:400}
+      .mf-flow-src{margin:9px 0 0;font-size:11.5px;color:#94a3b8;line-height:1.6}
+      .mf-flow-src a{color:#b03a2e;text-decoration:none}
+      .mf-card h4 a{color:#0f172a;text-decoration:none}
+      @media (max-width:640px){ .mf-flow-stats{grid-template-columns:1fr;gap:8px} .mf-flow-stat{display:flex;align-items:baseline;justify-content:space-between} .mf-flow-stat .k{margin:0} .mf-flow-stat .v{font-size:18px} }
       @media (max-width:900px){ .mf-grid2{grid-template-columns:minmax(0,1fr);gap:14px} }
     </style>
     <p class="mf-sub" id="mf-sub">正在载入主力资金…</p>
@@ -2075,6 +2084,15 @@ main > .hero { margin-top:14px !important; }
     <div class="mf-grid2">
       <div class="mf-card"><h4>宽基指数 <span>成交额（亿元）</span></h4><table class="mf-table" id="mf-broad"></table></div>
       <div class="mf-card"><h4>宽基 ETF 成交额 TOP12 <span>亿元</span></h4><table class="mf-table" id="mf-etf"></table></div>
+    </div>
+    <div id="mf-etf-flow-wrap" style="display:none">
+      <h3 class="desk-h3">ETF 资金流向</h3>
+      <div class="mf-card">
+        <h4><a id="mf-etf-flow-title" href="#" target="_blank" rel="noopener">ETF 资金流向</a><span id="mf-etf-flow-date"></span></h4>
+        <div class="mf-flow-stats" id="mf-etf-flow-stats"></div>
+        <table class="mf-table" id="mf-etf-flow-top"></table>
+        <p class="mf-flow-src" id="mf-etf-flow-src"></p>
+      </div>
     </div>
   </section>
   <section class="desk-section tab-block" id="news-desk" data-tab="news">
@@ -4993,17 +5011,9 @@ const renderInvestorReview = createInvestorReview();
 })();
 </script>
 <script type="application/json" id="news-seed">{
- "updated_at": "2026-12-24 08:16",
+ "updated_at": "2026-12-24 08:19",
  "source": "同花顺 / 东方财富 / 财联社 / 新浪财经等公开报道",
  "items": [
-  {
-   "time": "2026-12-24 08:14",
-   "cat": "市场",
-   "source": "同花顺7x24快讯",
-   "title": "昨日ETF资金整体净流入211.68亿元",
-   "summary": "据同花顺iFinD数据，2026年12月23日，ETF资金整体净流入211.68亿元，股票型净流入159.49亿元，宽基型净流入180.16亿元。当日ETF资金净流入榜单排名前3依次为：易方达沪深300ETF（510310）净流入145.99亿元，华夏中证500ETF（512500）净流入35.15亿元，科创债ETF银华（159112）净流入25.07亿元。",
-   "url": "https://m.10jqka.com.cn/20261224/c683213269.shtml"
-  },
   {
    "time": "2026-12-24 05:16",
    "cat": "海外",
@@ -6118,6 +6128,38 @@ const renderInvestorReview = createInvestorReview();
     });
     t.appendChild(tb);
   }
+  function fillEtfFlow(x){
+    var wrap=document.getElementById('mf-etf-flow-wrap'); if(!wrap) return;
+    if(!x || x.total==null){ wrap.style.display='none'; return; }
+    wrap.style.display='';
+    var a=document.getElementById('mf-etf-flow-title');
+    if(a){ a.textContent=x.title||'ETF 资金流向'; if(x.url) a.href=x.url; }
+    var dt=document.getElementById('mf-etf-flow-date');
+    if(dt) dt.textContent=(x.as_of||'')+(x.published_at?' · 发布 '+String(x.published_at).slice(11,16):'');
+    var box=document.getElementById('mf-etf-flow-stats'); box.textContent='';
+    [['ETF 整体净流入',x.total],['股票型净流入',x.equity],['宽基型净流入',x.broad]].forEach(function(pair){
+      if(pair[1]==null) return;
+      var d=el('div','mf-flow-stat');
+      d.appendChild(el('div','k',pair[0]));
+      var v=el('div','v',(pair[1]>0?'+':'')+fmt(pair[1],2));
+      v.appendChild(el('span','u','亿元'));
+      d.appendChild(v); box.appendChild(d);
+    });
+    var t=document.getElementById('mf-etf-flow-top'); if(!t) return; t.textContent='';
+    var head=el('tr'); ['#','ETF','净流入(亿)'].forEach(function(h,i){ head.appendChild(el('th',i>=2?'num':null,h)); });
+    t.appendChild(el('thead')).appendChild(head);
+    var tb=el('tbody');
+    (x.top||[]).forEach(function(z,i){
+      var tr=el('tr');
+      tr.appendChild(el('td'),null).appendChild(el('span','mf-rank',String(i+1)));
+      var td=el('td'); var link=el('a',null,z.name); link.href='https://stockpage.10jqka.com.cn/'+String(z.code||'').split('.')[0]+'/'; link.target='_blank'; link.rel='noopener'; link.style.color='#0f172a'; link.style.textDecoration='none'; td.appendChild(link); tr.appendChild(td);
+      var vd=el('td','num '+(z.flow>0?'up':'down'),(z.flow>0?'+':'')+fmt(z.flow,2));
+      tr.appendChild(vd); tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    var note=document.getElementById('mf-etf-flow-src');
+    if(note){ note.textContent='数据来源：'+(x.source||'同花顺 iFinD')+(x.published_at?' · '+x.published_at:''); if(x.url){ note.appendChild(document.createTextNode(' · ')); var l=el('a',null,'查看原文 ↗'); l.href=x.url; l.target='_blank'; l.rel='noopener'; note.appendChild(l); } }
+  }
   fetch('moneyflow.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!d.sectors) throw new Error('empty');
     var sec=d.sectors.filter(function(x){return x.flow!=null;});
@@ -6130,7 +6172,7 @@ const renderInvestorReview = createInvestorReview();
     fillTable('mf-ind-in',inS,'in',mx); fillTable('mf-ind-out',outS,'out',mx);
     fillTable('mf-con-in',inC,'in',mx); fillTable('mf-con-out',outC,'out',mx);
     fillBroad((d.broad||[]).filter(function(x){return x.change!=null;}));
-    fillEtf(d.etfs||[]);
+    fillEtf(d.etfs||[]); fillEtfFlow(d.etf_flow);
     var sub=document.getElementById('mf-sub');
     var inflow=sec.filter(function(x){return x.flow>0;}).length, outflow=sec.filter(function(x){return x.flow<0;}).length;
     if(sub) sub.textContent='共 '+sec.length+' 个二级行业：主力净流入 '+inflow+' 个、净流出 '+outflow+' 个 · 更新于 '+(d.updated_at||'')+' · 数据来源：同花顺问财';
