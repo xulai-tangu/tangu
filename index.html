@@ -1964,6 +1964,16 @@ main > .hero { margin-top:14px !important; }
 @media (max-width:560px){.trk-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trk-stat b{font-size:16px}}
 </style>
 <style>@media (max-width:640px){ #track-wrap .sd-table .hm{display:none} }</style>
+
+<style id="pools-clean-skin">
+/* 候选池只展示名单与数据，不展示筛选条件/说明 */
+main[data-active-tab="pools"] #analysis-panels .panel-head p{display:none}
+#fulong-desk .fl-sub{font-size:11.5px}
+#fulong-desk .fl-rule{display:none}
+#track-h3{font-size:19px!important;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:22px 0 10px}
+#track-h3 .trk-range{font-size:12.5px;font-weight:600;color:#9b7b63;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:640px){#track-h3{font-size:17.5px!important}#track-h3 .trk-range{font-size:11.5px}}
+</style>
 </head>
 <body>
 <!-- ===== 谈股论经ai选股器 · 前端登录门禁（演示，非服务器鉴权） ===== -->
@@ -5522,7 +5532,7 @@ const renderInvestorReview = createInvestorReview();
       tw.textContent='';
       var trk=SD.tracking||{}, rows2=trk.rows||[];
       var th3=document.getElementById('track-h3');
-      if(th3) th3.textContent='前一日选股监控：'+(trk.base_date||'—')+' 入选 → '+(trk.next_date||'—')+' 结果';
+      if(th3) th3.innerHTML='前一日选股监控 <span class="trk-range">'+(trk.base_date||'—')+' 入选 → '+(trk.next_date||'—')+' 结果</span>';
       var sm=trk.summary||{};
       if(rows2.length && sm.n){
         var stats=el('div','trk-stats');
@@ -6109,11 +6119,25 @@ const renderInvestorReview = createInvestorReview();
 (function(){
   var N2C={}, loaded=false;
   function code6(c){ return String(c).split('.')[0]; }
+  function trimPoolTables(){
+    document.querySelectorAll('#analysis-panels .analysis-panel').forEach(function(p){
+      var h=p.querySelector('h2'); var title=h?h.textContent.trim():'';
+      if(!/池$/.test(title)) return;
+      p.querySelectorAll('table').forEach(function(tb){
+        var ths=[].slice.call(tb.querySelectorAll('thead th'));
+        var idx=-1;
+        ths.forEach(function(th,i){ if((th.textContent||'').trim()==='建仓信号') idx=i; });
+        if(idx<0) return;
+        tb.querySelectorAll('tr').forEach(function(tr){ if(tr.children[idx]) tr.removeChild(tr.children[idx]); });
+      });
+    });
+  }
   function decorate(){
+    trimPoolTables();
     if(!loaded) return;
     var panels=document.querySelectorAll('#analysis-panels .analysis-panel');
     panels.forEach(function(p){
-      if(p.getAttribute('data-tab')!=='pools') return;
+      if(p.getAttribute('data-tab')!=='pools' && !/池$/.test((p.querySelector('h2')||{}).textContent||'')) return;
       p.querySelectorAll('table').forEach(function(t){
         var ths=[].slice.call(t.querySelectorAll('thead th')).map(function(e){ return (e.textContent||'').trim(); });
         var idx=ths.indexOf('股票');
@@ -6511,7 +6535,7 @@ const renderInvestorReview = createInvestorReview();
   fetch('fulong.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
     if(!d || !Array.isArray(d.items)) throw new Error('empty');
     var sub=document.getElementById('fl-sub');
-    if(sub) sub.textContent='首板启动前布局 · 2026H2 连板研究 · '+(d.as_of||'—')+' 收盘 · 共 '+d.count+' 只候选';
+    if(sub) sub.textContent=(d.as_of||'—')+' 收盘 · 共 '+d.count+' 只候选';
     var badges=document.getElementById('fl-badges'); if(badges){
       badges.textContent='';
       var a=d.items.filter(function(x){return x.grade==='A';}).length;
