@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="dashboard-id" content="stock_agent_workbench">
-<meta name="description" content="谈股论经ai选股器：A股·港股盘面、热点与五类策略候选（含擒妖战法）。">
+<meta name="description" content="谈股论经ai选股器：A股·港股盘面、热点与六类策略候选（含擒妖、伏龙战法）。">
 <meta name="color-scheme" content="light dark">
 <title>谈股论经ai选股器</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAo0lEQVR42u2XwQ2AIBAEuU20Hq1Hy9N6tB596MuHBgIE7k7Q+5DwmWUXEpaMY7phO0zGWeeWbPvEDfYJgSTcxoAk3MaCNPwpAkZ5wHX6ZWqCXAAnPESEfgQSVrMJiLG6/AhSrU4SkMPqel/BL+AbAvpxv60qDnDAy78DOaJJdiA1mjqfYUw0pPUrvkrKOyJw9TaJigZfeeTuhwhpsJzllLTr+QlPt0a9Dc4fWAAAAABJRU5ErkJggg==">
@@ -2009,7 +2009,7 @@ main > .hero { margin-top:14px !important; }
     </div>
     <div class="sb-metrics">
       <div><span>覆盖市场</span><b>A股 · 港股</b></div>
-      <div><span>策略体系</span><b>五类候选池</b></div>
+      <div><span>策略体系</span><b>六类候选池</b></div>
       <div><span>盘后更新</span><b>每日 15:40</b></div>
     </div>
     <div class="sb-lanterns" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -2031,7 +2031,7 @@ main > .hero { margin-top:14px !important; }
       <div class="hero-left">
         <p class="hero-eyebrow">A股 · 港股 · 每日复盘</p>
         <div class="hero-title"><span class="brand-logo" aria-hidden="true">谈</span><h1>谈股论经ai选股器</h1></div>
-        <p class="hero-sub" id="hero-sub">全 A 盘面 · 五类策略候选 · 擒妖战法</p>
+        <p class="hero-sub" id="hero-sub">全 A 盘面 · 六类策略候选 · 擒妖 / 伏龙</p>
         <div class="source-line"><time id="as-of"></time><span id="tg-member" class="tg-member"></span><button class="tg-admin-btn tg-hide" id="tg-logout" type="button">退出登录</button></div>
       </div>
       <button class="primary" id="refresh-feed" type="button">
@@ -2092,6 +2092,44 @@ main > .hero { margin-top:14px !important; }
       <tbody id="alla-body"></tbody>
     </table></div>
     <div class="alla-pager" id="alla-pager"></div>
+  </section>
+  <section class="desk-section tab-block" id="fulong-desk" data-tab="pools">
+    <style>
+      #fulong-desk{margin:18px 0 0}
+      .fl-panel{border:1.5px solid #e8cf9b;border-radius:18px;background:linear-gradient(180deg,#fffdf8,#fff6e4);padding:16px 18px;box-shadow:0 8px 24px rgba(120,24,24,.06)}
+      .fl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+      .fl-panel h2{margin:0;font-family:"Songti SC","Noto Serif SC",STSong,serif;font-size:19px;color:#7d1a1b;letter-spacing:.04em}
+      .fl-sub{margin:4px 0 0;font-size:11.5px;color:#9b7b63;line-height:1.65}
+      .fl-badges{display:flex;gap:6px;flex-wrap:wrap}
+      .fl-badge{font-size:11px;font-weight:700;color:#a9151b;background:#fff0cf;border:1px solid #e6c17c;border-radius:999px;padding:3px 9px;white-space:nowrap}
+      .fl-badge.b{color:#8c5a13;background:#fff6df}
+      .fl-rule{margin:10px 0 10px;padding:9px 12px;border-left:3px solid #d3a24a;background:#fff6e3;border-radius:0 9px 9px 0;font-size:11.5px;color:#7b5a43;line-height:1.7}
+      .fl-table-wrap{border:1px solid #ead4aa;border-radius:12px;overflow-x:auto;background:#fffdf8;-webkit-overflow-scrolling:touch}
+      .fl-table{width:100%;border-collapse:collapse;font-size:12.3px;color:#4a3428}
+      .fl-table th{text-align:left;white-space:nowrap;padding:9px 10px;background:#f7e7c6;color:#761a18;font-weight:700;border-bottom:1px solid #e3c28a;font-size:11.8px}
+      .fl-table td{padding:9px 10px;border-bottom:1px solid #f2e4cc;white-space:nowrap}
+      .fl-table tbody tr:nth-child(even){background:rgba(255,247,230,.55)}
+      .fl-table tbody tr:last-child td{border-bottom:0}
+      .fl-table th.num,.fl-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+      .fl-table a{color:#5a241b;text-decoration:none;font-weight:700}
+      .fl-table a:hover{color:#b2181d}
+      .fl-code{font-size:10px;color:#a58a6a;margin-left:5px;font-weight:400}
+      .fl-grade{display:inline-block;min-width:20px;text-align:center;font-size:11px;font-weight:800;border-radius:6px;padding:1px 5px;background:#fff0cf;color:#a9151b;border:1px solid #e6c17c}
+      .fl-grade.b{background:#fff6df;color:#8c5a13}
+      .fl-empty{padding:14px;font-size:12.5px;color:#9b7b63}
+      @media (max-width:640px){.fl-panel{padding:14px}.fl-table th,.fl-table td{padding:8px 9px}.fl-table-wrap::before{content:"← 左右滑动查看完整表格 →";display:block;position:sticky;left:0;padding:7px 10px;font-size:10.5px;color:#a28364;background:#fff8ea;border-bottom:1px solid #f0dfbf}}
+    </style>
+    <div class="fl-panel">
+      <div class="fl-head">
+        <div>
+          <h2>伏龙战法池</h2>
+          <p class="fl-sub" id="fl-sub">正在载入伏龙战法候选…</p>
+        </div>
+        <div class="fl-badges" id="fl-badges"></div>
+      </div>
+      <p class="fl-rule" id="fl-rule"></p>
+      <div class="fl-table-wrap" id="fl-wrap"><p class="fl-empty">正在加载…</p></div>
+    </div>
   </section>
   <div class="analysis-panels" id="analysis-panels"></div>
   <section class="desk-section tab-block" id="hot-extra" data-tab="hot">
@@ -5040,8 +5078,8 @@ const renderInvestorReview = createInvestorReview();
 /* ===== 栏目切换（参考：多栏目结构） ===== */
 (function(){
   var DEF = {
-    overview: {en:'STOCK SCREENER · 每日复盘', title:'谈股论经ai选股器', sub:'全 A 盘面 · 五类策略候选 · 擒妖战法'},
-    pools:    {en:'STRATEGY POOLS', title:'策略候选池', sub:'短线热点 · 擒妖战法 · 日频波段 · 中长线多因子 · 事件驱动'},
+    overview: {en:'STOCK SCREENER · 每日复盘', title:'谈股论经ai选股器', sub:'全 A 盘面 · 六类策略候选 · 擒妖 / 伏龙'},
+    pools:    {en:'STRATEGY POOLS', title:'策略候选池', sub:'短线热点 · 擒妖战法 · 伏龙战法 · 日频波段 · 中长线多因子 · 事件驱动'},
     monitor:  {en:'LIVE MONITOR', title:'盘中监控', sub:'关联行情 · 实时分时 · 日K'},
     hot:      {en:'SENTIMENT RADAR', title:'舆情与热点', sub:'热点板块 · 异动个股 · 热点舆情 · 热股人气'},
     moneyflow:{en:'CAPITAL FLOW', title:'主力跟踪', sub:'板块主力资金流入流出 · 宽基指数与宽基 ETF 成交'},
@@ -5267,7 +5305,7 @@ const renderInvestorReview = createInvestorReview();
         ['行业热力（'+(sectors.length||'—')+' 个二级行业）', '总览', 'overview'],
         ['概念主力净流入 TOP'+(cnames.length||8), '热点', 'hot'],
         ['热股人气榜', '热点', 'hot'],
-        ['五类策略候选池（短线 / 擒妖 / 波段 / 多因子 / 事件）', '候选池', 'pools'],
+        ['六类策略候选池（短线 / 擒妖 / 伏龙 / 波段 / 多因子 / 事件）', '候选池', 'pools'],
         ['盘中监控：分时与日 K', '盘中监控', 'monitor'],
         ['资讯原文列表', '资讯', 'news']
       ];
@@ -6459,6 +6497,57 @@ const renderInvestorReview = createInvestorReview();
     });
   }
   paintBriefs();
+})();
+</script>
+
+<script>
+/* ===== 伏龙战法候选池 ===== */
+(function(){
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function num(v){ return (typeof v==='number' && isFinite(v)) ? v : null; }
+  function fmt(v,nd){ var n=num(v); return n==null?'—':n.toFixed(nd==null?2:nd); }
+  function pct(v){ var n=num(v); return n==null?'—':(n>0?'+':'')+n.toFixed(2)+'%'; }
+  var host=document.getElementById('fl-wrap'); if(!host) return;
+  fetch('fulong.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+    if(!d || !Array.isArray(d.items)) throw new Error('empty');
+    var sub=document.getElementById('fl-sub');
+    if(sub) sub.textContent='首板启动前布局 · 2026H2 连板研究 · '+(d.as_of||'—')+' 收盘 · 共 '+d.count+' 只候选';
+    var badges=document.getElementById('fl-badges'); if(badges){
+      badges.textContent='';
+      var a=d.items.filter(function(x){return x.grade==='A';}).length;
+      var b=d.items.filter(function(x){return x.grade==='B';}).length;
+      badges.appendChild(el('span','fl-badge','A 级 '+a));
+      badges.appendChild(el('span','fl-badge b','B 级 '+b));
+    }
+    var rule=document.getElementById('fl-rule'); if(rule) rule.textContent=d.rule||'';
+    host.textContent='';
+    if(!d.items.length){ host.appendChild(el('p','fl-empty','今日暂无 ≥70 分的伏龙候选，保持观察。')); return; }
+    var table=el('table','fl-table'), thead=el('thead'), hr=el('tr');
+    [['#',''],['股票',''],['行业',''],['收盘','num'],['涨跌幅','num'],['伏龙分','num'],['级别',''],['近20日涨停','num'],['距MA10','num'],['距MA60','num'],['量比','num'],['换手率','num'],['止损参考','num']].forEach(function(h){ hr.appendChild(el('th',h[1]||null,h[0])); });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tbody=el('tbody');
+    d.items.forEach(function(x,i){
+      var tr=el('tr');
+      tr.appendChild(el('td',null,String(x.rank||i+1)));
+      var td=el('td'); var a=el('a',null,x.name); a.href='https://stockpage.10jqka.com.cn/'+String(x.code||'').split('.')[0]+'/'; a.target='_blank'; a.rel='noopener'; td.appendChild(a); td.appendChild(el('span','fl-code',String(x.code||'').split('.')[0])); tr.appendChild(td);
+      tr.appendChild(el('td',null,x.industry||'—'));
+      tr.appendChild(el('td','num',fmt(x.close)));
+      tr.appendChild(el('td','num '+(x.chg>0?'sd-up':x.chg<0?'sd-down':''),pct(x.chg)));
+      tr.appendChild(el('td','num',fmt(x.score,1)));
+      var gt=el('td'); gt.appendChild(el('span','fl-grade'+(x.grade==='B'?' b':''),x.grade||'—')); tr.appendChild(gt);
+      tr.appendChild(el('td','num',String(x.zt20==null?'—':x.zt20)));
+      tr.appendChild(el('td','num '+(x.ma10>0?'sd-up':x.ma10<0?'sd-down':''),pct(x.ma10)));
+      tr.appendChild(el('td','num '+(x.ma60>0?'sd-up':x.ma60<0?'sd-down':''),pct(x.ma60)));
+      tr.appendChild(el('td','num',fmt(x.volr,2)));
+      tr.appendChild(el('td','num',fmt(x.turn)+'%'));
+      tr.appendChild(el('td','num',fmt(x.stop)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); host.appendChild(table);
+  }).catch(function(){
+    host.textContent='';
+    host.appendChild(el('p','fl-empty','伏龙战法候选加载失败（fulong.json）。'));
+  });
 })();
 </script>
 </body>
