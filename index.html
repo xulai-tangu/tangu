@@ -1959,6 +1959,14 @@ main > .hero { margin-top:14px !important; }
       <p class="desk-sub" id="strategy-sub">正在载入当日策略…</p>
     </header>
     <div class="strat-grid" id="strat-grid"></div>
+    <h3 class="desk-h3">09:25 集合竞价确认 · 建仓执行</h3>
+    <style>
+      #auction-wrap .au-ok{color:#d94a3d;font-weight:700}
+      #auction-wrap .au-no{color:#94a3b8;font-weight:600}
+      #strat-grid .strat-auction{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:11.5px;margin:2px 0 2px;padding:5px 8px;border-radius:8px;background:#f8fafc;color:#475569}
+      #strat-grid .strat-auction[data-ok="1"]{background:#fef2f2;color:#b91c1c}
+    </style>
+    <div class="sd-wrap" id="auction-wrap"></div>
     <h3 class="desk-h3">观察池（未触发建仓）</h3>
     <div class="watch-list" id="watch-list"></div>
     <h3 class="desk-h3">建仓纪律</h3>
@@ -5422,7 +5430,7 @@ const renderInvestorReview = createInvestorReview();
   if(it){ new MutationObserver(function(){ linkIndicators(); }).observe(it,{childList:true,subtree:true}); linkIndicators(); }
 })();
 </script>
-<script type="application/json" id="strategy-seed">{"updated_at": "2026-12-23 23:32", "session": "2026-12-23", "candidates": [{"code": "002104.SZ", "name": "恒宝股份", "tier": "A", "score": 78, "price": 11.1, "theme": "量子科技", "seal": 2.5, "turn": 6.2, "seal_time": "09:30", "float_mv": 67.4, "stop": 10.54, "position": "5–10% 仓", "logic": "首板→2板晋级评分 78 分（A 档）：量子科技 首板，封流比 2.5%、首封 09:30、换手 6.2%、流通 67 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "003043.SZ", "name": "华亚智能", "tier": "A", "score": 72, "price": 45.9, "theme": "半导体设备", "seal": 2.2, "turn": 7.6, "seal_time": "09:35", "float_mv": 44.5, "stop": 43.6, "position": "5–10% 仓", "logic": "首板→2板晋级评分 72 分（A 档）：半导体设备 首板，封流比 2.2%、首封 09:35、换手 7.6%、流通 44 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603221.SH", "name": "爱丽家居", "tier": "B", "score": 76, "price": 15.51, "theme": "存储测试", "seal": 1.1, "turn": 2.6, "seal_time": "09:30", "float_mv": 37.6, "stop": 14.73, "position": "≤5% 仓", "logic": "首板→2板晋级评分 76 分（B 档）：存储测试 首板，封流比 1.1%、首封 09:30、换手 2.6%、流通 38 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "600467.SH", "name": "好当家", "tier": "B", "score": 64, "price": 3.38, "theme": "海参全产业链", "seal": 2.3, "turn": 19.1, "seal_time": "10:21", "float_mv": 49.4, "stop": 3.21, "position": "≤5% 仓", "logic": "首板→2板晋级评分 64 分（B 档）：海参全产业链 首板，封流比 2.3%、首封 10:21、换手 19.1%、流通 49 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}, {"code": "603307.SH", "name": "扬州金泉", "tier": "B", "score": 64, "price": 34.43, "theme": "户外用品", "seal": 0.7, "turn": 4.1, "seal_time": "09:48", "float_mv": 33.4, "stop": 32.71, "position": "≤5% 仓", "logic": "首板→2板晋级评分 64 分（B 档）：户外用品 首板，封流比 0.7%、首封 09:48、换手 4.1%、流通 33 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"]}], "tracking": {"base_date": "2026-12-22", "next_date": "2026-12-23", "rows": [{"date": "2026-12-22", "code": "000985.SZ", "name": "大庆华科", "tier": "A", "score": 66, "chg": -6.92, "promoted": false}, {"date": "2026-12-22", "code": "603677.SH", "name": "奇精机械", "tier": "B", "score": 64, "chg": 4.48, "promoted": false}, {"date": "2026-12-22", "code": "000908.SZ", "name": "石药景峰", "tier": "B", "score": 62, "chg": 4.25, "promoted": false}, {"date": "2026-12-22", "code": "002918.SZ", "name": "蒙娜丽莎", "tier": "C", "score": 59, "chg": 9.98, "promoted": true}, {"date": "2026-12-22", "code": "603178.SH", "name": "圣龙股份", "tier": "C", "score": 57, "chg": -1.99, "promoted": false}, {"date": "2026-12-22", "code": "603352.SH", "name": "至信股份", "tier": "C", "score": 56, "chg": 1.66, "promoted": false}, {"date": "2026-12-22", "code": "002101.SZ", "name": "广东鸿图", "tier": "C", "score": 54, "chg": 9.99, "promoted": true}, {"date": "2026-12-22", "code": "603719.SH", "name": "良品铺子", "tier": "D", "score": 47, "chg": 5.92, "promoted": false}, {"date": "2026-12-22", "code": "603395.SH", "name": "红四方", "tier": "D", "score": 42, "chg": 6.98, "promoted": false}, {"date": "2026-12-22", "code": "002662.SZ", "name": "峰璟股份", "tier": "D", "score": 39, "chg": -2.53, "promoted": false}, {"date": "2026-12-22", "code": "002406.SZ", "name": "远东传动", "tier": "D", "score": 37, "chg": 0.84, "promoted": false}, {"date": "2026-12-22", "code": "603696.SH", "name": "安记食品", "tier": "D", "score": 34, "chg": 10.03, "promoted": true}, {"date": "2026-12-22", "code": "603196.SH", "name": "璞源材料", "tier": "D", "score": 32, "chg": 4.51, "promoted": false}, {"date": "2026-12-22", "code": "000795.SZ", "name": "英洛华", "tier": "D", "score": 25, "chg": 10.03, "promoted": true}, {"date": "2026-12-22", "code": "002366.SZ", "name": "融发核电", "tier": "D", "score": 21, "chg": -3.66, "promoted": false}, {"date": "2026-12-22", "code": "603069.SH", "name": "海汽集团", "tier": "D", "score": 19, "chg": 0.22, "promoted": false}]}, "backtest": {"sample": "2026H2 首板样本（排除后）", "rows": [{"tier": "A", "n": 172, "promote": 37.8}, {"tier": "B", "n": 985, "promote": 24.7}, {"tier": "C", "n": 918, "promote": 19.4}, {"tier": "D", "n": 2346, "promote": 13.6}, {"tier": "基准", "n": 4421, "promote": 18.2}]}, "rules": ["仓位：A 级单票 ≤10%，B 级 ≤5%；同一交易日最多 2 只，总仓位 ≤40%", "触发：次日 09:26 集合竞价高开 2–6%，且竞价量能 ≥ 前日 60% 才执行；高开>7% 或一字板不追", "止损：跌破首板收盘价 ×0.95 即离场（表内已换算为具体止损价）", "卖出：次日 14:50 仍未封板则尾盘了结；严格遵守 A 股 T+1", "所有名单仅供研究参考，不构成买卖建议；单笔风险控制在总资金 1% 以内"]}</script>
+<script type="application/json" id="strategy-seed">{"updated_at": "2026-12-24 09:40", "session": "2026-12-23", "candidates": [{"code": "002104.SZ", "name": "恒宝股份", "tier": "A", "score": 78, "price": 11.1, "theme": "量子科技", "seal": 2.5, "turn": 6.2, "seal_time": "09:30", "float_mv": 67.4, "stop": 10.54, "position": "5–10% 仓", "logic": "首板→2板晋级评分 78 分（A 档）：量子科技 首板，封流比 2.5%、首封 09:30、换手 6.2%、流通 67 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"], "auction": {"date": "2026-12-24", "chg": 10.0, "vr": 4.17, "amt": 0.445, "trigger": false, "status": "一字/高开不追", "note": "大幅高开10.00%"}}, {"code": "003043.SZ", "name": "华亚智能", "tier": "A", "score": 72, "price": 45.9, "theme": "半导体设备", "seal": 2.2, "turn": 7.6, "seal_time": "09:35", "float_mv": 44.5, "stop": 43.6, "position": "5–10% 仓", "logic": "首板→2板晋级评分 72 分（A 档）：半导体设备 首板，封流比 2.2%、首封 09:35、换手 7.6%、流通 44 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"], "auction": {"date": "2026-12-24", "chg": 5.08, "vr": 21.25, "amt": 0.439, "trigger": true, "status": "触发建仓", "note": "一分钟跌幅大于3%"}}, {"code": "603221.SH", "name": "爱丽家居", "tier": "B", "score": 76, "price": 15.51, "theme": "存储测试", "seal": 1.1, "turn": 2.6, "seal_time": "09:30", "float_mv": 37.6, "stop": 14.73, "position": "≤5% 仓", "logic": "首板→2板晋级评分 76 分（B 档）：存储测试 首板，封流比 1.1%、首封 09:30、换手 2.6%、流通 38 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"], "auction": {"date": "2026-12-24", "chg": 9.99, "vr": 1.56, "amt": 0.031, "trigger": false, "status": "一字/高开不追", "note": "大幅高开9.99%"}}, {"code": "600467.SH", "name": "好当家", "tier": "B", "score": 64, "price": 3.38, "theme": "海参全产业链", "seal": 2.3, "turn": 19.1, "seal_time": "10:21", "float_mv": 49.4, "stop": 3.21, "position": "≤5% 仓", "logic": "首板→2板晋级评分 64 分（B 档）：海参全产业链 首板，封流比 2.3%、首封 10:21、换手 19.1%、流通 49 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"], "auction": {"date": "2026-12-24", "chg": -2.37, "vr": 2.27, "amt": 0.245, "trigger": false, "status": "高开不足/低开，放弃", "note": "大卖单试盘600万元"}}, {"code": "603307.SH", "name": "扬州金泉", "tier": "B", "score": 64, "price": 34.43, "theme": "户外用品", "seal": 0.7, "turn": 4.1, "seal_time": "09:48", "float_mv": 33.4, "stop": 32.71, "position": "≤5% 仓", "logic": "首板→2板晋级评分 64 分（B 档）：户外用品 首板，封流比 0.7%、首封 09:48、换手 4.1%、流通 33 亿。", "conditions": ["竞价高开 2–6%", "量能 ≥ 前日 60%", "高开>7% 或一字板不追"], "auction": {"date": "2026-12-24", "chg": 4.21, "vr": 2.33, "amt": 0.067, "trigger": true, "status": "触发建仓", "note": "一分钟跌幅大于3%"}}], "tracking": {"base_date": "2026-12-22", "next_date": "2026-12-23", "rows": [{"date": "2026-12-22", "code": "000985.SZ", "name": "大庆华科", "tier": "A", "score": 66, "chg": -6.92, "promoted": false}, {"date": "2026-12-22", "code": "603677.SH", "name": "奇精机械", "tier": "B", "score": 64, "chg": 4.48, "promoted": false}, {"date": "2026-12-22", "code": "000908.SZ", "name": "石药景峰", "tier": "B", "score": 62, "chg": 4.25, "promoted": false}, {"date": "2026-12-22", "code": "002918.SZ", "name": "蒙娜丽莎", "tier": "C", "score": 59, "chg": 9.98, "promoted": true}, {"date": "2026-12-22", "code": "603178.SH", "name": "圣龙股份", "tier": "C", "score": 57, "chg": -1.99, "promoted": false}, {"date": "2026-12-22", "code": "603352.SH", "name": "至信股份", "tier": "C", "score": 56, "chg": 1.66, "promoted": false}, {"date": "2026-12-22", "code": "002101.SZ", "name": "广东鸿图", "tier": "C", "score": 54, "chg": 9.99, "promoted": true}, {"date": "2026-12-22", "code": "603719.SH", "name": "良品铺子", "tier": "D", "score": 47, "chg": 5.92, "promoted": false}, {"date": "2026-12-22", "code": "603395.SH", "name": "红四方", "tier": "D", "score": 42, "chg": 6.98, "promoted": false}, {"date": "2026-12-22", "code": "002662.SZ", "name": "峰璟股份", "tier": "D", "score": 39, "chg": -2.53, "promoted": false}, {"date": "2026-12-22", "code": "002406.SZ", "name": "远东传动", "tier": "D", "score": 37, "chg": 0.84, "promoted": false}, {"date": "2026-12-22", "code": "603696.SH", "name": "安记食品", "tier": "D", "score": 34, "chg": 10.03, "promoted": true}, {"date": "2026-12-22", "code": "603196.SH", "name": "璞源材料", "tier": "D", "score": 32, "chg": 4.51, "promoted": false}, {"date": "2026-12-22", "code": "000795.SZ", "name": "英洛华", "tier": "D", "score": 25, "chg": 10.03, "promoted": true}, {"date": "2026-12-22", "code": "002366.SZ", "name": "融发核电", "tier": "D", "score": 21, "chg": -3.66, "promoted": false}, {"date": "2026-12-22", "code": "603069.SH", "name": "海汽集团", "tier": "D", "score": 19, "chg": 0.22, "promoted": false}]}, "backtest": {"sample": "2026H2 首板样本（排除后）", "rows": [{"tier": "A", "n": 172, "promote": 37.8}, {"tier": "B", "n": 985, "promote": 24.7}, {"tier": "C", "n": 918, "promote": 19.4}, {"tier": "D", "n": 2346, "promote": 13.6}, {"tier": "基准", "n": 4421, "promote": 18.2}]}, "rules": ["仓位：A 级单票 ≤10%，B 级 ≤5%；同一交易日最多 2 只，总仓位 ≤40%", "触发：次日 09:26 集合竞价高开 2–6%，且竞价量能 ≥ 前日 60% 才执行；高开>7% 或一字板不追", "止损：跌破首板收盘价 ×0.95 即离场（表内已换算为具体止损价）", "卖出：次日 14:50 仍未封板则尾盘了结；严格遵守 A 股 T+1", "所有名单仅供研究参考，不构成买卖建议；单笔风险控制在总资金 1% 以内"], "auction": {"date": "2026-12-24", "updated_at": "2026-12-24 09:40", "rule": "高开 2–6% 且 竞价量比 ≥1 触发建仓；高开>7% 或一字板不追；低开放弃", "trigger_count": 2, "total": 5, "rows": [{"code": "002104.SZ", "name": "恒宝股份", "tier": "A", "score": 78, "chg": 10.0, "vr": 4.17, "amt": 0.445, "trigger": false, "status": "一字/高开不追", "note": "大幅高开10.00%", "price": 11.1, "stop": 10.54, "position": "5–10% 仓"}, {"code": "003043.SZ", "name": "华亚智能", "tier": "A", "score": 72, "chg": 5.08, "vr": 21.25, "amt": 0.439, "trigger": true, "status": "触发建仓", "note": "一分钟跌幅大于3%", "price": 45.9, "stop": 43.6, "position": "5–10% 仓"}, {"code": "603221.SH", "name": "爱丽家居", "tier": "B", "score": 76, "chg": 9.99, "vr": 1.56, "amt": 0.031, "trigger": false, "status": "一字/高开不追", "note": "大幅高开9.99%", "price": 15.51, "stop": 14.73, "position": "≤5% 仓"}, {"code": "600467.SH", "name": "好当家", "tier": "B", "score": 64, "chg": -2.37, "vr": 2.27, "amt": 0.245, "trigger": false, "status": "高开不足/低开，放弃", "note": "大卖单试盘600万元", "price": 3.38, "stop": 3.21, "position": "≤5% 仓"}, {"code": "603307.SH", "name": "扬州金泉", "tier": "B", "score": 64, "chg": 4.21, "vr": 2.33, "amt": 0.067, "trigger": true, "status": "触发建仓", "note": "一分钟跌幅大于3%", "price": 34.43, "stop": 32.71, "position": "≤5% 仓"}]}}</script>
 <script>
 /* ===== 当日策略 + 全A池 ===== */
 (function(){
@@ -5441,7 +5449,7 @@ const renderInvestorReview = createInvestorReview();
     var cands=SD.candidates||[];
     var na=cands.filter(function(c){ return c.tier==='A'; }).length;
     var sub=document.getElementById('strategy-sub');
-    if(sub && cands.length) sub.textContent=(SD.session||'')+' 收盘复盘签发 · 建仓候选 '+cands.length+' 只（A '+na+' / B '+(cands.length-na)+'）· 次日 09:26 集合竞价确认后执行';
+    if(sub && cands.length) sub.textContent=(SD.session||'')+' 收盘复盘签发 · 建仓候选 '+cands.length+' 只（A '+na+' / B '+(cands.length-na)+'）· 09:25 竞价确认'+((SD.auction&&SD.auction.rows)?'触发建仓 '+SD.auction.trigger_count+' 只':'待执行');
 
     var g=document.getElementById('strat-grid');
     if(g){
@@ -5463,9 +5471,42 @@ const renderInvestorReview = createInvestorReview();
         [['仓位', c.position],['止损', fmt(c.stop)],['跟踪','12-24 待验证']].forEach(function(kv){
           var s=el('span',null,kv[0]+' '); s.appendChild(el('b',null,kv[1])); meta.appendChild(s);
         });
+        if(c.auction){
+          var au=el('div','strat-auction');
+          au.setAttribute('data-ok', c.auction.trigger?'1':'0');
+          au.appendChild(el('b',null, c.auction.status));
+          au.appendChild(document.createTextNode(' 09:25 竞价 '+pct(c.auction.chg)+' · 量比 '+fmt(c.auction.vr,1)+' · 竞价额 '+(c.auction.amt==null?'—':fmt(c.auction.amt,2)+'亿')+(c.auction.note?' · '+c.auction.note:'')));
+          card.appendChild(au);
+        }
         card.appendChild(meta);
         g.appendChild(card);
       });
+    }
+
+    var aw=document.getElementById('auction-wrap');
+    if(aw){
+      aw.textContent='';
+      var AU=SD.auction||{}, arows=AU.rows||[];
+      if(!arows.length){ aw.appendChild(el('p','desk-sub','本轮暂无集合竞价确认记录')); }
+      else{
+        aw.appendChild(el('p','desk-sub',(AU.date||'')+' 09:25 竞价快照（'+(AU.updated_at||'')+' 更新）：触发建仓 '+arows.filter(function(x){return x.trigger;}).length+' / '+arows.length+' 只 · 规则：'+(AU.rule||'')));
+        var atb=el('table','sd-table'), ath=el('thead'), ahr=el('tr');
+        ['标的','档位','竞价涨幅','竞价量比','竞价额(亿)','竞价判定','异动说明'].forEach(function(h){ ahr.appendChild(el('th',null,h)); });
+        ath.appendChild(ahr); atb.appendChild(ath);
+        var abody=el('tbody');
+        arows.forEach(function(r){
+          var tr2=el('tr');
+          var c1=el('td'); c1.appendChild(stockLink(r.code, r.name)); tr2.appendChild(c1);
+          tr2.appendChild(el('td',null,r.tier||'—'));
+          tr2.appendChild(el('td','num '+(r.chg>0?'sd-up':r.chg<0?'sd-down':''), pct(r.chg)));
+          tr2.appendChild(el('td','num', fmt(r.vr,1)));
+          tr2.appendChild(el('td','num', r.amt==null?'—':fmt(r.amt,2)));
+          tr2.appendChild(el('td', r.trigger?'au-ok':'au-no', r.status||''));
+          tr2.appendChild(el('td',null, r.note||'—'));
+          abody.appendChild(tr2);
+        });
+        atb.appendChild(abody); aw.appendChild(atb);
+      }
     }
 
     var wl=document.getElementById('watch-list');
