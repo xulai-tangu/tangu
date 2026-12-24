@@ -6137,7 +6137,8 @@ const renderInvestorReview = createInvestorReview();
     var dt=document.getElementById('mf-etf-flow-date');
     if(dt) dt.textContent=(x.as_of||'')+(x.published_at?' · 发布 '+String(x.published_at).slice(11,16):'');
     var box=document.getElementById('mf-etf-flow-stats'); box.textContent='';
-    [['ETF 整体净流入',x.total],['股票型净流入',x.equity],['宽基型净流入',x.broad]].forEach(function(pair){
+    var dir=x.direction||((x.total!=null&&x.total<0)?'净流出':'净流入');
+    [['ETF 整体'+dir,x.total],['股票型'+dir,x.equity],['宽基型'+dir,x.broad]].forEach(function(pair){
       if(pair[1]==null) return;
       var d=el('div','mf-flow-stat');
       d.appendChild(el('div','k',pair[0]));
@@ -6146,7 +6147,7 @@ const renderInvestorReview = createInvestorReview();
       d.appendChild(v); box.appendChild(d);
     });
     var t=document.getElementById('mf-etf-flow-top'); if(!t) return; t.textContent='';
-    var head=el('tr'); ['#','ETF','净流入(亿)'].forEach(function(h,i){ head.appendChild(el('th',i>=2?'num':null,h)); });
+    var head=el('tr'); ['#','ETF',(x.direction==='净流出'?'净流出(亿)':'净流入(亿)')].forEach(function(h,i){ head.appendChild(el('th',i>=2?'num':null,h)); });
     t.appendChild(el('thead')).appendChild(head);
     var tb=el('tbody');
     (x.top||[]).forEach(function(z,i){
