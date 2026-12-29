@@ -1976,6 +1976,20 @@ main > .hero { margin-top:14px !important; }
 .sb-spark{width:66px;height:22px;flex:0 0 66px;display:block}
 .sb-spark path.line{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .sb-spark path.base{fill:none;stroke:#d8c3a3;stroke-width:.8;stroke-dasharray:2 2}
+.sb-toggle{appearance:none;border:1px solid #e4c995;background:#fffaf0;color:#a56a15;border-radius:6px;width:20px;height:20px;line-height:18px;padding:0;margin-right:5px;font-size:11px;font-weight:700;cursor:pointer;vertical-align:middle}
+.sb-toggle:hover{background:#fff1d6;border-color:#c51f2b;color:#a9151b}
+#stockbt-wrap .sd-table tr.sb-detail:hover{background:#fffaf0}
+#stockbt-wrap .sd-table tr.sb-detail>td{padding:0 10px 12px!important;background:#fffaf0;border-bottom:1px solid #ead2a8}
+.sb-detail-box{border:1px solid #f0dfbf;border-radius:10px;background:#fffdf8;padding:10px 12px;margin:2px 0 4px;overflow-x:auto}
+.sb-detail-cap{font-size:12px;color:#7b1a19;margin-bottom:6px;white-space:nowrap}
+.sb-detail-cap b{font-size:13px}
+#stockbt-wrap .sd-table .sb-detail-table{width:100%;border-collapse:collapse;font-size:11.5px}
+#stockbt-wrap .sd-table .sb-detail-table th{background:#fbf2df;color:#7b1a19;text-align:right;padding:6px 8px;border-bottom:1px solid #ead2a8;white-space:nowrap;font-weight:700}
+#stockbt-wrap .sd-table .sb-detail-table th:first-child,#stockbt-wrap .sd-table .sb-detail-table td:first-child{text-align:left}
+#stockbt-wrap .sd-table .sb-detail-table td{padding:6px 8px;border-bottom:1px solid #f3e7d3;text-align:right;white-space:nowrap;background:transparent}
+#stockbt-wrap .sd-table .sb-detail-table tbody tr{background:transparent!important}
+#stockbt-wrap .sd-table .sb-detail-table tbody tr:last-child td{border-bottom:0}
+.sb-detail-empty{margin:0;font-size:11.5px;color:#9b7b63}
 .sb-swipe{display:none}
 @media (max-width:640px){#stockbt-h3{font-size:17px!important}.stockbt-tools{padding:0 10px 8px;gap:6px}.stockbt-tools select{font-size:11px;padding:6px 24px 6px 10px}#sb-count{width:100%;margin-left:0}.sb-swipe{display:block;margin:0;padding:7px 12px;font-size:10.5px;color:#a28364;background:#fff8ea;border-bottom:1px solid #f0dfbf;letter-spacing:.03em}}
 </style>
@@ -5633,6 +5647,39 @@ const renderInvestorReview = createInvestorReview();
         line.style.stroke=(ret==null?'#a56a15':(ret>=0?'#c51f2b':'#0d8d63'));
         svg.appendChild(base); svg.appendChild(line); return svg;
       }
+      function sbDetailRow(r){
+        var dtr=el('tr','sb-detail'); dtr.style.display='none';
+        var td=el('td'); td.colSpan=14;
+        var series=r.series||[];
+        if(series.length<2){
+          td.appendChild(el('p','sb-detail-empty','暂无逐日数据（待下一交易日更新）'));
+        } else {
+          var box=el('div','sb-detail-box');
+          var cap=el('div','sb-detail-cap');
+          cap.appendChild(el('b',null,r.name));
+          cap.appendChild(document.createTextNode(' · 入选 '+(r.date||'')+' · 基准 '+fmt(r.base_close)));
+          box.appendChild(cap);
+          var dt=el('table','sb-detail-table'), dh=el('thead'), dhr=el('tr');
+          ['日期','收盘','当日涨跌','累计涨跌','最高','最低'].forEach(function(h){ dhr.appendChild(el('th',null,h)); });
+          dh.appendChild(dhr); dt.appendChild(dh);
+          var db=el('tbody');
+          series.forEach(function(x,i){
+            var close=Number(x[1]), prev=i?Number(series[i-1][1]):close;
+            var dchg=i?(close/prev-1)*100:null;
+            var cum=(close/r.base_close-1)*100;
+            var dr=el('tr');
+            dr.appendChild(el('td',null,x[0]+(i===0?'（入选）':'')));
+            dr.appendChild(el('td','num',fmt(close)));
+            dr.appendChild(el('td','num '+(dchg>0?'sd-up':dchg<0?'sd-down':''),dchg==null?'—':pct(dchg)));
+            dr.appendChild(el('td','num '+(cum>0?'sd-up':cum<0?'sd-down':''),pct(cum)));
+            dr.appendChild(el('td','num',x[2]==null?'—':fmt(x[2])));
+            dr.appendChild(el('td','num',x[3]==null?'—':fmt(x[3])));
+            db.appendChild(dr);
+          });
+          dt.appendChild(db); box.appendChild(dt); td.appendChild(box);
+        }
+        dtr.appendChild(td); return dtr;
+      }
       if(sbt.length){
         var ds=[]; sbt.forEach(function(r){ if(r.date && ds.indexOf(r.date)<0) ds.push(r.date); }); ds.sort().reverse();
         sbOpt(dsel, [['','全部入选日']].concat(ds.map(function(d){ return [d,d]; })), dsel.value);
@@ -5658,7 +5705,18 @@ const renderInvestorReview = createInvestorReview();
           var tbody=el('tbody');
           rows.forEach(function(r){
             var tr=el('tr');
-            tr.appendChild(el('td','hm',(r.date||'').slice(5)));
+            var dateTd=el('td','hm');
+            var btn=el('button','sb-toggle','▸'); btn.type='button'; btn.title='展开逐日涨跌'; btn.setAttribute('aria-expanded','false');
+            btn.onclick=function(ev){
+              ev.stopPropagation();
+              var d=tr.nextElementSibling;
+              if(!d || !d.classList.contains('sb-detail')) return;
+              var open=d.style.display==='none';
+              d.style.display=open?'':'none';
+              btn.textContent=open?'▾':'▸';
+              btn.setAttribute('aria-expanded',open?'true':'false');
+            };
+            dateTd.appendChild(btn); dateTd.appendChild(document.createTextNode((r.date||'').slice(5))); tr.appendChild(dateTd);
             var c=el('td'), box=el('div','sb-stock'); box.appendChild(stockLink(r.code,r.name)); box.appendChild(sbSpark(r.series,r.cum_ret)); c.appendChild(box); tr.appendChild(c);
             tr.appendChild(el('td',null,r.tier||'—'));
             tr.appendChild(el('td','hm num',r.score==null?'—':String(r.score)));
@@ -5674,10 +5732,11 @@ const renderInvestorReview = createInvestorReview();
             var st=r.status||(r.t1==null?'pending':(r.stop_hit?'stop':'holding'));
             var stTd=el('td'); stTd.appendChild(el('span',st==='pending'?'trk-badge warn':st==='stop'?'trk-badge bad':'trk-badge',st==='pending'?'待验证':st==='stop'?'触发止损':'持有观察')); tr.appendChild(stTd);
             tbody.appendChild(tr);
+            tbody.appendChild(sbDetailRow(r));
           });
           sw.appendChild(el('p','sb-swipe','← 左右滑动查看完整表格 →'));
           table.appendChild(tbody); sw.appendChild(table);
-          sw.appendChild(el('p','trk-note','口径：仅统计每日发布的 A/B 档候选；入选日收盘为基准，T+1 为首个交易日收盘，区间收益为最新收盘；最大回撤为收盘价自阶段高点的最大回撤，最大浮亏为跟踪期最低价相对入选收盘的跌幅；止损线为入选收盘 −5%。'));
+          sw.appendChild(el('p','trk-note','口径：仅统计每日发布的 A/B 档候选；入选日收盘为基准，T+1 为首个交易日收盘，区间收益为最新收盘；最大回撤为收盘价自阶段高点的最大回撤，最大浮亏为跟踪期最低价相对入选收盘的跌幅；止损线为入选收盘 −5%。点击入选日前的 ▸ 可展开逐日涨跌。'));
         }
         if(dsel) dsel.onchange=sbRender;
         if(tsel) tsel.onchange=sbRender;
