@@ -1970,6 +1970,11 @@ main > .hero { margin-top:14px !important; }
 .sb-export:hover{background:#fde8e8;border-color:#c51f2b}
 .sb-summary{padding:0 14px 10px;font-size:12px;line-height:1.7;color:#7b1a19;font-weight:600}
 .sb-summary b{color:#a9151b}
+#stockbt-wrap .sd-table th[data-sort]{cursor:pointer;user-select:none}
+#stockbt-wrap .sd-table th[data-sort]:hover{background:#f7e6c2}
+#stockbt-wrap .sd-table th.is-sorted{color:#a9151b}
+.sb-arrow{font-size:9px;margin-left:3px;color:#b08a62;vertical-align:1px}
+#stockbt-wrap .sd-table th.is-sorted .sb-arrow{color:#c51f2b}
 #sb-count{font-size:12px;color:#9b7b63;margin-left:2px;white-space:nowrap}
 #stockbt-wrap .sd-table th{background:#fbf2df;color:#7b1a19;font-weight:700;border-bottom:1px solid #ead2a8;padding:9px 10px;white-space:nowrap}
 #stockbt-wrap .sd-table td{padding:9px 10px;border-bottom:1px solid #f3e7d3;vertical-align:middle}
@@ -5634,6 +5639,26 @@ const renderInvestorReview = createInvestorReview();
       var sbt=((SD.perf||{}).stocks)||[];
       var dsel=document.getElementById('sb-date'), tsel=document.getElementById('sb-tier'), ssel=document.getElementById('sb-status'), bsel=document.getElementById('sb-basis'), exp=document.getElementById('sb-export'), cnt=document.getElementById('sb-count'), sumEl=document.getElementById('sb-summary');
       var sbCurrentRows=[];
+      var sbSort={key:'date',dir:'desc'};
+      var sbDescFirst={date:1,score:1,t1:1,cum:1,max_gain:1,stop_hit:1};
+      function sbVal(r,key,openMode){
+        if(key==='date') return r.date||'';
+        if(key==='name') return r.name||'';
+        if(key==='tier') return r.tier||'';
+        if(key==='score') return r.score;
+        if(key==='base_close') return r.base_close;
+        if(key==='entry_open') return r.entry_open;
+        if(key==='latest_close') return r.latest_close;
+        if(key==='days') return r.days;
+        if(key==='t1') return openMode?r.open_t1:r.t1;
+        if(key==='cum') return openMode?r.open_cum:r.cum_ret;
+        if(key==='max_gain') return openMode?r.open_max_gain:r.max_gain;
+        if(key==='max_drawdown') return openMode?r.open_max_drawdown:r.max_drawdown;
+        if(key==='max_adverse') return openMode?r.open_max_adverse:r.max_adverse;
+        if(key==='stop_hit') return r.stop_hit?1:0;
+        if(key==='status') return r.status==='stop'?0:(r.status==='holding'?1:2);
+        return r[key];
+      }
       function sbOpt(sel, opts, cur){
         if(!sel) return;
         sel.textContent='';
@@ -5738,7 +5763,15 @@ const renderInvestorReview = createInvestorReview();
             if(sv==='pending' && r.t1!=null) return false;
             return true;
           });
-          rows.sort(function(a,b){ return (b.date||'').localeCompare(a.date||'') || (a.tier||'').localeCompare(b.tier||'') || (b.score||0)-(a.score||0); });
+          rows.sort(function(a,b){
+            var va=sbVal(a,sbSort.key,openMode), vb=sbVal(b,sbSort.key,openMode);
+            var na=(va==null||va===''||(typeof va==='number'&&!isFinite(va)));
+            var nb=(vb==null||vb===''||(typeof vb==='number'&&!isFinite(vb)));
+            if(na||nb){ if(na&&nb) return (b.date||'').localeCompare(a.date||'')||(b.score||0)-(a.score||0); return na?1:-1; }
+            var c=(typeof va==='number'&&typeof vb==='number')?(va-vb):String(va).localeCompare(String(vb),'zh-Hans-CN');
+            if(c) return sbSort.dir==='asc'?c:-c;
+            return (b.date||'').localeCompare(a.date||'') || (b.score||0)-(a.score||0);
+          });
           sbCurrentRows=rows;
           sw.textContent='';
           if(cnt) cnt.textContent='共 '+rows.length+' 只 · 已跟踪 '+rows.filter(function(r){ return r.t1!=null; }).length+' 只';
@@ -5752,8 +5785,17 @@ const renderInvestorReview = createInvestorReview();
           }
           if(!rows.length){ sw.appendChild(el('p','desk-sub','暂无符合条件的个股回测记录')); return; }
           var table=el('table','sd-table'), thead=el('thead'), hr=el('tr');
-          var heads=openMode?['入选日','标的','档位','得分','入选收盘','次日开盘','最新价','跟踪','开盘T+1','开盘区间','开盘最大涨幅','开盘最大回撤','开盘最大浮亏','止损','状态']:['入选日','标的','档位','得分','入选收盘','次日开盘','最新价','跟踪','T+1','区间收益','最大涨幅','最大回撤','最大浮亏','止损','状态'];
-          heads.forEach(function(h){ hr.appendChild(el('th',null,h)); });
+          var heads=openMode?[['date','入选日'],['name','标的'],['tier','档位'],['score','得分'],['base_close','入选收盘'],['entry_open','次日开盘'],['latest_close','最新价'],['days','跟踪'],['t1','开盘T+1'],['cum','开盘区间'],['max_gain','开盘最大涨幅'],['max_drawdown','开盘最大回撤'],['max_adverse','开盘最大浮亏'],['stop_hit','止损'],['status','状态']]:[['date','入选日'],['name','标的'],['tier','档位'],['score','得分'],['base_close','入选收盘'],['entry_open','次日开盘'],['latest_close','最新价'],['days','跟踪'],['t1','T+1'],['cum','区间收益'],['max_gain','最大涨幅'],['max_drawdown','最大回撤'],['max_adverse','最大浮亏'],['stop_hit','止损'],['status','状态']];
+          heads.forEach(function(h){
+            var th=el('th',null,h[1]); th.setAttribute('data-sort',h[0]); th.title='点击排序'; if(sbSort.key===h[0]) th.className='is-sorted';
+            th.appendChild(el('span','sb-arrow',sbSort.key===h[0]?(sbSort.dir==='asc'?' ▲':' ▼'):' ⇅'));
+            th.onclick=function(){
+              if(sbSort.key===h[0]) sbSort.dir=sbSort.dir==='asc'?'desc':'asc';
+              else { sbSort.key=h[0]; sbSort.dir=sbDescFirst[h[0]]?'desc':'asc'; }
+              sbRender();
+            };
+            hr.appendChild(th);
+          });
           thead.appendChild(hr); table.appendChild(thead);
           var tbody=el('tbody');
           rows.forEach(function(r){
@@ -5793,7 +5835,7 @@ const renderInvestorReview = createInvestorReview();
           });
           sw.appendChild(el('p','sb-swipe','← 左右滑动查看完整表格 →'));
           table.appendChild(tbody); sw.appendChild(table);
-          sw.appendChild(el('p','trk-note','口径：仅统计每日发布的 A/B 档候选；建仓口径可切换“入选收盘 / 次日开盘”。次日开盘取首个交易日开盘价（09:25 集合竞价形成的开盘价）；T+1 为入选后首个交易日收盘，区间收益为最新收盘；最大回撤为收盘价自阶段高点的最大回撤，最大浮亏为跟踪期最低价相对入市价；止损线为入选收盘 −5%。点击入选日前的 ▸ 可展开逐日涨跌。'));
+          sw.appendChild(el('p','trk-note','口径：仅统计每日发布的 A/B 档候选；建仓口径可切换“入选收盘 / 次日开盘”。次日开盘取首个交易日开盘价（09:25 集合竞价形成的开盘价）；T+1 为入选后首个交易日收盘，区间收益为最新收盘；最大回撤为收盘价自阶段高点的最大回撤，最大浮亏为跟踪期最低价相对入市价；止损线为入选收盘 −5%。点击入选日前的 ▸ 可展开逐日涨跌；点击表头可按该列排序。'));
         }
         if(dsel) dsel.onchange=sbRender;
         if(tsel) tsel.onchange=sbRender;
