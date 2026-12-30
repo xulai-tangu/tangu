@@ -5888,7 +5888,7 @@ const renderInvestorReview = createInvestorReview();
         pw.appendChild(el('p','desk-sub','暂无竞价建仓批次'));
       } else {
         var ptab=el('table','sd-table'), phead=el('thead'), phr=el('tr');
-        ['建仓日','竞价建仓','跟踪','首日均收益','区间均收益','胜率','来源'].forEach(function(h){ phr.appendChild(el('th',null,h)); });
+        ['建仓日','竞价建仓','跟踪','首日均收益','区间均收益','首日胜率','来源'].forEach(function(h){ phr.appendChild(el('th',null,h)); });
         phead.appendChild(phr); ptab.appendChild(phead);
         var pbody=el('tbody');
         pbs.slice().sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); }).forEach(function(b){
@@ -5905,7 +5905,7 @@ const renderInvestorReview = createInvestorReview();
         });
         ptab.appendChild(pbody); pw.appendChild(ptab);
         var on=perf.auction_overall_matured||perf.auction_overall||perf.overall||{};
-        if(on.n) pw.appendChild(el('p','trk-note','竞价建仓已到期累计 '+on.n+' 只：首日平均 '+(on.avg_t1==null?'—':pct(on.avg_t1))+'，胜率 '+(on.win_rate==null?'—':fmt(on.win_rate,1)+'%')+'，区间平均 '+(on.avg_cum==null?'—':pct(on.avg_cum))+'。以 09:25 竞价价为成本，首日=建仓日收盘，区间=最新收盘；不含交易成本。'));
+        if(on.n) pw.appendChild(el('p','trk-note','竞价建仓已到期累计 '+on.n+' 只：首日平均 '+(on.avg_t1==null?'—':pct(on.avg_t1))+'，首日胜率 '+(on.win_rate==null?'—':fmt(on.win_rate,1)+'%')+'，区间平均 '+(on.avg_cum==null?'—':pct(on.avg_cum))+'。以 09:25 竞价价为成本，首日=建仓日收盘，区间=最新收盘；不含交易成本。'));
       }
     }
 
