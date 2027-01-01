@@ -27,12 +27,15 @@
   details summary { cursor:pointer; color:var(--teal); }
   code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
   .small { font-size:12px; color:var(--muted); }
+  .admin-check { display:inline-flex; align-items:center; gap:5px; margin:0; font-size:12px; color:var(--muted); }
+  .admin-check input { width:auto; margin:0; padding:0; border:0; border-radius:0; }
 </style>
 </head>
 <body>
 <main>
   <h1>账号管理后台</h1>
   <p class="sub">谈股论经ai选股器 · 读写的文件是仓库里的 <code>accounts.json</code>，保存后 1–2 分钟网页生效</p>
+  <p class="small">管理员账号在主站显示“永久有效”并出现管理后台入口；进入后台仍需 GitHub 令牌。</p>
 
   <div class="card">
     <div class="grid3">
@@ -109,10 +112,11 @@
         '<label>到期日<input class="f-e" value="" placeholder="YYYY-MM-DD"></label>' +
         '<label>备注<input class="f-n" value=""></label>' +
         '</div>' +
-        '<div class="rowbtns"><button type="button" class="del">删除这个账号</button><span class="small f-info"></span></div>';
+        '<div class="rowbtns"><button type="button" class="del">删除这个账号</button><label class="admin-check"><input type="checkbox" class="f-admin"> 管理员（永久）</label><span class="small f-info"></span></div>';
       div.querySelector('.f-u').value = u.u || '';
       div.querySelector('.f-e').value = u.exp || '';
       div.querySelector('.f-n').value = u.note || '';
+      div.querySelector('.f-admin').checked = !!u.admin;
       div.querySelector('.f-info').textContent = u.hash ? '已设密码' : '未设密码';
       div.querySelector('.del').onclick = function () { state.users.splice(i, 1); render(); };
       box.appendChild(div);
@@ -149,7 +153,8 @@
       var r = rows[i], idx = +r.getAttribute('data-i');
       var u = r.querySelector('.f-u').value.trim();
       var p = r.querySelector('.f-p').value;
-      var e = normDate(r.querySelector('.f-e').value);
+      var admin = !!r.querySelector('.f-admin').checked;
+      var e = admin ? '9999-12-31' : normDate(r.querySelector('.f-e').value);
       var note = r.querySelector('.f-n').value.trim();
       if (!u) { $('msg2').textContent = '第 ' + (i + 1) + ' 行用户名是空的'; return; }
       if (seen[u.toLowerCase()]) { $('msg2').textContent = '用户名重复：' + u; return; }
@@ -162,7 +167,9 @@
         salt = newSalt(); hash = hashPwd(salt, p);
       }
       if (!hash) { $('msg2').textContent = '「' + u + '」还没设密码，请填一个新密码'; return; }
-      users.push({ u: u, salt: salt, hash: hash, exp: e, note: note });
+      var obj = { u: u, salt: salt, hash: hash, exp: e, note: note };
+      if (admin) obj.admin = true;
+      users.push(obj);
     }
     if (!users.length) { $('msg2').textContent = '至少留一个账号'; return; }
     state.users = users;

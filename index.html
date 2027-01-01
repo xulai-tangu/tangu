@@ -2081,7 +2081,7 @@ main[data-active-tab="pools"] #analysis-panels .panel-head p{display:none}
         <p class="hero-eyebrow">A股 · 港股 · 每日复盘</p>
         <div class="hero-title"><span class="brand-logo" aria-hidden="true">谈</span><h1>谈股论经ai选股器</h1></div>
         <p class="hero-sub" id="hero-sub">全 A 盘面 · 六类策略候选 · 擒妖 / 伏龙</p>
-        <div class="source-line"><time id="as-of"></time><span id="tg-member" class="tg-member"></span><button class="tg-admin-btn tg-hide" id="tg-logout" type="button">退出登录</button></div>
+        <div class="source-line"><time id="as-of"></time><span id="tg-member" class="tg-member"></span><button class="tg-admin-btn tg-hide" id="tg-admin-link" type="button" title="管理后台（需 GitHub 令牌）">管理后台</button><button class="tg-admin-btn tg-hide" id="tg-logout" type="button">退出登录</button></div>
       </div>
       <button class="primary" id="refresh-feed" type="button">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3v5h-5M17 8a7 7 0 1 0-.6 6"/></svg>更新快照
@@ -5085,9 +5085,13 @@ const renderInvestorReview = createInvestorReview();
   }
   function enter(u) {
     login.classList.add('tg-hide');
+    var isAdmin = !!u.admin;
     var left = daysLeft(u.exp);
-    document.getElementById('tg-member').textContent =
-      '会员：' + u.u + ' · 有效期至 ' + u.exp + (left >= 0 ? '（剩余 ' + left + ' 天）' : '（已到期）');
+    document.getElementById('tg-member').textContent = isAdmin
+      ? '管理员：' + u.u + ' · 永久有效'
+      : '会员：' + u.u + ' · 有效期至 ' + u.exp + (left >= 0 ? '（剩余 ' + left + ' 天）' : '（已到期）');
+    var adminLink = document.getElementById('tg-admin-link');
+    if (adminLink) adminLink.classList.toggle('tg-hide', !isAdmin);
     document.getElementById('tg-logout').classList.remove('tg-hide');
     err.textContent = '';
   }
@@ -5100,7 +5104,7 @@ const renderInvestorReview = createInvestorReview();
       var u = findUser(d, name);
       if (!u) { show('账号不存在，或已被管理员删除'); return; }
       if (hashPwd(u.salt, pwd) !== u.hash) { show('密码不正确'); return; }
-      if (daysLeft(u.exp) < 0) { show('该账号已到期（' + u.exp + '），请联系管理员续期'); return; }
+      if (!u.admin && daysLeft(u.exp) < 0) { show('该账号已到期（' + u.exp + '），请联系管理员续期'); return; }
       try { localStorage.setItem(SK, JSON.stringify({ u: u.u, h: u.hash })); } catch (e) {}
       enter(u);
     }).catch(function (e) {
@@ -5115,6 +5119,8 @@ const renderInvestorReview = createInvestorReview();
     try { localStorage.removeItem(SK); } catch (e) {}
     location.reload();
   });
+  var adminLink = document.getElementById('tg-admin-link');
+  if (adminLink) adminLink.addEventListener('click', function () { window.open('admin.html', '_blank', 'noopener'); });
 
   statusEl.textContent = '脚本已就绪（v6）· 请输入账号密码'; statusEl.className = 'tg-status ok';
 
@@ -5125,7 +5131,7 @@ const renderInvestorReview = createInvestorReview();
     loadAccounts().then(function (d) {
       var u = findUser(d, saved.u);
       if (!u || (saved.h && saved.h !== u.hash)) { try { localStorage.removeItem(SK); } catch (e) {} return; }
-      if (daysLeft(u.exp) >= 0) enter(u);
+      if (u.admin || daysLeft(u.exp) >= 0) enter(u);
       else show('该账号已到期（' + u.exp + '），请联系管理员续期');
     }).catch(function () {});
   });

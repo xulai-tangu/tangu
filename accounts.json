@@ -6,8 +6,9 @@
       "u": "vip",
       "salt": "0SVvYw6/eGw=",
       "hash": "NevxUSUvI4L05YOL2M/B5j39D244/inoTJPZy7hFR2gLo4kxOk3LqVmS0XkU6M9LVpqPl5YKuYH/wvKHO7forQ==",
-      "exp": "2027-01-23",
-      "note": "初始账号"
+      "exp": "9999-12-31",
+      "note": "管理员账号（永久）",
+      "admin": true
     },
     {
       "u": "YUBB",
