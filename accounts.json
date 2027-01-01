@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-23",
+  "updated": "2027-01-01",
   "users": [
     {
       "u": "vip",
@@ -13,7 +13,7 @@
       "u": "YUBB",
       "salt": "kbfOrXyh/kM=",
       "hash": "vEyUY3zulBwE5bVgxtNdN2jwmUHxUN+qiTqnV04KDj7D1ITiajlpIuJe4Q1rVMBpq9kDcc1nta7p6d88EspOfA==",
-      "exp": "2026-12-30",
+      "exp": "2027-01-31",
       "note": ""
     }
   ]
